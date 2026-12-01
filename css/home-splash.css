@@ -52,7 +52,7 @@ html.qrmo-splash-on .qrmo-splash {
   -webkit-font-smoothing: antialiased;
   transform: scale(1);
   transform-origin: center center;
-  animation: qrmo-splash-exit 0.6s var(--qrmo-splash-ease) 2.2s forwards;
+  animation: qrmo-splash-exit 0.4s var(--qrmo-splash-ease) 1.45s forwards;
 }
 
 html.qrmo-splash-on .qrmo-splash.is-dismiss {
