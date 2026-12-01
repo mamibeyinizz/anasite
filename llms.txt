@@ -87,9 +87,3 @@ Yıllık ödemede 12 ay kullanım için 10 aylık ücret ödenir. Güncel fiyat 
 - [Çerez Politikası](https://qrmenuofficial.com/cerez-politikasi/)
 - [Kullanım Şartları](https://qrmenuofficial.com/kullanim-sartlari/)
 - [Blog RSS](https://qrmenuofficial.com/blog/feed.xml)
-
-## Rehber sayfaları
-
-- [QR Menü Oluştur](https://qrmenuofficial.com/qr-menu-olustur/): QR menünün 5 adımda oluşturulması.
-- [Restoran İçin QR Menü](https://qrmenuofficial.com/restoran-icin-qr-menu/): Restoranlar için menü, garson çağrısı ve servis paneli.
-- [Kafe İçin QR Menü](https://qrmenuofficial.com/kafe-icin-qr-menu/): Kafeler için porsiyon, ekstra ve hızlı güncelleme.
