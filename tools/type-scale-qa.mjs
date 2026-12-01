@@ -18,7 +18,7 @@ const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : [
   "/blog/garson-cagirma-sistemi/", "/blog/karekod-fiyat-listesi-yonetmeligi/",
   "/blog/menu-muhendisligi-nedir/", "/blog/qr-menu-nedir/",
   "/blog/restoran-fiyat-artisi-menuye-nasil-yansitilir/", "/blog/garson-eksikligi-az-personelle-servis/", "/blog/restoran-google-yorumlari-nasil-artirilir/", "/blog/google-isletme-profili-restoran-yerel-seo/", "/blog/turist-icin-cok-dilli-menu/", "/blog/restoran-menude-alerjen-bilgisi/", "/blog/menude-olmayan-urun-aramalari/", "/blog/restoran-siparis-hatalari/", "/blog/restoran-menu-tasarimi/", "/blog/qr-menu-fiyatlari/",
-  "/blog/qr-menu-programi-secimi/", "/blog/qr-ile-masadan-siparis/", "/blog/restoranda-ek-satis/", "/blog/recete-maliyeti-hesaplama/", "/blog/menu-fiyatlandirma/", "/blog/pdf-menu-mu-dijital-menu-mu/", "/blog/restoran-cirosu-artirma/", "/blog/ucretsiz-qr-menu/", "/blog/qr-menu-guvenligi/", "/blog/kombo-menu/", "/canli-menu/", "/iletisim/", "/sss/",
+  "/blog/qr-menu-programi-secimi/", "/blog/qr-ile-masadan-siparis/", "/blog/restoranda-ek-satis/", "/blog/recete-maliyeti-hesaplama/", "/blog/menu-fiyatlandirma/", "/blog/pdf-menu-mu-dijital-menu-mu/", "/blog/restoran-cirosu-artirma/", "/blog/ucretsiz-qr-menu/", "/blog/qr-menu-guvenligi/", "/blog/kombo-menu/", "/canli-menu/", "/iletisim/", "/sss/", "/qr-menu-olustur/", "/restoran-icin-qr-menu/", "/kafe-icin-qr-menu/",
   "/gizlilik/", "/kullanim-sartlari/", "/cerez-politikasi/", "/mesafeli-satis/"
 ];
 const VIEWPORTS = [["mobil", 390, 844], ["tablet", 820, 1100], ["masaüstü", 1440, 900]];

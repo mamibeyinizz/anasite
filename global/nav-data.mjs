@@ -163,7 +163,10 @@ export const FOOTER_GROUPS = [
       { label: "QR Masa", path: "moduller/qr-masa/" },
       { label: "Servis Paneli", path: "moduller/servis-paneli/" },
       { label: "Menü Asistanı", path: "moduller/menu-asistani/" },
-      { label: "Çoklu Dil", path: "moduller/coklu-dil/" }
+      { label: "Çoklu Dil", path: "moduller/coklu-dil/" },
+      { label: "Restoran İçin QR Menü", path: "restoran-icin-qr-menu/" },
+      { label: "Kafe İçin QR Menü", path: "kafe-icin-qr-menu/" },
+      { label: "QR Menü Oluştur", path: "qr-menu-olustur/" }
     ]
   },
   {
