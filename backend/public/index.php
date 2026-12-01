@@ -175,12 +175,18 @@ function accountMailer(array $config): callable
 	/* Geliştirme dosyası yalnızca yerel geliştirme sunucusunda geçerlidir; üretimde yanlışlıkla dolu kalsa da yok sayılır. */
 	$file = PHP_SAPI === 'cli-server' && isset($config['mail_file']) && is_string($config['mail_file']) ? $config['mail_file'] : '';
 
-	return static function (string $to, string $subject, string $text) use ($from, $file): bool {
+	$smtp = new \QRLicense\Mail\Smtp($config);
+
+	return static function (string $to, string $subject, string $text) use ($from, $file, $smtp): bool {
 		if (filter_var($to, FILTER_VALIDATE_EMAIL) === false || preg_match('/[\r\n]/', $to . $subject) === 1) {
 			return false;
 		}
 		if ($file !== '') {
 			return file_put_contents($file, 'TO: ' . $to . "\nSUBJECT: " . $subject . "\n" . $text . "\n----\n", FILE_APPEND) !== false;
+		}
+		/* SMTP tanımlıysa onu kullan; başarısız olursa mail()'e düş. */
+		if ($smtp->enabled() && $smtp->send($from, 'QR Menu Official', $to, $subject, $text)) {
+			return true;
 		}
 		$headers = 'From: QR Menu Official <' . $from . ">\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 

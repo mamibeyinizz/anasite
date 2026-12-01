@@ -56,6 +56,14 @@ return array(
 	// PHP mail() kullanılır; barındırmada çalıştığını bir hesap açıp kontrol edin (SPF/DKIM önerilir).
 	'site_url'             => 'https://qrmenuofficial.com',
 	'mail_from'            => 'no-reply@qrmenuofficial.com',
+	// SMTP (isteğe bağlı; boşsa PHP mail()). Gmail/Workspace: host smtp.gmail.com, secure 'tls' port 587 (veya 'ssl' 465),
+	// user = tam Gmail adresi, pass = 16 haneli UYGULAMA ŞİFRESİ (2 adımlı doğrulama açık olmalı; normal parola çalışmaz).
+	// 'mail_from' Gmail'de kullanıcı adresiyle aynı olmalı (ya da Gmail'de "Gönderen adı" olarak eklenmiş takma ad).
+	'smtp_host'            => '',
+	'smtp_port'            => 587,
+	'smtp_secure'          => 'tls',
+	'smtp_user'            => '',
+	'smtp_pass'            => '',
 	// Yalnız geliştirme/test: dolu ise e-postalar gönderilmez, bu dosyaya yazılır. Üretimde boş bırakın.
 	'mail_file'            => '',
 	// Analitik verisinin saklama süresi (gün). bin/prune.php bu süreyi aşanları siler.
