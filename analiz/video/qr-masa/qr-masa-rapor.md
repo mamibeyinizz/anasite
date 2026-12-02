@@ -47,3 +47,6 @@
 
 ## Güncelleme (anasite dalına taşındı)
 Bu çalışma önce yanlışlıkla qr-menu-suite deposunda `ccr-673812a6-mmifu3` dalına yazılmıştı; dosyalar anasite deposuna taşındı. Logo yer tutucuları gerçek marka dosyalarıyla değiştirildi (`assets/brand/qr-menu-official-logo-v4-dark.svg` videoda, `-v4-white.svg` kapakta); video, ses ve kapaklar yeniden üretildi. layout_check-qm: ihlal 0. Hâlâ bekleyen: sahne 3 ve 5 gerçek panel kırpmaları (yer tutucu).
+
+## UX düzeltme turu
+Kroki B bölgesine genişletildi (fov 19, tablo tam görünür), ilk bildirim/logo ile çakışma giderildi; kanca 112 px ve QR 250 px; bildirim yazısı 44 px, balon genişliği 880; dekoratif halkalar kaldırıldı. layout_check-qm: ihlal 0.

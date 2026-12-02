@@ -9,9 +9,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .abs{position:absolute}
 .tx{font-family:Manrope,sans-serif}
 #labelA{left:65px;top:270px;width:950px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em}
-#hook{left:65px;top:400px;width:950px;font-size:96px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+#hook{left:65px;top:380px;width:950px;font-size:112px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 #hook b{font-weight:800}
-#hookQR{left:65px;top:830px;width:230px;height:230px}
+#hookQR{left:65px;top:800px;width:250px;height:250px}
 #krokiWrap{left:0;top:330px;width:1080px;height:690px}
 #krokiWrap canvas{width:1080px;height:690px;display:block}
 .ph{left:65px;top:340px;width:950px;height:670px;border:5px dashed #C9A84C;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;text-align:center}
@@ -22,7 +22,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .card canvas{width:93px;height:93px;display:block}
 .card .l{font-size:30px;font-weight:800;color:#0D2B22;margin-top:1px;line-height:1.1}
 .cblk{left:65px;top:1040px;width:950px;height:196px;border-radius:28px;padding:0 36px;display:flex;flex-direction:column;justify-content:center;font-size:64px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
-.bub{display:flex;align-items:center;gap:26px;height:150px;border-radius:75px;background:#F4F1E8;padding:0 44px 0 14px;box-shadow:0 14px 40px rgba(0,0,0,.28);width:790px;top:352px;color:#0D2B22;font-size:40px;font-weight:800;line-height:1.15}
+.bub{display:flex;align-items:center;gap:26px;height:150px;border-radius:75px;background:#F4F1E8;padding:0 44px 0 14px;box-shadow:0 14px 40px rgba(0,0,0,.28);width:880px;top:352px;color:#0D2B22;font-size:44px;font-weight:800;line-height:1.15}
 .bub .ic{flex:0 0 122px;height:122px;border-radius:61px;display:flex;align-items:center;justify-content:center}
 .bub svg,.dsc svg{width:64px;height:64px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dsc{width:96px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;top:372px}
@@ -38,7 +38,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
   <div id="labelA" class="abs tx" data-role="label">QR MASA MODÜLÜ</div>
   <div id="hookL" class="abs" style="inset:0">
     <div id="hook" class="abs tx" data-role="hook"><span style="display:block">Her QR kod için</span><span style="display:block">ayrı <b id="ucretW">ücret</b> mi</span><span style="display:block">ödüyorsunuz?</span></div>
-    <canvas id="hookQR" class="abs" width="230" height="230"></canvas>
+    <canvas id="hookQR" class="abs" width="250" height="250"></canvas>
   </div>
   <div id="krokiWrap" class="abs"><canvas id="kc" width="1080" height="690"></canvas></div>
   <div id="phs" class="abs ph tx" style="opacity:0"><div class="a tx" data-role="ph" id="phA"></div><div class="b tx" data-role="ph" id="phB"></div></div>
@@ -60,9 +60,9 @@ const mixC = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.sli
 const $ = (id) => document.getElementById(id);
 await document.fonts.load('800 40px Manrope'); await document.fonts.load('600 40px Manrope'); await document.fonts.load('700 40px Manrope'); await document.fonts.ready;
 
-const K = buildKroki({ canvas: $('kc'), w: 1080, h: 690, qr, nums: TL.tableNums, cam: { fov: 21.5, pos: [0, 24, 9], look: [0, 0, 0], offY: 80 } });
+const K = buildKroki({ canvas: $('kc'), w: 1080, h: 690, qr, nums: TL.tableNums, cam: { fov: 19, pos: [0, 24, 9], look: [0, 0, 0], offY: 100 } });
 // kanca QR
-{ const c = $('hookQR'), x = c.getContext('2d'); x.drawImage(qrCanvas(qr.ortak.m, 230, 2), 0, 0); }
+{ const c = $('hookQR'), x = c.getContext('2d'); x.drawImage(qrCanvas(qr.ortak.m, 250, 2), 0, 0); }
 // panel / logo yer tutucuları
 const ICON = { zil: '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg>', canta: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>', fis: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg>' };
 // ızgara
@@ -84,14 +84,14 @@ const bb = TL.bubbles.map((b, i) => {
   const d = document.createElement('div'); d.className = 'abs bub tx'; d.dataset.role = 'bubble';
   const dark = i % 2 === 0; // zümrüt / altın dönüşümlü
   d.innerHTML = `<div class="ic" style="background:${dark ? Z0 : GOLD};stroke:${dark ? GOLD : Z0}">${ICON[b.icon]}</div><div>${b.text}</div>`;
-  d.style.left = b.side === 'L' ? '65px' : '225px'; d.style.opacity = 0; over.appendChild(d); return { el: d, b };
+  d.style.left = b.side === 'L' ? '65px' : '135px'; d.style.opacity = 0; over.appendChild(d); return { el: d, b };
 });
 // kroki üstü: ? balonları, rozetler, S2 ikon diskleri
 const qms = TL.qmarks.tables.map((ti) => { const d = document.createElement('div'); d.className = 'abs qm tx'; d.dataset.role = 'badge'; d.textContent = '?'; d.style.opacity = 0; over.appendChild(d); return { el: d, ti }; });
 const badges = TL.tableNums.map((n, ti) => { const d = document.createElement('div'); d.className = 'abs badge tx'; d.dataset.role = 'badge'; d.textContent = n; d.style.opacity = 0; over.appendChild(d); return { el: d, ti }; });
 const dsc = TL.icons.map((ic, i) => { const d = document.createElement('div'); d.className = 'abs dsc'; const dk = i % 2 === 0; d.style.background = dk ? Z0 : GOLD; d.style.stroke = dk ? GOLD : Z0; d.style.left = ic.x - 48 + 'px'; d.innerHTML = ICON[ic.k]; d.style.opacity = 0; over.appendChild(d); return { el: d, ic }; });
 // dekor (D bölgesi): metinsiz ince halkalar
-$('decor').innerHTML = '<svg width="1080" height="672" viewBox="0 0 1080 672" fill="none" stroke="#C9A84C" stroke-width="3" opacity=".55"><circle cx="880" cy="420" r="150"/><circle cx="880" cy="420" r="230" opacity=".5"/><circle cx="880" cy="420" r="320" opacity=".25"/></svg>';
+$('decor').innerHTML = '';
 
 const tp = (ti) => { const p = K.project(ti); return { x: p.x, y: p.y + 330 }; };
 let uniq = null;
