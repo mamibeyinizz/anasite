@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QR Masa Reels sesi — yalnız numpy sentezi (telifsiz). Çıktı: ham wav'lar (bed.wav, sfx.wav). Anlatım/telaffuz YOK."""
 import numpy as np, json, subprocess, sys, os, wave
-SR = 48000; DUR = 25.0; N = int(SR * DUR)
+SR = 48000; DUR = 19.5; N = int(SR * DUR)
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 TL = json.loads(subprocess.check_output(['node', '-e', "console.log(JSON.stringify(require('../timeline-qm.js')))"], cwd=os.path.dirname(os.path.abspath(__file__))))
 rng = np.random.default_rng(7)
@@ -28,13 +28,12 @@ def pad(freqs, a, b, amp, detune=0.0, lfo=0.15):
     return y * env(a, b, 0.8, 0.8) * amp
 bed += pad([110, 164.8], 0, 2.9, 0.022, 0.001, 0.25)                                       # kanca: çok hafif zemin
 bed += pad([110, 116.5, 164.8], sc[2]['t0'], sc[2]['t1'] + 0.4, 0.05, 0.002, 0.35)           # gerilim: düşük, hafif kararsız
-pulse_rate = np.interp(t, [7.5, 12], [1.6, 3.4]); pulse = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(pulse_rate) / SR)
+pulse_rate = np.interp(t, [5.6, 9.7], [1.6, 3.4]); pulse = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(pulse_rate) / SR)
 bed += pad([146.8, 220, 293.7], sc[3]['t0'], sc[3]['t1'] + 0.3, 0.045, 0.001, 0.2) * (0.6 + 0.4 * pulse)  # ritim yükselir
 bed += pad([196, 246.9, 293.7, 392], sc[4]['t0'], sc[4]['t1'] + 0.4, 0.04, 0.0005, 0.12)
-bed += pad([220, 277.2, 329.6], sc[5]['t0'], sc[5]['t1'] + 0.4, 0.045, 0.0003, 0.08)           # sakin, kontrol hissi
-bed += pad([196, 293.7, 392], sc[6]['t0'], 24.85, 0.05, 0.0, 0.05) * np.where(t > 24.0, np.clip((24.9 - t) / 0.9, 0, 1), 1)
+bed += pad([196, 293.7, 392], sc[6]['t0'], DUR - 0.1, 0.05, 0.0, 0.05) * np.where(t > DUR - 1.0, np.clip((DUR - t) / 0.9, 0, 1), 1)
 # sahne 3-4 hafif hi-hat benzeri ritim
-for k in np.arange(7.8, 12.0, 0.5): bed += noise_burst(k, 0.05, 0.5, 70, 0.012)
+for k in np.arange(5.8, 9.7, 0.5): bed += noise_burst(k, 0.05, 0.5, 70, 0.012)
 bed *= 1.0
 # ---------- efektler ----------
 sfx = np.zeros(N)
@@ -46,12 +45,8 @@ b = TL['bubbles']
 sfx += tone(880, b[0]['a'], 0.9, 4.5, 0.3, ((1, 1), (2.76, 0.3), (5.4, 0.1)))                    # 1) zil: tok çan
 sfx += tone(660, b[1]['a'], 0.35, 7, 0.28, ((1, 1), (2, .2))) + tone(990, b[1]['a'] + 0.12, 0.5, 6, 0.28, ((1, 1), (2, .2)))  # 2) iki nota
 for k, f in enumerate([523.3, 659.3, 784.0]): sfx += tone(f, b[2]['a'] + k * 0.09, 0.4, 7, 0.25, ((1, 1), (3, .1)))                # 3) üçlü arpej
-# çubuk dolarken yükselen ton (panel kırpması gelince zamanı panel animasyonuna göre ayarlanır)
-ra, rb = 19.6, 21.6; m = (t >= ra) & (t <= rb); f = np.interp(t, [ra, rb], [300, 640]); ph = 2 * np.pi * np.cumsum(f) / SR
-sfx += np.sin(ph) * m * 0.12 * np.minimum((t - ra) / 0.15, 1) * np.clip((rb - t) / 0.2, 0, 1)
-sfx += tone(150, 21.65, 0.3, 9, 0.35) + tone(142, 21.8, 0.35, 8, 0.28)                              # sıfır çubuk: kısa alçak uyarı
 # döngü kapanış: temiz son
-sfx += tone(392, 22.55, 0.8, 5, 0.18) + tone(587, 22.55, 0.8, 5, 0.1)
+sfx += tone(392, sc[6]['t0'] + 0.1, 0.8, 5, 0.18) + tone(587, sc[6]['t0'] + 0.1, 0.8, 5, 0.1)
 def stereo(x, pan=0.0, wide=0.0):
     d = np.roll(x, int(wide * SR)); L = x * (1 - pan) * .5 + d * .1; R = x * (1 + pan) * .5 + np.roll(x, 0) * .1; return np.stack([L, R], 1)
 def lowpass(x, fc):
@@ -62,6 +57,13 @@ bed = lowpass(bed, 2200)
 def write(path, x):
     x = np.clip(x, -1, 1); w = wave.open(path, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 os.makedirs(out, exist_ok=True)
-write(f'{out}/sfx.wav', stereo(sfx * 0.8, 0.0, 0.012))
-write(f'{out}/mix.wav', stereo(bed * 0.9 + sfx * 0.8, 0.0, 0.012))
+VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ses', 'anlatim-cansu.mp3')
+raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', VOX, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
+vox = np.frombuffer(raw, dtype='<f4').astype(np.float64); vox = np.pad(vox[:N], (0, max(0, N - len(vox))))
+ve = np.convolve(np.abs(vox), np.ones(int(0.12 * SR)) / int(0.12 * SR), 'same'); sp = (ve > 0.02).astype(float)
+sp = np.convolve(sp, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same').clip(0, 1)   # konuşma maskesi (yumuşak)
+vox *= 0.8 / max(1e-6, np.abs(vox).max())
+duck_bed = 1 - 0.75 * sp; duck_sfx = 1 - 0.55 * sp
+write(f'{out}/sfx.wav', stereo(sfx * 0.8 * duck_sfx, 0.0, 0.012) + np.stack([vox, vox], 1))
+write(f'{out}/mix.wav', stereo(bed * 0.9 * duck_bed + sfx * 0.8 * duck_sfx, 0.0, 0.012) + np.stack([vox, vox], 1))
 print('ses üretildi')

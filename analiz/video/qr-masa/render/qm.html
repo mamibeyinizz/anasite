@@ -37,7 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
   <div id="decor" class="abs"></div>
   <div id="labelA" class="abs tx" data-role="label">QR MASA MODÜLÜ</div>
   <div id="hookL" class="abs" style="inset:0">
-    <div id="hook" class="abs tx" data-role="hook"><span style="display:block">Her QR kod için</span><span style="display:block">ayrı <b id="ucretW">ücret</b> mi</span><span style="display:block">ödüyorsunuz?</span></div>
+    <div id="hook" class="abs tx" data-role="hook"><span style="display:block">Her QR için</span><span style="display:block"><b id="ucretW">ücret</b> mi</span><span style="display:block">ödüyorsunuz?</span></div>
     <canvas id="hookQR" class="abs" width="250" height="250"></canvas>
   </div>
   <div id="krokiWrap" class="abs"><canvas id="kc" width="1080" height="690"></canvas></div>
@@ -113,7 +113,7 @@ function setT(t) {
   K.setTheme(th);
   K.tables.forEach((_, i) => K.ring(i, 0));
   TL.bubbles.forEach((b) => { const ti = TL.tableNums.indexOf(b.masa), o = win(t, b.a, b.b, 0.25, 0.2); if (o > 0) K.ring(ti, o, lerp(0.82, 1, eo((t - b.a) / 0.4))); });
-  { const o = win(t, 22.7, 25, 0.35, 0.2); if (o > 0) K.ring(TL.tableNums.indexOf(5), o * 0.95, 1 + 0.03 * Math.sin((t - 22.7) * 5)); }
+  { const o = win(t, 17.0, TL.DUR, 0.35, 0.2); if (o > 0) K.ring(TL.tableNums.indexOf(5), o * 0.95, 1 + 0.03 * Math.sin((t - 17.0) * 5)); }
   // S2 girişte hafif yükselme (0.3 sn)
   $('krokiWrap').style.opacity = kop * keep; $('krokiWrap').style.transform = `translateY(${(1 - eo((t - 2.34) / 0.3)) * (t < 7 ? 18 : 0)}px)`;
   K.render();
@@ -143,9 +143,9 @@ function setT(t) {
   qms.forEach(({ el, ti }, i) => { const p = tp(ti), o = win(t, TL.qmarks.a + i * 0.25, TL.qmarks.b, 0.2, 0.2); el.style.opacity = o * keep * kop; const s = lerp(0.6, 1, eo((t - TL.qmarks.a - i * 0.25) / 0.3)) * (1 + 0.04 * Math.sin(t * 6 + i)); el.style.left = p.x - 38 + 'px'; el.style.top = p.y - 120 + 'px'; el.style.transform = `scale(${s})`; });
   dsc.forEach(({ el, ic }, i) => { const o = win(t, ic.a, ic.b, 0.2, 0.16); el.style.opacity = o * keep; el.style.transform = `translateY(${-(t - ic.a) * 24}px)`; });
   // rozetler (yalnız S4)
-  badges.forEach(({ el, ti }) => { const p = tp(ti); el.style.opacity = win(t, 12.0, 18.7, 0.3, 0.15) * kop * keep; el.style.left = p.x - 34 + 'px'; el.style.top = p.y + 50 + 'px'; });
+  badges.forEach(({ el, ti }) => { const p = tp(ti); el.style.opacity = win(t, 9.8, 16.7, 0.3, 0.15) * kop * keep; el.style.left = p.x - 34 + 'px'; el.style.top = p.y + 50 + 'px'; });
   // logo yer tutucu (S6)
-  const lg = $('logoph'); lg.style.opacity = win(t, 22.5, 24.72, 0.3, 0.2) * keep; 
+  const lg = $('logoph'); lg.style.opacity = win(t, 16.9, 19.0, 0.3, 0.2) * keep; 
 }
 window.setT = setT; window.K = K; window.__ready = true;
 </script></body></html>
