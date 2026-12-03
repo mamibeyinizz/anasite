@@ -10,6 +10,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 #labelA{left:65px;top:190px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em;color:#1E3D2F}
 #orn{left:800px;top:190px;width:215px;height:60px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;letter-spacing:.14em;border:3px solid #1E3D2F;color:#1E3D2F;border-radius:30px}
 .wd{position:absolute;left:65px;top:262px;width:950px;height:270px;font-size:160px;line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#0D2B22;display:flex;align-items:center;white-space:nowrap;opacity:0;transform-origin:left center}
+.ph{position:absolute;left:65px;top:262px;width:950px;line-height:1.06;font-weight:800;letter-spacing:-.035em;color:#0D2B22;opacity:0;display:flex;flex-wrap:wrap;column-gap:.26em;align-content:flex-start}.ph span{display:inline-block;opacity:0}
 #hook{position:absolute;left:65px;top:300px;width:950px;font-size:116px;line-height:1.08;font-weight:700;letter-spacing:-.02em;color:#1E3D2F}
 #hook b{font-weight:800;color:#0D2B22}
 #zam{left:65px;top:880px;width:640px;white-space:nowrap;height:140px;border-radius:70px;background:#0D2B22;color:#E8C766;display:flex;align-items:center;gap:26px;padding:0 50px 0 40px;font-size:64px;font-weight:800}
@@ -58,9 +59,12 @@ const mk=(cls,html,css)=>{const d=document.createElement('div');d.className=cls;
 const img=(n,x,y,w)=>mk('ob',`<img src="kes/${n}.png" style="width:${w}px">`,`left:${x}px;top:${y}px;width:${w}px;opacity:0`);
 const ring=(x,y,w,h)=>mk('ring','',`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`);
 const chip=(t,x,y)=>mk('ch',t,`left:${x}px;top:${y}px`);
-// sözcük sözcük başlık (ses sözcük zamanları: TL.W)
-const wds=TL.W.map(([w,a,b])=>{const d=document.createElement('div');d.className='wd tx';d.dataset.role='head';d.textContent=w;d.style.opacity=0;$('heads').appendChild(d);
-  const hk=a<3.6;if(hk){d.style.top='330px';d.style.height='430px'}let fs=hk?190:160;d.style.fontSize=fs+'px';while(d.scrollWidth>950&&fs>100){fs-=4;d.style.fontSize=fs+'px';}return {el:d,a,b,fs};});
+// öbek öbek, kelime kelime birikerek (TL.P)
+const wds=TL.P.map(({w,a,b})=>{const d=document.createElement('div');d.className='ph tx';d.dataset.role='head';d.style.opacity=0;
+  const sp=w.map(([x,t])=>{const e=document.createElement('span');e.textContent=x;d.appendChild(e);return {e,t};});
+  const hk=a<3.6;d.style.top=hk?'330px':'262px';d.style.maxHeight=hk?'430px':'300px';$('heads').appendChild(d);
+  const maxH=hk?430:300;let fs=hk?145:140;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>80){fs-=2;d.style.fontSize=fs+'px';}
+  return {el:d,a,b,fs,sp,hk};});
 const zb=$('zb');const zbars=[0.22,0.34,0.46,0.6,0.78,1].map((v,i)=>{const d=document.createElement('div');d.style.cssText=`flex:1;height:0;border-radius:20px 20px 6px 6px;background:${i<3?'#C9A84C':i<5?'#B8963E':'#0D2B22'}`;zb.appendChild(d);return {d,v};});
 // S2: ürün kartları
 const pcs=mk('','','left:0;top:0;opacity:0;width:1080px;height:1920px');
@@ -93,7 +97,7 @@ function setT(t){
   $('labelA').style.opacity=1;$('orn').style.opacity=win(t,3.6,8.2,0.25,0.2)*keep;
   const hookOp=Math.max(t<TL.hookOut[0]?1:clamp((TL.hookOut[1]-t)/(TL.hookOut[1]-TL.hookOut[0])),loopK);
   $('hook').style.display='none';$('zam').style.display='none';$('hookL').style.opacity=hookOp;$('zc').style.opacity=hookOp;zbars.forEach(({d,v},i)=>{d.style.height=(lerp(0,v*100,eo((t-0.25-i*0.18)/0.45)))+'%'});$('zam').style.transform=`translateY(${(1-eo((t-0.2)/0.4))*20}px)`;
-  wds.forEach(({el,a,b},i)=>{const last=i===wds.length-1||wds[i+1].a-b>0.12;const o=clamp((t-a)/0.07)*(t<b?1:Math.max(0,1-(t-b)/0.08))*(t>=a?1:0);el.style.opacity=o*keep;el.style.transform=`translateY(${(1-eo((t-a)/0.12))*14}px) scale(${lerp(0.96,1,eo((t-a)/0.12))})`;});
+  wds.forEach(({el,a,b,sp},i)=>{const nx=wds[i+1];const end=(nx&&nx.a-b<0.8)?nx.a-0.04:b+0.35;const o=clamp((t-a)/0.05)*(t<end?1:Math.max(0,1-(t-end)/0.1));el.style.opacity=o*keep;sp.forEach(({e,t:ts})=>{const k2=eo((t-ts)/0.14);e.style.opacity=k2;e.style.transform=`translateY(${(1-k2)*18}px)`;});});
   // S2
   pcs.style.opacity=win(t,3.7,8.0,0.25,0.25)*keep;
   $('s1').style.width=lerp(0,88,eo((t-3.95)/0.9))+'%';$('s2').style.width=lerp(0,34,eo((t-3.95)/0.9))+'%';

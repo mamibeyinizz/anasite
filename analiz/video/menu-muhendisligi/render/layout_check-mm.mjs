@@ -7,7 +7,7 @@ const N = Math.round(TL.DUR * TL.FPS), viol = new Set(); let minHead = 999;
 for (let f = 0; f < N; f += 2) { const t = f / TL.FPS;
   const r = await p.evaluate((t) => { window.setT(t); const vis = (e) => { let o = 1, x = e; while (x && x !== document.body) { o *= parseFloat(getComputedStyle(x).opacity); x = x.parentElement; } return o; };
     const heads = [], objs = [];
-    document.querySelectorAll('.wd').forEach((e) => { if (vis(e) < 0.5) return; const rc = e.getBoundingClientRect(), cs = getComputedStyle(e); const tr = document.createRange(); tr.selectNodeContents(e); const rr = tr.getBoundingClientRect(); heads.push({ id: e.id || 'hd', x0: rr.left, x1: rr.right, y0: rr.top, y1: rr.bottom, fs: parseFloat(cs.fontSize), lines: Math.round(rr.height / (parseFloat(cs.fontSize) * 1.07)), text: e.textContent.slice(0, 28) }); });
+    document.querySelectorAll('.ph').forEach((e) => { if (vis(e) < 0.5) return; const rc = e.getBoundingClientRect(), cs = getComputedStyle(e); const tr = document.createRange(); tr.selectNodeContents(e); const rr = tr.getBoundingClientRect(); heads.push({ id: e.id || 'hd', x0: rr.left, x1: rr.right, y0: rr.top, y1: rr.bottom, fs: parseFloat(cs.fontSize), lines: Math.round(rr.height / (parseFloat(cs.fontSize) * 1.07)), text: e.textContent.slice(0, 28) }); });
     document.querySelectorAll('.ob,.pc,#seg,#ic div,#lst,#logo,.ch,#zc').forEach((e) => { if (vis(e) < 0.4) return; const rc = e.getBoundingClientRect(); objs.push({ id: e.id || e.className, x0: rc.left, x1: rc.right, y0: rc.top, y1: rc.bottom }); });
     return { heads, objs }; }, t);
   if (r.heads.length > 2) viol.add(`t=${t.toFixed(2)} birden çok başlık: ${r.heads.map(h=>h.text).join(' | ')}`);
