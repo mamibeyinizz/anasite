@@ -3,22 +3,16 @@ import { serve } from './serve.mjs'; import fs from 'node:fs';
 const TL = R('../timeline-mm.js'); const { server, base } = await serve();
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.goto(base + '/analiz/video/menu-muhendisligi/render/mm.html'); await p.waitForFunction('window.__ready');
-const N = Math.round(TL.DUR * TL.FPS), viol = new Set(); let minFont = 999, minPlate = 999;
+const N = Math.round(TL.DUR * TL.FPS), viol = new Set(); let minHead = 999;
 for (let f = 0; f < N; f += 2) { const t = f / TL.FPS;
-  const r = await p.evaluate((t) => { window.setT(t); const out = [];
-    const vis = (e) => { let o = 1, x = e; while (x && x !== document.body) { o *= parseFloat(getComputedStyle(x).opacity); x = x.parentElement; } return o; };
-    document.querySelectorAll('[data-role]').forEach((e) => { const o = vis(e); if (o < 0.5) return; const rc = e.getBoundingClientRect(), cs = getComputedStyle(e);
-      let lines = 1; if (e.dataset.role === 'plate') lines = [...e.children].reduce((a, c) => a + Math.round(c.getBoundingClientRect().height / (parseFloat(cs.fontSize) * 1.15)), 0);
-      out.push({ role: e.dataset.role, x0: rc.left, y0: rc.top, x1: rc.right, y1: rc.bottom, fs: parseFloat(cs.fontSize), text: e.textContent.slice(0, 30), lines, h: e.scrollHeight, ch: e.clientHeight, w: e.scrollWidth, cw: e.clientWidth, ln: lines }); });
-    document.querySelectorAll('.pc,.pn,.bx,.li,#seg,#ic,#zam,.br,.rc').forEach((e) => { const o = vis(e); if (o < 0.5) return; const rc = e.getBoundingClientRect(); out.push({ role: 'blk', x0: rc.left, y0: rc.top, x1: rc.right, y1: rc.bottom, fs: 99, text: e.id || e.className, lines: 1, w: e.scrollWidth, cw: e.clientWidth }); });
-    return out; }, t);
-  for (const e of r) { const tag = `t=${t.toFixed(2)} [${e.role}] "${e.text}"`;
-    if (e.role === 'plate') { minPlate = Math.min(minPlate, e.fs); if (e.fs < 64) viol.add(`${tag} plaka <64`); if (e.ln > 2) viol.add(`${tag} plaka ${e.ln} satır`); if (e.y0 < 1039 || e.y1 > 1237) viol.add(`${tag} plaka C dışı`); if (e.h > e.ch + 1) viol.add(`${tag} plaka taşıyor`); }
-    if (e.role === 'hook' && (e.y0 < 270 || e.y1 > 1020)) viol.add(`${tag} kanca B dışı`);
-    if (e.role === 'note' && e.y1 > 1030) viol.add(`${tag} not B dışı`);
-    if (e.role !== 'plate' && e.role !== 'blk') minFont = Math.min(minFont, e.fs);
-    if (e.role !== 'blk' && e.x1 > 1015 + 1) viol.add(`${tag} sağ güvenli bölge`); if (e.role === 'blk' && e.y1 > 1030 && e.text !== 'ic') viol.add(`${tag} blok B dışı y${e.y1.toFixed(0)}`); }
-  const pls = r.filter((e) => e.role === 'plate'); if (pls.length > 1) viol.add(`t=${t.toFixed(2)} iki plaka aynı anda`);
+  const r = await p.evaluate((t) => { window.setT(t); const vis = (e) => { let o = 1, x = e; while (x && x !== document.body) { o *= parseFloat(getComputedStyle(x).opacity); x = x.parentElement; } return o; };
+    const heads = [], objs = [];
+    document.querySelectorAll('.hd,#hook').forEach((e) => { if (vis(e) < 0.5) return; const rc = e.getBoundingClientRect(), cs = getComputedStyle(e); const tr = document.createRange(); tr.selectNodeContents(e); const rr = tr.getBoundingClientRect(); heads.push({ id: e.id || 'hd', x0: rr.left, x1: rr.right, y0: rr.top, y1: rr.bottom, fs: parseFloat(cs.fontSize), lines: Math.round(rr.height / (parseFloat(cs.fontSize) * 1.07)), text: e.textContent.slice(0, 28) }); });
+    document.querySelectorAll('.ob,.pc,#seg,#ic div,#lst,#logo,.ch,#zam').forEach((e) => { if (vis(e) < 0.4) return; const rc = e.getBoundingClientRect(); objs.push({ id: e.id || e.className, x0: rc.left, x1: rc.right, y0: rc.top, y1: rc.bottom }); });
+    return { heads, objs }; }, t);
+  if (r.heads.length > 1 && !(r.heads.length === 2 && r.heads.some(h => h.id === 'hook') === false)) viol.add(`t=${t.toFixed(2)} birden çok başlık: ${r.heads.map(h=>h.text).join(' | ')}`);
+  for (const h of r.heads) { minHead = Math.min(minHead, h.fs); if (h.fs < 100 && h.id !== 'hook') viol.add(`t=${t.toFixed(2)} başlık <100px`); if (h.lines > 3 && h.id !== 'hook') viol.add(`t=${t.toFixed(2)} başlık ${h.lines} satır "${h.text}"`); if (h.x1 > 1016) viol.add(`t=${t.toFixed(2)} başlık sağ taşma ${h.x1.toFixed(0)}`); if (h.y1 > 660 && h.id !== 'hook') viol.add(`t=${t.toFixed(2)} başlık alta taşıyor y${h.y1.toFixed(0)}`); }
+  for (const o of r.objs) { if (o.x0 < 64 || o.x1 > 1016) viol.add(`t=${t.toFixed(2)} nesne güvenli bölge dışı ${o.id} x${o.x0.toFixed(0)}–${o.x1.toFixed(0)}`); if (o.y1 > 1580 && o.id !== 'logo') viol.add(`t=${t.toFixed(2)} nesne y>1580 ${o.id}`); for (const h of r.heads) if (h.id !== 'hook' && o.y0 < h.y1 - 2 && o.id !== 'ch' && !String(o.id).includes('ring')) viol.add(`t=${t.toFixed(2)} nesne başlıkla çakışıyor ${o.id}`); }
 }
-const out = { kare: N, ihlal: viol.size, enKucukEkranYazisi: minFont, enKucukPlaka: minPlate, ihlaller: [...viol].slice(0, 25) };
+const out = { kare: N, ihlal: viol.size, enKucukBaslik: minHead, ihlaller: [...viol].slice(0, 25) };
 fs.mkdirSync('../sheets', { recursive: true }); fs.writeFileSync('../sheets/layout_check-mm.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1)); await b.close(); server.close();

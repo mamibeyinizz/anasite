@@ -13,3 +13,6 @@ Sahne 3–6 gerçek panel kesitleriyle yeniden yapıldı (demo hub, Menü Perfor
 
 ## v3 (mobil ekran görüntüleri)
 Panel kesitleri mobil görünümden (390 px, okunur): modül kartları, istatistik kartları, tavsiye kartları, filtre. Dört grup genel görünümü masaüstü kesiti (mobilde tek sütun). Sarı zemin. layout_check-mm: ihlal 0.
+
+## v4 (ayrı kart nesneleri, büyük başlık)
+Panel kartları mobil görünümden şeffaf arka planlı ayrı nesneler olarak kesildi (render/kes/). Altyazı plakası kalktı; ses cümleleri 100 px başlık (y 300–640), nesneler y 660–1560 bölgesinde ortalı. Dört grup kartları yalnız başlık+açıklama (ürün listesi ve tavsiye çıkarıldı; tavsiyeler ayrı sahnede). Vurgu çerçevesi altın üstünde görünsün diye koyu yeşil. layout_check-mm: 1215 karede ihlal 0 (en küçük başlık 100 px).
