@@ -29,7 +29,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .big .rc-h{font-size:56px}.big .rc-m{margin-top:26px}.big .rc-m b{font-size:240px}.big .rr{height:84px;margin-top:16px}.big .rr span{font-size:52px;width:76px}.big .rr i{height:46px;border-radius:23px}.big .rr u{border-radius:23px}
 .huge .rc-h{font-size:56px}.huge .rc-m{margin-top:26px}.huge .rc-m b{font-size:240px}.huge .rr{height:94px;margin-top:16px}.huge .rr span{font-size:54px;width:78px}.huge .rr i{height:50px;border-radius:25px}.huge .rr u{border-radius:25px}
 .fh{position:absolute;left:0;right:0;top:8px;bottom:8px;border-radius:34px;background:#E8F3EC;opacity:0}
-.fr{position:relative;display:flex;align-items:center;justify-content:space-between;height:172px;padding:0 36px}
+.fr{position:relative;display:flex;align-items:center;justify-content:space-between;height:180px;padding:0 36px}
 .fr+.fr:before{content:'';position:absolute;left:36px;right:36px;top:0;height:2px;background:#EDEFF3}
 .fr .l{position:relative;font-size:58px;font-weight:700;color:#1F2937}
 .fr .stars{position:relative}
@@ -61,6 +61,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .rv-s div.cur:before{box-shadow:0 0 0 8px rgba(47,163,107,.25)}
 .rv-f{font-size:36px;font-weight:600;color:#4B5563;margin-top:26px;padding:20px 24px;border-radius:26px;background:#F4F6F9;line-height:1.3}
 .rv-f b{color:#1F2937;font-weight:800}
+.gc{padding:52px 52px 56px}.gc .rr{height:144px;margin-top:0;gap:22px}.gc .rr span{width:36px;font-size:50px;font-weight:700;color:#3C4043;display:block}.gc .rr i{height:26px;border-radius:13px;background:#E8EAED}.gc .rr u{border-radius:13px}
 .leg{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px}
 .leg span{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:#4B5563}
 .leg i{width:26px;height:26px;border-radius:50%;display:block}
@@ -84,24 +85,25 @@ const ring=(x,y,w,h)=>mk('ring','',`left:${x-8}px;top:${y-8}px;width:${w+16}px;h
 const STAR='<path d="M45 6l11.6 27.3 29.6 2.6-22.4 19.6 6.7 29L45 70.2 29.5 84.5l6.7-29L13.8 35.9l29.6-2.6z" transform="scale(.98)"/>';
 const starsRow=(fill)=>`<svg width="470" height="90" viewBox="0 0 470 90" fill="${fill}">${[0,1,2,3,4].map(i=>`<g transform="translate(${i*94},0)">${STAR}</g>`).join('')}</svg>`;
 const COL=['#2FA36B','#8CC152','#F2B233','#E8803A','#E0583F'];
-const DLOW=[.30,.16,.12,.14,.28],DHIGH=[.62,.22,.08,.05,.03];
+const DLOW=[.24,.14,.14,.16,.32],DHIGH=[.62,.22,.08,.05,.03];
 // puan kartı (çizim, "örnek")
+const starsS=(fill)=>`<svg width="400" height="76" viewBox="0 0 470 90" fill="${fill}">${[0,1,2,3,4].map(i=>`<g transform="translate(${i*94},0)">${STAR}</g>`).join('')}</svg>`;
 function rcBuild(top,cls=''){
-  const el=mk('card '+cls,`<div class="rc-h">Ortalama puan</div><div class="rc-m"><b class="n">3,1</b><div class="stars">${starsRow('#D5DAE3')}<div class="y">${starsRow('#F2B233')}</div></div></div><div class="bars">${[5,4,3,2,1].map((s,i)=>`<div class="rr"><span>${s}<svg width="34" height="34" viewBox="0 0 90 90" fill="#9AA3B2">${STAR}</svg></span><i><u style="background:${COL[i]}"></u></i></div>`).join('')}</div>`,`top:${top}px;`);
+  const el=mk('card gc '+cls,`<div style="font-size:50px;font-weight:700;color:#3C4043;line-height:1">Google puanı</div><div style="display:flex;gap:44px;align-items:center;margin-top:40px"><div style="width:400px;flex:none"><b class="n" style="display:block;font-size:300px;font-weight:700;color:#202124;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums">2,8</b><div class="stars" style="width:400px;height:76px;margin-top:26px">${starsS('#DADCE0')}<div class="y" style="height:76px">${starsS('#FBBC04')}</div></div></div><div class="bars" style="flex:1">${[5,4,3,2,1].map((s_,i)=>`<div class="rr"><span>${s_}</span><i><u style="background:#FBBC04"></u></i></div>`).join('')}</div></div>`,`top:${top}px;`);
   const set=(k,grow)=>{const d=DLOW.map((v,i)=>lerp(v,DHIGH[i],k));const avg=d.reduce((a,v,i)=>a+v*(5-i),0);
-    el.querySelector('.n').textContent=avg.toFixed(1).replace('.',',');el.querySelector('.stars .y').style.width=(avg/5*470)+'px';
+    el.querySelector('.n').textContent=avg.toFixed(1).replace('.',',');el.querySelector('.stars .y').style.width=(avg/5*400)+'px';
     el.querySelectorAll('.rr u').forEach((u,i)=>u.style.width=(d[i]/0.64*100*grow)+'%');};
   return {el,set};
 }
 const RA=rcBuild(574,'huge'),RB=rcBuild(560,'big');
 const rowEl=(rc,i)=>rc.el.querySelectorAll('.rr')[i];
 const rowsA=[0,1,2,3,4].map(k=>rowEl(RA,k));
-const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1562px`);
-const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1562px`);
+const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1525px`);
+const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1525px`);
 const qb=mk('qb','?',`left:815px;top:1500px`);
 // S2 form (gerçek) + halkalar
 const FRM=[['Yemek',5],['Hizmet',3],['Temizlik',4],['Servis',4],['Hız',4]];
-const form=mk('card',`<div style="font-size:52px;font-weight:800;color:#1F2937;line-height:1;padding:6px 36px 0;height:116px;display:flex;align-items:center">Misafir puanlıyor</div>${FRM.map(([n,v])=>`<div class="fr"><div class="fh"></div><div class="l">${n}</div><div class="stars">${starsRow('#D5DAE3')}<div class="y">${starsRow('#F2B233')}</div></div></div>`).join('')}`,`top:563px;padding:36px 16px 24px`);
+const form=mk('card',`<div style="font-size:52px;font-weight:800;color:#1F2937;line-height:1;padding:6px 36px 0;height:116px;display:flex;align-items:center">Misafir puanlıyor</div>${FRM.map(([n,v])=>`<div class="fr"><div class="fh"></div><div class="l">${n}</div><div class="stars">${starsRow('#B8C0CC')}<div class="y">${starsRow('#F2B233')}</div></div></div>`).join('')}`,`top:563px;padding:36px 16px 24px`);
 const frows=[...form.querySelectorAll('.fr')];
 // S3 panel: 4 kutu dikey → 'Onay bekleyen'e dokunuş → yorum kartına dönüşür → durum akışı
 const SH=255*950/1086,SG=28,GT=560+(1090-(4*SH+3*SG))/2;
@@ -146,7 +148,7 @@ const setT=(t)=>{
   const ob=win(t,17.3,31.45,0.4,0.3);form.style.opacity=ob;form.style.transform=`translateY(${(1-eo((t-17.3)/0.45))*22}px)`;
   frows.forEach((row,i)=>{const a=TL.rings[i],b=i<4?TL.rings[i+1]:30.8;
     row.querySelector('.fh').style.opacity=clamp((t-a)/0.35)*(t<b?1:Math.max(0,1-(t-b)/0.45));
-    row.querySelector('.y').style.width=(FRM[i][1]/5*470*eo((t-a)/0.6))+'px';});
+    row.querySelector('.y').style.width=(FRM[i][1]/5*470*eo((t-(17.9+0.55*i))/0.5))+'px';});
   // S3: 4 kutu → dokunuş (33,55) → kart dönüşür (34,0) → Okundu 34,9 → İşleme alındı 35,2 + not → Çözüldü 35,95
   const oc=win(t,31.45,34.6,0.3,0.001);sts.forEach((s_,i)=>{const e=clamp((t-31.6-i*0.15)/0.3);
     const out=i===0?1-clamp((t-34.1)/0.35):1-clamp((t-33.85)/0.3);
