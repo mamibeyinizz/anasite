@@ -24,9 +24,8 @@ if(s===1){head("…malzemenin yeni fiyatını girin.");
 if(s===2){head("Maliyet ve satış verileriyle ürünlerinizi görün:");
   const W=950,sc=W/343,H=76.2*sc,G=40,T=topY(3*H+2*G);[['st-ciro',0],['st-katki',1],['st-marj',2]].forEach(([n,i])=>add(n,65,T+i*(H+G),W));}
 if(s===3){head("Kazandıran, az kârlı, fırsat, zayıf.");
-  const sc=1.3,W=343*sc,X1=(1080-2*W-24)/2,X2=X1+W+24,gh=(228+353)*sc+54,Y1=topY(gh),Y2=Y1+228*sc+54;
-  add('box-yildiz',X1,Y1,W);add('box-cok',X2,Y1,W);add('box-gizli',X1,Y2,W);add('box-zayif',X2,Y2,W);
-  chip('Kazandıran',X1+18,Y1+203*sc-28);chip('Az kârlı',X2+18,Y1+228*sc-28);chip('Fırsat',X1+18,Y2+353*sc-28);chip('Zayıf',X2+18,Y2+247*sc-28);}
+  const sc=1.96,w=343*sc,hh=103.44*sc,G=22,gh=4*hh+3*G;let yy=topY(gh);
+  [['gr-yildiz','Kazandıran'],['gr-cok','Az kârlı'],['gr-gizli','Fırsat'],['gr-zayif','Zayıf']].forEach(([n,t])=>{add(n,65,yy,w);chip(t,65+w+24,yy+hh/2-26);yy+=hh+G});}
 if(s===5){head("Koru, maliyeti düşür, öne çıkar, gözden geçir.");
   const sc=2.1,w=311*sc,hs=[66.5,89.75,89.75,89.75],gh=hs.reduce((a,v)=>a+v*sc,0)+3*26;let yy=topY(gh);[['tp-0','Kazandıran'],['tp-1','Az kârlı'],['tp-2','Fırsat'],['tp-3','Zayıf']].forEach(([n,t],i)=>{const hp=hs[i]*sc;add(n,65,yy,w);chip(t,65+w+22,yy+hp/2-26);yy+=hp+26});}
 if(s===4){head("Yedi, otuz veya doksan günlük raporları inceleyin.");
