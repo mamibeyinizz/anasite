@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Menü Mühendisliği Reels</title>
+<style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-family:Manrope,sans-serif}
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute} .tx{font-family:Manrope,sans-serif}
+#labelA{left:65px;top:270px;width:700px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em}
+#orn{left:800px;top:270px;width:215px;height:60px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;letter-spacing:.14em;border:3px solid;border-radius:30px}
+#hook{left:65px;top:370px;width:950px;font-size:100px;line-height:1.08;font-weight:700;letter-spacing:-.02em;color:#1E3D2F}
+#hook b{font-weight:800;color:#0D2B22}
+#zam{left:65px;top:870px;width:520px;height:130px;border-radius:65px;background:#0D2B22;color:#E8C766;display:flex;align-items:center;gap:20px;padding:0 40px 0 30px;font-size:52px;font-weight:800}
+/* S2 ürün kartları */
+.pc{left:65px;width:950px;height:300px;border-radius:32px;background:#fff;padding:26px 34px;box-shadow:0 14px 40px rgba(13,43,34,.14)}
+.pc .n{font-size:56px;font-weight:800;color:#0D2B22;line-height:1}
+.br{display:flex;align-items:center;gap:22px;margin-top:22px}
+.br span{width:130px;font-size:40px;font-weight:700;color:#4B5563}
+.br i{flex:1;height:46px;border-radius:23px;background:#E7E2D3;overflow:hidden;display:block}
+.br b{display:block;height:100%;border-radius:23px;width:0}
+.sat b{background:#C9A84C} .kar b{background:#1E3D2F}
+/* S3 panel kartları */
+.pn{left:65px;width:950px;border-radius:32px;background:#F4F1E8;padding:26px 34px;color:#0D2B22}
+.pn .t{font-size:40px;font-weight:700;color:#4B5563}
+.pn .r{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:48px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#C9A84C;color:#0D2B22;border-radius:40px;padding:6px 24px 6px 14px;font-size:40px;font-weight:800}
+.pill svg{width:40px;height:40px}
+.rc{display:flex;align-items:center;gap:20px;margin-top:20px;font-size:44px;font-weight:800}
+.rc span{width:150px} .rc i{flex:1;height:40px;border-radius:20px;background:#DCD6C4;overflow:hidden;display:block} .rc b{display:block;height:100%;width:0;border-radius:20px;background:#1E3D2F}
+.rc em{font-style:normal;font-size:36px;font-weight:800;color:#1E3D2F;white-space:nowrap;opacity:0}
+/* S4 harita */
+#map{left:65px;top:340px;width:950px;height:560px}
+.bx{position:absolute;width:465px;height:272px;border-radius:30px;padding:24px 28px;border:4px solid #3B6B53;background:#1E3D2F;color:#F4F1E8;transition:none}
+.bx .nm{font-size:52px;font-weight:800;line-height:1.05}
+.bx .sb{margin-top:10px;font-size:40px;font-weight:600;line-height:1.15;color:#CFE0D6}
+.bx .tp{position:absolute;left:28px;bottom:22px;font-size:44px;font-weight:800;background:#C9A84C;color:#0D2B22;border-radius:36px;padding:4px 26px;opacity:0}
+.dt{position:absolute;width:26px;height:26px;border-radius:50%;background:#C9A84C}
+#note{left:65px;top:925px;width:950px;font-size:40px;font-weight:700;line-height:1.2;color:#E8C766}
+/* S6 aralık */
+#seg{left:65px;top:520px;width:950px;height:170px;border-radius:85px;background:#1E3D2F;display:flex;padding:14px;gap:12px}
+#seg div{flex:1;border-radius:70px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#CFE0D6}
+/* S7 */
+#ic{left:0;top:600px;width:1080px;height:300px;display:flex;justify-content:center;gap:90px}
+#ic div{width:250px;height:250px;border-radius:50%;background:#0D2B22;display:grid;place-items:center}
+#ic svg{width:130px;height:130px;stroke:#E8C766;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lst{left:65px;top:560px;width:950px;height:420px}
+.li{position:absolute;left:0;width:950px;height:124px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:52px;font-weight:800;color:#0D2B22;box-shadow:0 10px 30px rgba(13,43,34,.12)}
+.li em{font-style:normal;font-size:40px;font-weight:800;background:#0D2B22;color:#E8C766;border-radius:32px;padding:4px 24px;opacity:0}
+.cblk{left:65px;top:1040px;width:950px;height:196px;border-radius:28px;padding:0 36px;display:flex;flex-direction:column;justify-content:center;font-size:64px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+</style></head><body>
+<div id="root">
+  <div id="labelA" class="abs tx" data-role="label">MENÜ MÜHENDİSLİĞİ</div>
+  <div id="orn" class="abs tx" data-role="label">ÖRNEK</div>
+  <div id="hookL" class="abs" style="inset:0"><div id="hook" class="abs tx" data-role="hook"><span style="display:block">Malzeme</span><span style="display:block">zamlandı.</span><span style="display:block"><b>Menünüz hâlâ</b></span><span style="display:block"><b>kazandırıyor mu?</b></span></div>
+    <div id="zam" class="abs tx"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Malzeme fiyatı</span></div></div>
+  <div id="pcs">
+    <div class="pc abs" id="pc1" style="top:350px"><div class="n">Köfte</div><div class="br sat"><span>Satış</span><i><b id="s1"></b></i></div><div class="br kar"><span>Kâr</span><i><b id="k1"></b></i></div></div>
+    <div class="pc abs" id="pc2" style="top:690px"><div class="n">Sütlaç</div><div class="br sat"><span>Satış</span><i><b id="s2"></b></i></div><div class="br kar"><span>Kâr</span><i><b id="k2"></b></i></div></div>
+  </div>
+  <div id="pns">
+    <div class="pn abs" id="pn1" style="top:350px"><div class="t">Malzeme fiyatı</div><div class="r"><span>Dana kıyma</span><span class="pill" id="yf" style="opacity:0"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Yeni fiyat</span></div></div>
+    <div class="pn abs" id="pn2" style="top:590px"><div class="t">Reçeteli ürünlerin maliyeti</div>
+      <div class="rc"><span>Köfte</span><i><b id="c1"></b></i><em id="e1">yeniden hesaplandı</em></div>
+      <div class="rc"><span>Kebap</span><i><b id="c2"></b></i><em id="e2">yeniden hesaplandı</em></div>
+      <div class="rc"><span>Sarma</span><i><b id="c3"></b></i><em id="e3">yeniden hesaplandı</em></div></div>
+  </div>
+  <div id="map" class="abs">
+    <div class="bx" id="b-firsat" style="left:0;top:0"><div class="nm">Fırsat</div><div class="sb">Az satar, çok kazandırır</div><div class="tp">Öne çıkar</div></div>
+    <div class="bx" id="b-kazandiran" style="left:485px;top:0"><div class="nm">Kazandıran</div><div class="sb">Çok satar, çok kazandırır</div><div class="tp">Koru</div></div>
+    <div class="bx" id="b-zayif" style="left:0;top:288px"><div class="nm">Zayıf</div><div class="sb">Az satar, az kazandırır</div><div class="tp">Gözden geçir</div></div>
+    <div class="bx" id="b-azkarli" style="left:485px;top:288px"><div class="nm">Az kârlı</div><div class="sb">Çok satar, az kazandırır</div><div class="tp">Maliyeti düşür</div></div>
+  </div>
+  <div id="note" class="abs tx" data-role="note">Maliyeti ya da fiyatı girilmemiş<br>ürün rapora giremez.</div>
+  <div id="seg" class="abs"><div id="g0">7 gün</div><div id="g1">30 gün</div><div id="g2">90 gün</div></div>
+  <div id="ic" class="abs"><div><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></div><div><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2M15 3v2"/></svg></div></div>
+  <div id="lst" class="abs"><div class="li" id="l1" style="top:0">Köfte</div><div class="li" id="l2" style="top:142px">Kebap</div><div class="li" id="l3" style="top:284px">Sütlaç<em id="lem">Kazandıran</em></div></div>
+  <div id="over"></div>
+  <img id="logo" class="abs" src="/assets/brand/qr-menu-official-logo-v4-dark.svg" style="opacity:0;left:300px;top:340px;width:480px;height:143px">
+</div>
+<script src="../timeline-mm.js"></script>
+<script type="module">
+const TL = window.TL, KREM='#F4F1E8', Z0='#0D2B22', Z1='#1E3D2F', GOLD='#C9A84C';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k, eo=(k)=>1-Math.pow(1-clamp(k),3);
+const win=(t,a,b,fi=0.25,fo=0.16)=>clamp(Math.min((t-a)/fi,(b-t)/fo));
+const mixC=(a,b,k)=>{const p=(h)=>[1,3,5].map((i)=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],k)).toString(16).padStart(2,'0')).join('');};
+const $=(id)=>document.getElementById(id);
+await document.fonts.load('800 40px Manrope');await document.fonts.load('700 40px Manrope');await document.fonts.load('600 40px Manrope');await document.fonts.ready;
+// plakalar
+const over=$('over'),cb=[];
+TL.C.forEach((c)=>{const d=document.createElement('div');d.className='abs cblk tx';d.dataset.role='plate';d.innerHTML=c.lines.map((l)=>`<div>${l}</div>`).join('');d.style.opacity=0;over.appendChild(d);cb.push({el:d,c});});
+// harita noktaları
+const BXPOS={firsat:[0,0],kazandiran:[485,0],zayif:[0,288],azkarli:[485,288]};
+const dl=[];
+for(const [k,[bx,by]] of Object.entries(BXPOS)){[0,1,2].forEach((i)=>{const d=document.createElement('div');d.className='dt';d.style.left=(bx+405)+'px';d.style.top=(by+34+i*56)+'px';d.style.opacity=0;$('map').appendChild(d);dl.push({el:d,k,i});});}
+function setT(t){
+  const loopK=clamp((t-(TL.DUR-TL.loopFade))/TL.loopFade),keep=1-loopK;
+  let th=0;for(const c of TL.curtains)th=t>=c.at?lerp(th,c.to,clamp((t-c.at)/TL.curtainDur)):th;
+  document.body.style.background=$('root').style.background=mixC(KREM,Z0,th);const dark=th>0.5;
+  const lab=$('labelA');lab.style.color=dark?GOLD:Z1;lab.style.opacity=clamp((Math.abs(th-0.5)-0.3)*8);
+  const orn=$('orn');orn.style.color=dark?GOLD:Z1;orn.style.borderColor=dark?GOLD:Z1;
+  orn.style.opacity=Math.max(win(t,3.6,8.2,0.25,0.2),win(t,16,30.4,0.3,0.3)*0)*keep; // yalnız S2 köfte/sütlaç örneği
+  // kanca
+  const hookOp=Math.max(t<TL.hookOut[0]?1:clamp((TL.hookOut[1]-t)/(TL.hookOut[1]-TL.hookOut[0])),loopK);
+  $('hookL').style.opacity=hookOp;$('zam').style.transform=`translateY(${(1-eo((t-0.2)/0.4))*20}px)`;
+  // S2
+  const o2=win(t,3.7,8.0,0.25,0.25)*keep;$('pcs').style.opacity=o2;
+  $('s1').style.width=lerp(0,88,eo((t-3.95)/0.9))+'%';$('s2').style.width=lerp(0,34,eo((t-3.95)/0.9))+'%';
+  $('k1').style.width=lerp(0,26,eo((t-5.8)/0.9))+'%';$('k2').style.width=lerp(0,82,eo((t-5.8)/0.9))+'%';
+  // S3
+  const o3=win(t,8.0,15.8,0.3,0.25)*keep;$('pns').style.opacity=o3;
+  $('yf').style.opacity=win(t,9.5,15.6,0.25,0.2);$('yf').style.transform=`scale(${lerp(0.85,1,eo((t-9.5)/0.3))})`;
+  [['c1',12.1,70],['c2',12.55,64],['c3',13.0,58]].forEach(([id,a,w],i)=>{$(id).style.width=lerp(30,w,eo((t-a)/0.6))*(t>a-0.2?1:0)+'%';$('e'+(i+1)).style.opacity=clamp((t-a-0.5)/0.3);});
+  // S4 harita
+  const o4=win(t,15.8,30.4,0.3,0.3)*keep;$('map').style.opacity=o4;
+  for(const k of ['firsat','kazandiran','zayif','azkarli']){const b=$('b-'+k);const bx=TL.boxes.find((x)=>x.k===k);const on=clamp((t-bx.a)/0.25);const dn=t>=bx.a;
+    b.style.background=mixC(Z1,'#3B6B53',on);b.style.borderColor=mixC('#3B6B53',GOLD,on);b.style.transform=`scale(${1+0.025*on*(t<bx.a+0.8?1:0)})`;
+    const tp=TL.tips.find((x)=>x.k===k);b.querySelector('.tp').style.opacity=clamp((t-tp.a)/0.2);b.querySelector('.sb').style.opacity=t>=tp.a?0.0:1;}
+  dl.forEach(({el,k,i})=>{el.style.opacity=clamp((t-(16.2+i*0.3+(k==='kazandiran'?0:k==='azkarli'?0.1:k==='firsat'?0.2:0.3)))/0.2);});
+  $('note').style.opacity=win(t,19.7,23.8,0.3,0.25)*keep;
+  // S6
+  const o6=win(t,30.4,34.4,0.3,0.25)*keep;$('seg').style.opacity=o6;
+  TL.seg.forEach((s,i)=>{const d=$('g'+i);const on=t>=s.a&&(i===2||t<TL.seg[i+1].a);d.style.background=on?GOLD:'transparent';d.style.color=on?Z0:'#CFE0D6';});
+  // S7
+  const oi=win(t,34.4,37.2,0.3,0.2)*keep;$('ic').style.opacity=oi;
+  const ol=win(t,37.0,40.5,0.3,0.2)*Math.max(keep,0);$('lst').style.opacity=ol;
+  const k7=eo((t-37.4)/0.5);$('l3').style.top=lerp(284,0,k7)+'px';$('l1').style.top=lerp(0,142,k7)+'px';$('l2').style.top=lerp(142,284,k7)+'px';
+  $('l3').style.background=mixC('#FFFFFF','#E8C766',k7);$('lem').style.opacity=clamp((t-37.9)/0.3);
+  $('logo').style.opacity=win(t,34.6,40.2,0.3,0.2)*keep;
+  // plakalar
+  const pl=dark?KREM:Z0,ink=dark?Z0:KREM;
+  cb.forEach(({el,c})=>{el.style.opacity=win(t,c.a,c.b,0.15,0.12)*keep;el.style.background=pl;el.style.color=ink;});
+}
+window.setT=setT;window.__ready=true;
+</script></body></html>

@@ -1,0 +1,9 @@
+# Menü Mühendisliği Reels (40,5 sn) — rapor
+
+- Ses: `ses/anlatim-gozde.mp3` (ElevenLabs, 39,47 sn). Sahne ve plaka süreleri sessizlik analizine göre (`timeline-mm.js`). Telaffuz ve senkron kullanıcı tarafından dinlenip onaylanmalı.
+- Seçenek B uygulandı: panel ekranları gerçek değil, çizim (Köfte/Sütlaç/Dana kıyma örnek; sahne 2'de "ÖRNEK" etiketi). Gerçek panel: demoda malzeme yok, 10/69 ürünün maliyeti girilmiş (`ekran/`).
+- Grup adları düz dilde (Kazandıran, Az kârlı, Fırsat, Zayıf); panelde gerçek adlar Yıldız / Çok Satan / Gizli Fırsat / Zayıf Performans.
+- CTA yok. Sayı/yüzde yok. layout_check-mm: 1215 karede ihlal 0 (en küçük ekran yazısı 36 px etiket, plaka 64 px, ≤2 satır).
+- Çıktı: out/menu-muhendisligi-reels.mp4 (zeminli, −14,4 LUFS, tepe −3,0), -reels-sfx.mp4 (−14,6 LUFS); 1080×1920, 30 fps, 40,5 sn.
+- Kapak: kapak/kapak-altin-A (Menünüz hâlâ kazandırıyor mu?), -B (Çok satan kazandırır mı?).
+- Yeniden üretim: `cd render && python3 ses-uret-mm.py /tmp/mma && for i in 0 1 2 3; do node render-mm.mjs /tmp/mmf $i 4 & done; wait; ./encode-mm.sh /tmp/mmf /tmp/mma ../out`
