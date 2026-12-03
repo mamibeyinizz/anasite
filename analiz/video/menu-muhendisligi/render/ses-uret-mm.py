@@ -25,13 +25,31 @@ def pad(freqs, a, b, amp, detune=0.0, lfo=0.15):
         ph = rng.uniform(0, 6.28)
         y += np.sin(2 * np.pi * (f * (1 + detune * (k % 2 * 2 - 1))) * t + ph) * (0.7 + 0.3 * np.sin(2 * np.pi * lfo * t + ph))
     return y * env(a, b, 0.8, 0.8) * amp
-bed += pad([110, 164.8], 0, 3.9, 0.024, 0.001, 0.25)
-bed += pad([110, 116.5, 164.8], sc[2]['t0'], sc[2]['t1'] + 0.4, 0.045, 0.002, 0.3)       # merak/gerilim
-bed += pad([146.8, 220, 293.7], sc[3]['t0'], sc[3]['t1'] + 0.3, 0.04, 0.001, 0.2)         # çözüm başlıyor
-bed += pad([196, 246.9, 293.7, 392], sc[4]['t0'], sc[4]['t1'] + 0.4, 0.04, 0.0005, 0.12)  # dört grup: açık
-bed += pad([220, 277.2, 329.6], sc[6]['t0'], sc[6]['t1'] + 0.4, 0.04, 0.0003, 0.08)       # sakin
-bed += pad([196, 293.7, 392], sc[7]['t0'], DUR - 0.1, 0.05, 0.0, 0.05) * np.where(t > DUR - 1.0, np.clip((DUR - t) / 0.9, 0, 1), 1)
-for k in np.arange(8.2, 15.6, 0.5): bed += noise_burst(k, 0.05, 0.5, 70, 0.010)
+# --- yumuşak müzik yatağı: 72 bpm, Cmaj7 - Am7 - Fmaj7 - G6, yumuşak pad + hafif arpej + sade bas ---
+BPM = 72; BEAT = 60 / BPM; BAR = 4 * BEAT
+CH = [([130.81, 164.81, 196.00, 246.94], 65.41), ([110.00, 164.81, 196.00, 261.63], 55.00),
+      ([130.81, 174.61, 220.00, 329.63], 43.65), ([98.00, 146.83, 164.81, 246.94], 49.00)]
+def soft(f, a, d, amp, atk=0.9, rel=1.1):
+    n = int(d * SR); x = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * (1 + dt) * x + ph) * g for dt, ph, g in ((0, 0, 1.0), (0.0016, 1.3, 0.6), (-0.0016, 2.1, 0.6)))
+    e = np.minimum(1, x / atk) * np.minimum(1, np.maximum(0, (d - x)) / rel)
+    y = np.zeros(N); i = int(a * SR); y[i:i + n] = (s * e * amp)[: N - i]; return y
+def pluck(f, a, amp):
+    return tone(f, a, 1.6, 3.2, amp, ((1, 1.0), (2, 0.25), (3, 0.06)), 0.012)
+nb = int(np.ceil(DUR / BAR)) + 1
+for b in range(nb):
+    notes, bass = CH[b % 4]; a = b * BAR
+    if a >= DUR: break
+    last = a + BAR >= DUR - 0.5
+    for f in notes: bed += soft(f, a, BAR + 0.6, 0.011)
+    bed += soft(bass, a, BAR + 0.5, 0.030, 0.25, 0.9)
+    up = [notes[0] * 2, notes[2] * 2, notes[1] * 2, notes[3] * 2]
+    pat = [0, 1, 2, 3, 2, 1, 0, 1]
+    for k, pi in enumerate(pat):
+        ta = a + k * BEAT / 2
+        if ta < 1.0 or ta >= DUR - 1.2: continue
+        bed += pluck(up[pi], ta, 0.020 if k % 4 == 0 else 0.013)
+bed *= np.clip(t / 1.2, 0, 1) * np.where(t > DUR - 1.8, np.clip((DUR - t) / 1.6, 0, 1), 1)
 sfx = np.zeros(N)
 sfx += tone(95, 0.0, 0.45, 9, 0.8, ((1, 1), (2, 0.25))) + noise_burst(0.0, 0.08, 0.4, 40, 0.12)   # zam vuruşu
 for a_ in (3.95, 5.8): sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [a_, a_+0.9], [260, 520]))/SR) * ((t >= a_) & (t <= a_+0.9)) * 0.08   # çubuk dolumu
@@ -48,7 +66,7 @@ def lowpass(x, fc):
     a = np.exp(-2 * np.pi * fc / SR); y = np.zeros_like(x); s = 0.0
     for i in range(len(x)): s = (1 - a) * x[i] + a * s; y[i] = s
     return y
-bed = lowpass(bed, 2200)
+bed = lowpass(bed, 3200)
 def write(path, x):
     x = np.clip(x, -1, 1); w = wave.open(path, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 os.makedirs(out, exist_ok=True)
@@ -58,7 +76,7 @@ vox = np.frombuffer(raw, dtype='<f4').astype(np.float64); vox = np.pad(vox[:N], 
 ve = np.convolve(np.abs(vox), np.ones(int(0.12 * SR)) / int(0.12 * SR), 'same'); sp = (ve > 0.02).astype(float)
 sp = np.convolve(sp, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same').clip(0, 1)   # konuşma maskesi (yumuşak)
 vox *= 0.8 / max(1e-6, np.abs(vox).max())
-duck_bed = 1 - 0.75 * sp; duck_sfx = 1 - 0.55 * sp
+duck_bed = 1 - 0.5 * sp; duck_sfx = 1 - 0.55 * sp
 write(f'{out}/sfx.wav', stereo(sfx * 0.8 * duck_sfx, 0.0, 0.012) + np.stack([vox, vox], 1))
-write(f'{out}/mix.wav', stereo(bed * 0.9 * duck_bed + sfx * 0.8 * duck_sfx, 0.0, 0.012) + np.stack([vox, vox], 1))
+write(f'{out}/mix.wav', stereo(bed * 1.8 * duck_bed + sfx * 0.8 * duck_sfx, 0.0, 0.012) + np.stack([vox, vox], 1))
 print('ses üretildi')
