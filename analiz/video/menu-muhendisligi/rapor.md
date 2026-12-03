@@ -10,3 +10,6 @@
 
 ## v2 (canlı panel verisi, sarı zemin)
 Sahne 3–6 gerçek panel kesitleriyle yeniden yapıldı (demo hub, Menü Performansı Raporu kutuları, gerçek tavsiye cümleleri, filtre). Zemin yeşil yerine altın sarı. Sahne 2 (Köfte/Sütlaç) örnek; demoda bu hikâyeyi destekleyen veri yok. Demoda malzeme yok, 10/69 ürünün maliyeti girilmiş, sipariş verisi yetersiz: gerçek kutularda Yıldız 1, Çok Satan 0, Gizli Fırsat 7, Zayıf 2. Panel adları düz dil etiketleriyle eşleştirildi (Yıldız=Kazandıran, Çok Satan=Az kârlı, Gizli Fırsat=Fırsat, Zayıf Performans=Zayıf). layout_check-mm: ihlal 0.
+
+## v3 (mobil ekran görüntüleri)
+Panel kesitleri mobil görünümden (390 px, okunur): modül kartları, istatistik kartları, tavsiye kartları, filtre. Dört grup genel görünümü masaüstü kesiti (mobilde tek sütun). Sarı zemin. layout_check-mm: ihlal 0.
