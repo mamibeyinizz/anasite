@@ -61,7 +61,7 @@ sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [20.45, 20.75], [180, 360]))/SR) * 
 for k, a_ in enumerate(TL['rings']): sfx += tone([523.3, 587.3, 659.3, 698.5, 784.0][k], a_, 0.4, 7, 0.22, ((1, 1), (2, .2), (3, .06)))   # kriterler
 for k in range(4): sfx += tone(1400, 31.6 + k * 0.15, 0.05, 90, 0.2) + noise_burst(31.6 + k * 0.15, 0.006, 0.7, 400, 0.04)  # istatistik kartları
 sfx += tone(1000, 33.55, 0.08, 70, 0.22) + tone(740, 34.05, 0.4, 7, 0.2, ((1, 1), (2, .25)))   # dokunuş, kart açılır
-sfx += tone(900, 34.9, 0.05, 90, 0.12) + tone(1000, 35.2, 0.05, 90, 0.12) + tone(880, 35.95, 0.3, 8, 0.2, ((1, 1), (2, .3))) + tone(1175, 36.1, 0.3, 8, 0.16, ((1, 1), (2, .3)))  # durum adımları, çözüldü
+sfx += tone(900, 34.85, 0.05, 90, 0.12) + tone(1000, 35.45, 0.05, 90, 0.12) + tone(880, 36.2, 0.3, 8, 0.2, ((1, 1), (2, .3))) + tone(1175, 36.35, 0.3, 8, 0.16, ((1, 1), (2, .3)))  # durum adımları, çözüldü
 for k in range(5): sfx += tone(900 + 60 * k, 38.1 + k * 0.3, 0.05, 90, 0.12)                    # analiz satırları
 sfx += tone(294, 41.0, 0.6, 5, 0.2, ((1, 1), (2, .25)))                                       # uyarı (yumuşak)
 sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [45.4, 50.0], [260, 700]))/SR) * ((t >= 45.4) & (t <= 50.0)) * 0.04   # puan yükselir
