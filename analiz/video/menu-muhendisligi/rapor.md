@@ -7,3 +7,6 @@
 - Çıktı: out/menu-muhendisligi-reels.mp4 (zeminli, −14,4 LUFS, tepe −3,0), -reels-sfx.mp4 (−14,6 LUFS); 1080×1920, 30 fps, 40,5 sn.
 - Kapak: kapak/kapak-altin-A (Menünüz hâlâ kazandırıyor mu?), -B (Çok satan kazandırır mı?).
 - Yeniden üretim: `cd render && python3 ses-uret-mm.py /tmp/mma && for i in 0 1 2 3; do node render-mm.mjs /tmp/mmf $i 4 & done; wait; ./encode-mm.sh /tmp/mmf /tmp/mma ../out`
+
+## v2 (canlı panel verisi, sarı zemin)
+Sahne 3–6 gerçek panel kesitleriyle yeniden yapıldı (demo hub, Menü Performansı Raporu kutuları, gerçek tavsiye cümleleri, filtre). Zemin yeşil yerine altın sarı. Sahne 2 (Köfte/Sütlaç) örnek; demoda bu hikâyeyi destekleyen veri yok. Demoda malzeme yok, 10/69 ürünün maliyeti girilmiş, sipariş verisi yetersiz: gerçek kutularda Yıldız 1, Çok Satan 0, Gizli Fırsat 7, Zayıf 2. Panel adları düz dil etiketleriyle eşleştirildi (Yıldız=Kazandıran, Çok Satan=Az kârlı, Gizli Fırsat=Fırsat, Zayıf Performans=Zayıf). layout_check-mm: ihlal 0.
