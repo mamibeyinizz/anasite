@@ -16,3 +16,6 @@ Panel kesitleri mobil görünümden (390 px, okunur): modül kartları, istatist
 
 ## v4 (ayrı kart nesneleri, büyük başlık)
 Panel kartları mobil görünümden şeffaf arka planlı ayrı nesneler olarak kesildi (render/kes/). Altyazı plakası kalktı; ses cümleleri 100 px başlık (y 300–640), nesneler y 660–1560 bölgesinde ortalı. Dört grup kartları yalnız başlık+açıklama (ürün listesi ve tavsiye çıkarıldı; tavsiyeler ayrı sahnede). Vurgu çerçevesi altın üstünde görünsün diye koyu yeşil. layout_check-mm: 1215 karede ihlal 0 (en küçük başlık 100 px).
+
+## v5 (sözcük sözcük başlık, dikey alan)
+Başlık ses sözcük zamanlarına göre tek tek (TL.W; sessizlik mikro-boşluklarına yaslı tahmin; ≤3 harfli ve <0,2 sn sözcükler bir sonrakiyle birleşir). Kanca sahnesi dolduruldu (yükselen fiyat çubukları). Nesne bölgesi y 590–1640, başlık y 262–532. layout_check-mm: ihlal 0, en küçük başlık 118 px. Sözcük zamanları tahmindir; dinleyip doğrulanmalı.
