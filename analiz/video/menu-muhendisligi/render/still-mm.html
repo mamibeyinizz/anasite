@@ -3,37 +3,32 @@
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;font-family:Manrope,sans-serif}
 body{background:linear-gradient(155deg,#ECCD70 0%,#C9A84C 70%,#B8963E 100%)}
-#lab{position:absolute;left:65px;top:270px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em;color:#1E3D2F}
+#lab{position:absolute;left:65px;top:236px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em;color:#1E3D2F}
 .o{position:absolute;filter:drop-shadow(0 14px 22px rgba(13,43,34,.28)) drop-shadow(0 2px 4px rgba(13,43,34,.18))}
 .o img{display:block}
 .ring{position:absolute;border:6px solid #0D2B22;border-radius:26px;box-shadow:0 0 0 4px rgba(236,205,112,.9)}
 .ch{position:absolute;background:#0D2B22;color:#E8C766;font-size:40px;font-weight:800;line-height:1;border-radius:30px;padding:8px 22px}
-.pl{position:absolute;left:65px;top:1040px;width:950px;height:196px;border-radius:28px;background:#0D2B22;color:#F4F1E8;padding:0 36px;display:flex;flex-direction:column;justify-content:center;font-size:64px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.hd{position:absolute;left:65px;top:300px;width:950px;height:340px;font-size:100px;line-height:1.06;font-weight:800;letter-spacing:-.03em;color:#0D2B22;display:flex;align-items:flex-start}
 #note{position:absolute;left:65px;top:965px;width:950px;font-size:40px;font-weight:700;color:#0D2B22}
 </style></head><body><div id="lab">MENÜ MÜHENDİSLİĞİ</div><div id="stage"></div><script>
 const s=+new URLSearchParams(location.search).get('s')||1;const st=document.getElementById('stage');
-const add=(src,x,y,w,extra='')=>{const d=document.createElement('div');d.className='o';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;`+extra;d.innerHTML=`<img src="kes/${src}.png" style="width:${w}px">`;st.appendChild(d);return d};
-const plate=(a,b)=>{const p=document.createElement('div');p.className='pl';p.innerHTML=`<div>${a}</div><div>${b}</div>`;st.appendChild(p)};
+const add=(src,x,y,w)=>{const d=document.createElement('div');d.className='o';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;`;d.innerHTML=`<img src="kes/${src}.png" style="width:${w}px">`;st.appendChild(d);return d};
+const head=(t)=>{const p=document.createElement('div');p.className='hd';p.textContent=t;st.appendChild(p)};
 const ring=(x,y,w,h)=>{const r=document.createElement('div');r.className='ring';r.style.cssText=`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`;st.appendChild(r)};
 const chip=(t,x,y)=>{const c=document.createElement('div');c.className='ch';c.style.cssText=`left:${x}px;top:${y}px`;c.textContent=t;st.appendChild(c)};
 document.fonts.ready.then(()=>{document.body.dataset.ready=1});
-if(s===1){ // modül kartları: ayrı objeler
-  const W=724,H=210,X=178;[['mod-rapor',0],['mod-maliyet',1],['mod-malzeme',2]].forEach(([n,i])=>add(n,X,350+i*(H+20),W));
-  ring(X,350+2*(H+20),W,H);plate("…malzemenin yeni","fiyatını girin.");}
-if(s===2){ // istatistik kartları
-  const W=892,H=198,X=94;[['st-ciro',0],['st-katki',1],['st-marj',2]].forEach(([n,i])=>add(n,X,360+i*(H+24),W));
-  plate("Maliyet ve satış verileriyle","ürünlerinizi görün:");}
-if(s===3){ // dört grup: ayrı kutular, çipler alt kenarda
-  const sc=1.0,W=343*sc,X1=(1080-2*W-24)/2,X2=X1+W+24,Y1=350,Y2=Y1+228*sc+54;
+const Z0=660,ZH=900; const topY=(gh)=>Z0+(ZH-gh)/2;
+if(s===1){head("…malzemenin yeni fiyatını girin.");
+  const W=900,sc=W/362,H=105.08*sc,G=24,T=topY(3*H+2*G),X=(1080-W)/2;[['mod-rapor',0],['mod-maliyet',1],['mod-malzeme',2]].forEach(([n,i])=>add(n,X,T+i*(H+G),W));
+  ring(X,T+2*(H+G),W,H);}
+if(s===2){head("Maliyet ve satış verileriyle ürünlerinizi görün:");
+  const W=950,sc=W/343,H=76.2*sc,G=40,T=topY(3*H+2*G);[['st-ciro',0],['st-katki',1],['st-marj',2]].forEach(([n,i])=>add(n,65,T+i*(H+G),W));}
+if(s===3){head("Kazandıran, az kârlı, fırsat, zayıf.");
+  const sc=1.3,W=343*sc,X1=(1080-2*W-24)/2,X2=X1+W+24,gh=(228+353)*sc+54,Y1=topY(gh),Y2=Y1+228*sc+54;
   add('box-yildiz',X1,Y1,W);add('box-cok',X2,Y1,W);add('box-gizli',X1,Y2,W);add('box-zayif',X2,Y2,W);
-  chip('Kazandıran',X1+18,Y1+203*sc-28);chip('Az kârlı',X2+18,Y1+228*sc-28);chip('Fırsat',X1+18,Y2+353*sc-28);chip('Zayıf',X2+18,Y2+247*sc-28);
-  plate("Kazandıran, az kârlı,","fırsat, zayıf.");}
-if(s===4){ // filtre
-  add('filtre',162,350,755);plate("Yedi, otuz veya","doksan günlük…");}
-if(s===5){ // tavsiye kartları
-  const sc=2.05,W=311*sc,X=65,hs=[66.5,89.75,89.75,89.75].map(v=>v*sc);let y=352;
-  [['tp-0','Kazandıran'],['tp-1','Az kârlı'],['tp-2','Fırsat'],['tp-3','Zayıf']].forEach(([n,t],i)=>{});
-  const W2=311*1.62;hs.forEach((_,i)=>{});
-  let yy=352;[['tp-0','Kazandıran',66.5],['tp-1','Az kârlı',89.75],['tp-2','Fırsat',89.75],['tp-3','Zayıf',89.75]].forEach(([n,t,hh])=>{const w=311*1.62,h=hh*1.62;add(n,65,yy,w);chip(t,65+w+22,yy+h/2-26);yy+=h+22});
-  plate("koru, maliyeti düşür,","öne çıkar, gözden geçir.");}
+  chip('Kazandıran',X1+18,Y1+203*sc-28);chip('Az kârlı',X2+18,Y1+228*sc-28);chip('Fırsat',X1+18,Y2+353*sc-28);chip('Zayıf',X2+18,Y2+247*sc-28);}
+if(s===5){head("Koru, maliyeti düşür, öne çıkar, gözden geçir.");
+  const sc=2.1,w=311*sc,hs=[66.5,89.75,89.75,89.75],gh=hs.reduce((a,v)=>a+v*sc,0)+3*26;let yy=topY(gh);[['tp-0','Kazandıran'],['tp-1','Az kârlı'],['tp-2','Fırsat'],['tp-3','Zayıf']].forEach(([n,t],i)=>{const hp=hs[i]*sc;add(n,65,yy,w);chip(t,65+w+22,yy+hp/2-26);yy+=hp+26});}
+if(s===4){head("Yedi, otuz veya doksan günlük raporları inceleyin.");
+  const W=910,sc=W/343,H=299.2*sc;add("filtre",(1080-W)/2,topY(H),W);}
 </script></body></html>
