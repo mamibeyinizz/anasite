@@ -42,6 +42,25 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .tr-bar{position:relative;height:24px;border-radius:12px;background:#EEF0F4;margin-top:10px;overflow:hidden}
 .tr-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:12px}
 .tr-bar .o{background:#D3D8E1}
+.rip{position:absolute;border-radius:50%;border:7px solid rgba(20,114,75,.55);opacity:0;width:60px;height:60px}
+.rv-h{display:flex;align-items:center;justify-content:space-between}
+.rv-p{font-size:48px;font-weight:800;border-radius:36px;padding:8px 26px;background:#FDEBD3;color:#A9560B;font-variant-numeric:tabular-nums}
+.rv-b{font-size:36px;font-weight:800;border-radius:30px;padding:9px 26px;background:#E4ECFB;color:#2B52A8}
+.rv-n{font-size:46px;font-weight:800;color:#1F2937;margin-top:22px;line-height:1.1}
+.rv-m{font-size:34px;font-weight:600;color:#6B7280;margin-top:6px}
+.rv-t{font-size:42px;font-weight:500;color:#1F2937;line-height:1.38;margin-top:20px}
+.rv-c{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.rv-c span{font-size:34px;font-weight:700;border-radius:28px;padding:8px 22px;font-variant-numeric:tabular-nums}
+.g{background:#E3F5EC;color:#14724B}.rd{background:#FDE8E4;color:#B3321F}.yl{background:#FFF3D6;color:#8A5A00}
+.rv-s{display:flex;align-items:flex-start;margin-top:30px;position:relative}
+.rv-s div{flex:1;text-align:center;font-size:31px;font-weight:700;color:#9AA3B2;position:relative;padding-top:46px;line-height:1.15}
+.rv-s div:before{content:'';position:absolute;left:50%;top:6px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#D5DAE3;z-index:2}
+.rv-s div:after{content:'';position:absolute;left:-50%;right:50%;top:17px;height:6px;background:#D5DAE3;z-index:1}
+.rv-s div:first-child:after{display:none}
+.rv-s div.on{color:#1F2937}.rv-s div.on:before,.rv-s div.on:after{background:#2FA36B}
+.rv-s div.cur:before{box-shadow:0 0 0 8px rgba(47,163,107,.25)}
+.rv-f{font-size:36px;font-weight:600;color:#4B5563;margin-top:26px;padding:20px 24px;border-radius:26px;background:#F4F6F9;line-height:1.3}
+.rv-f b{color:#1F2937;font-weight:800}
 .leg{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px}
 .leg span{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:#4B5563}
 .leg i{width:26px;height:26px;border-radius:50%;display:block}
@@ -84,11 +103,22 @@ const qb=mk('qb','?',`left:815px;top:1500px`);
 const FRM=[['Yemek',5],['Hizmet',3],['Temizlik',4],['Servis',4],['Hız',4]];
 const form=mk('card',`<div style="font-size:52px;font-weight:800;color:#1F2937;line-height:1;padding:6px 36px 0;height:116px;display:flex;align-items:center">Misafir puanlıyor</div>${FRM.map(([n,v])=>`<div class="fr"><div class="fh"></div><div class="l">${n}</div><div class="stars">${starsRow('#D5DAE3')}<div class="y">${starsRow('#F2B233')}</div></div></div>`).join('')}`,`top:563px;padding:36px 16px 24px`);
 const frows=[...form.querySelectorAll('.fr')];
-// S3 panel: 4 kutu dikey, sonra durum çipleri, sonra yorum kartı
+// S3 panel: 4 kutu dikey → 'Onay bekleyen'e dokunuş → yorum kartına dönüşür → durum akışı
 const SH=255*950/1086,SG=28,GT=560+(1090-(4*SH+3*SG))/2;
 const sts=['st-onay','st-toplam','st-ort','st-form'].map((n,i)=>img(n,65,GT+i*(SH+SG),950));
-const WH=756*950/1050,wf=img('wf-chips',65,560+(1090-WH)/2,950);
-const RV=880,RH=1275*RV/1056,rv=img('rv-kart',(1080-RV)/2,560+(1090-RH)/2,RV);
+{const k=950/1086;const p=document.createElement('div');p.style.cssText=`position:absolute;left:${44}px;top:${103}px;width:70px;height:63px;background:#fff;display:flex;align-items:center;padding-left:6px;font-size:${Math.round(67*k)}px;font-weight:800;color:#14241F;font-family:Manrope`;p.textContent='1';sts[0].appendChild(p);}
+const rip=mk('rip','',`left:${65+640}px;top:${GT+SH/2-30}px`);
+const CR=[['Yemek',5],['Hizmet',2],['Temizlik',4],['Servis',2],['Hız',1]];
+const rv=mk('card',`<div class="rv"><div class="rv-h"><span class="rv-p">2,8 ★</span><span class="rv-b" id="rvb">Yeni</span></div>
+<div class="rv-n">Elif K.</div><div class="rv-m">Masa 7 · 2 dk önce</div>
+<div class="rv-t">Yemekler çok lezzetliydi ama siparişimiz 35 dakika sonra geldi. Garson da ilgilenmedi.</div>
+<div class="rv-c">${CR.map(([n,v])=>`<span class="${v>=4?'g':v>=3?'yl':'rd'}">${n} ${v}</span>`).join('')}</div>
+<div class="rv-s" id="rvs"><div>Yeni</div><div>Okundu</div><div>İşleme alındı</div><div>Çözüldü</div></div>
+<div class="rv-f"><b>Atanan:</b> Salon sorumlusu</div>
+<div class="rv-f" id="rvn" style="margin-top:14px"><b>İç not:</b> <span id="rvnt"></span></div></div>`,`left:100px;width:880px;top:560px;padding:44px 48px;transform-origin:0 0`);
+const rvh=rv.offsetHeight;rv.style.top=(560+(1090-rvh)/2)+'px';
+const rvTop=560+(1090-rvh)/2,rvK={dx:65-100,dy:GT-rvTop,sx:950/880,sy:SH/rvh};
+const NOTE='Masaya gidildi, tatlı ikram edildi.';
 // S4 kriter analizi (çizim, örnek veri): bu hafta / geçen hafta
 const TRD=[['Yemek',4.7,4.8],['Hizmet',4.5,3.4],['Temizlik',4.4,4.4],['Servis',4.2,4.3],['Hız',4.1,4.0]];
 const f1=(v)=>v.toFixed(1).replace('.',',');
@@ -118,19 +148,26 @@ const setT=(t)=>{
   frows.forEach((row,i)=>{const a=TL.rings[i],b=i<4?TL.rings[i+1]:30.8;
     row.querySelector('.fh').style.opacity=clamp((t-a)/0.35)*(t<b?1:Math.max(0,1-(t-b)/0.45));
     row.querySelector('.y').style.width=(FRM[i][1]/5*470*eo((t-a)/0.6))+'px';});
-  // S3: istatistik (31,6–34,8) → durum çipleri (34,9–37,3) → yorum kartı (37,4–39,7)
-  const oc=win(t,31.45,34.85,0.3,0.3);sts.forEach((s_,i)=>{s_.style.opacity=clamp((t-31.6-i*0.15)/0.3)*oc;s_.style.transform=`translateY(${(1-eo((t-31.6-i*0.15)/0.45))*20}px)`});
-  wf.style.opacity=win(t,34.85,37.35,0.3,0.25);
-  const od=win(t,37.4,39.75,0.3,0.3);rv.style.opacity=od;rv.style.transform=`translateY(${(1-eo((t-37.4)/0.45))*24}px)`;
+  // S3: 4 kutu → dokunuş (33,55) → kart dönüşür (34,0) → Okundu 34,9 → İşleme alındı 35,2 + not → Çözüldü 35,95
+  const oc=win(t,31.45,34.6,0.3,0.001);sts.forEach((s_,i)=>{const e=clamp((t-31.6-i*0.15)/0.3);
+    const out=i===0?1-clamp((t-34.1)/0.35):1-clamp((t-33.85)/0.3);
+    s_.style.opacity=e*out*oc;s_.style.transform=`translateY(${(1-eo((t-31.6-i*0.15)/0.45))*20}px) scale(${i===0?1-0.025*Math.sin(Math.PI*clamp((t-33.55)/0.3)):1})`});
+  {const k=clamp((t-33.55)/0.6);rip.style.opacity=(1-k)*(t>=33.55?0.9:0);rip.style.transform=`scale(${1+k*3})`;}
+  const mk_=eo((t-34.0)/0.55);rv.style.opacity=clamp((t-34.0)/0.2)*(1-clamp((t-37.7)/0.2));
+  rv.style.transform=`translate(${(1-mk_)*rvK.dx}px,${(1-mk_)*rvK.dy}px) scale(${lerp(rvK.sx,1,mk_)},${lerp(rvK.sy,1,mk_)})`;
+  rv.querySelector('.rv').style.opacity=clamp((mk_-0.55)/0.45);
+  {const st=t<34.9?0:t<35.2?1:t<35.95?2:3;[...$('rvs').children].forEach((d,i)=>{d.className=i<=st?'on'+(i===st?' cur':''):''});
+   const b=$('rvb');b.textContent=['Yeni','Okundu','İşleme alındı','Çözüldü ✓'][st];b.style.background=['#E4ECFB','#E4ECFB','#FFF3D6','#E3F5EC'][st];b.style.color=['#2B52A8','#2B52A8','#8A5A00','#14724B'][st];
+   $('rvnt').textContent=NOTE.slice(0,Math.floor(NOTE.length*clamp((t-35.25)/0.7)));}
   // S4: kriter bazlı analiz
-  const oe=win(t,39.72,46.5,0.3,0.4);tr.style.opacity=oe;
-  trr.forEach((row,i)=>{const a=39.95+i*0.3,k=eo((t-a)/0.6);row.style.opacity=clamp((t-a)/0.25);
+  const oe=win(t,37.9,44.8,0.3,0.4);tr.style.opacity=oe;
+  trr.forEach((row,i)=>{const a=38.1+i*0.3,k=eo((t-a)/0.6);row.style.opacity=clamp((t-a)/0.25);
     row.querySelector('.c').style.width=(k*row.querySelector('.c').dataset.w)+'%';});
-  const hk=clamp((t-42.5)/0.4);trr[1].style.background=`rgba(253,232,228,${hk})`;
-  $('tral').style.opacity=clamp((t-43.2)/0.3)*oe;$('tral').style.transform=`translateY(${(1-eo((t-43.2)/0.4))*20}px)`;
+  const hk=clamp((t-40.5)/0.4);trr[1].style.background=`rgba(253,232,228,${hk})`;
+  $('tral').style.opacity=clamp((t-41.1)/0.3)*oe;$('tral').style.transform=`translateY(${(1-eo((t-41.1)/0.4))*20}px)`;
   // S5: kapanış (puan toparlanır)
-  const of=win(t,46.55,TL.DUR,0.4,0.3)*keep;RB.el.style.opacity=of;RB.set(eo((t-47.1)/4.6),1);
-  $('logo').style.opacity=win(t,47.0,TL.DUR-0.3,0.3,0.2)*keep;
+  const of=win(t,44.85,TL.DUR,0.4,0.3)*keep;RB.el.style.opacity=of;RB.set(eo((t-45.4)/4.6),1);
+  $('logo').style.opacity=win(t,45.3,TL.DUR-0.3,0.3,0.2)*keep;
 };
 window.setT=setT;window.__ready=true;
 </script></body></html>

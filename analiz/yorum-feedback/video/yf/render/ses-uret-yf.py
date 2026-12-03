@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QR Masa Reels sesi — yalnız numpy sentezi (telifsiz). Çıktı: ham wav'lar (bed.wav, sfx.wav). Anlatım/telaffuz YOK."""
 import numpy as np, json, subprocess, sys, os, wave
-SR = 48000; DUR = 52.5; N = int(SR * DUR)
+SR = 48000; DUR = 50.7; N = int(SR * DUR)
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 TL = json.loads(subprocess.check_output(['node', '-e', "console.log(JSON.stringify(require('../timeline-yf.js')))"], cwd=os.path.dirname(os.path.abspath(__file__))))
 rng = np.random.default_rng(7)
@@ -60,11 +60,12 @@ sfx += tone(784, 17.5, 0.5, 6, 0.2, ((1, 1), (2, .2), (3, .08)))                
 sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [20.45, 20.75], [180, 360]))/SR) * ((t >= 20.45) & (t <= 20.75)) * 0.07   # perde
 for k, a_ in enumerate(TL['rings']): sfx += tone([523.3, 587.3, 659.3, 698.5, 784.0][k], a_, 0.4, 7, 0.22, ((1, 1), (2, .2), (3, .06)))   # kriterler
 for k in range(4): sfx += tone(1400, 31.6 + k * 0.15, 0.05, 90, 0.2) + noise_burst(31.6 + k * 0.15, 0.006, 0.7, 400, 0.04)  # istatistik kartları
-sfx += tone(1000, 34.9, 0.06, 80, 0.18) + tone(740, 37.4, 0.4, 7, 0.22, ((1, 1), (2, .25)))   # akış çipleri, yorum kartı
-for k in range(5): sfx += tone(900 + 60 * k, 39.95 + k * 0.3, 0.05, 90, 0.12)                    # analiz satırları
-sfx += tone(294, 43.2, 0.6, 5, 0.2, ((1, 1), (2, .25)))                                       # uyarı (yumuşak)
-sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [47.1, 51.7], [260, 700]))/SR) * ((t >= 47.1) & (t <= 51.7)) * 0.04   # puan yükselir
-sfx += tone(392, 49.9, 1.2, 4, 0.14) + tone(587, 49.9, 1.2, 4, 0.1) + tone(784, 51.2, 1.0, 4, 0.1)
+sfx += tone(1000, 33.55, 0.08, 70, 0.22) + tone(740, 34.05, 0.4, 7, 0.2, ((1, 1), (2, .25)))   # dokunuş, kart açılır
+sfx += tone(900, 34.9, 0.05, 90, 0.12) + tone(1000, 35.2, 0.05, 90, 0.12) + tone(880, 35.95, 0.3, 8, 0.2, ((1, 1), (2, .3))) + tone(1175, 36.1, 0.3, 8, 0.16, ((1, 1), (2, .3)))  # durum adımları, çözüldü
+for k in range(5): sfx += tone(900 + 60 * k, 38.1 + k * 0.3, 0.05, 90, 0.12)                    # analiz satırları
+sfx += tone(294, 41.1, 0.6, 5, 0.2, ((1, 1), (2, .25)))                                       # uyarı (yumuşak)
+sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [45.4, 50.0], [260, 700]))/SR) * ((t >= 45.4) & (t <= 50.0)) * 0.04   # puan yükselir
+sfx += tone(392, 48.2, 1.2, 4, 0.14) + tone(587, 48.2, 1.2, 4, 0.1) + tone(784, 49.5, 1.0, 4, 0.1)
 def stereo(x, pan=0.0, wide=0.0):
     d = np.roll(x, int(wide * SR)); L = x * (1 - pan) * .5 + d * .1; R = x * (1 + pan) * .5 + np.roll(x, 0) * .1; return np.stack([L, R], 1)
 def lowpass(x, fc):

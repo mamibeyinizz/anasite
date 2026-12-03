@@ -12,6 +12,6 @@ for v in "reels:mix_n" "reels-sfx:sfx_n"; do
   name=${v%%:*}; wav=${v##*:}
   ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$F/f_%04d.png" -i "$A/$wav.wav" \
     -vf "scale=1080:1920:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -profile:v high -preset slow -b:v 6M -minrate 6M -maxrate 6M -bufsize 12M -x264-params nal-hrd=cbr -pix_fmt yuv420p \
-    -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30 -c:a aac -b:a 192k -ar 48000 -ac 2 -t ${DUR:-52.5} -movflags +faststart "$O/yorum-feedback-$name.mp4"
+    -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30 -c:a aac -b:a 192k -ar 48000 -ac 2 -t ${DUR:-50.7} -movflags +faststart "$O/yorum-feedback-$name.mp4"
 done
 ls -la "$O"
