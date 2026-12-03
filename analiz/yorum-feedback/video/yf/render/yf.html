@@ -26,8 +26,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .rr u{display:block;height:100%;border-radius:17px;width:0;text-decoration:none}
 .pill{position:absolute;display:flex;align-items:center;gap:14px;font-size:50px;font-weight:800;line-height:1;border-radius:60px;padding:18px 34px 18px 26px;opacity:0;white-space:nowrap}
 .ok{background:#E3F5EC;color:#14724B}
-.qb{position:absolute;width:190px;height:190px;border-radius:50%;background:#0D2B22;color:#E8C766;display:grid;place-items:center;font-size:130px;font-weight:800;opacity:0}
+.qb{position:absolute;width:150px;height:150px;border-radius:50%;background:#0D2B22;color:#E8C766;display:grid;place-items:center;font-size:104px;font-weight:800;opacity:0}
 .big .rc-h{font-size:56px}.big .rc-m{margin-top:26px}.big .rc-m b{font-size:240px}.big .rr{height:84px;margin-top:16px}.big .rr span{font-size:52px;width:76px}.big .rr i{height:46px;border-radius:23px}.big .rr u{border-radius:23px}
+.huge .rc-h{font-size:56px}.huge .rc-m{margin-top:26px}.huge .rc-m b{font-size:240px}.huge .rr{height:94px;margin-top:16px}.huge .rr span{font-size:54px;width:78px}.huge .rr i{height:50px;border-radius:25px}.huge .rr u{border-radius:25px}
 .leg{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px}
 .leg span{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:#4B5563}
 .leg i{width:26px;height:26px;border-radius:50%;display:block}
@@ -36,7 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
   <div id="labelA" class="abs tx" data-role="label">YORUM &amp; GERİ BİLDİRİM</div>
   <div id="orn" class="abs tx" data-role="label">ÖRNEK</div>
   <div id="stage"></div><div id="heads"></div>
-  <img id="logo" class="abs" src="/assets/brand/qr-menu-official-logo-v4-dark.svg" style="opacity:0;left:260px;top:1470px;width:560px;height:166px">
+  <img id="logo" class="abs" src="/assets/brand/qr-menu-official-logo-v4-dark.svg" style="opacity:0;left:300px;top:1500px;width:480px;height:142px">
 </div>
 <script src="../timeline-yf.js"></script>
 <script type="module">
@@ -61,43 +62,37 @@ function rcBuild(top,cls=''){
     el.querySelectorAll('.rr u').forEach((u,i)=>u.style.width=(d[i]/0.64*100*grow)+'%');};
   return {el,set};
 }
-const RA=rcBuild(640,'big'),RB=rcBuild(660);
+const RA=rcBuild(574,'huge'),RB=rcBuild(560,'big');
 const rowEl=(rc,i)=>rc.el.querySelectorAll('.rr')[i];
-const r1=rowEl(RA,3),r2=rowEl(RA,4);
-const cardRect=RA.el.getBoundingClientRect();
-const rr=(e)=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]};
-const ra=rr(r1),rb=rr(r2);
-const ringA=ring(ra[0]-10,ra[1]-4,ra[2]+20,rb[1]+rb[3]-ra[1]+8);
-const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1600px`);
-const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1600px`);
-const qb=mk('qb','?',`left:815px;top:1560px`);
+const rowsA=[0,1,2,3,4].map(k=>rowEl(RA,k));
+const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1562px`);
+const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1562px`);
+const qb=mk('qb','?',`left:815px;top:1500px`);
 // S2 form (gerçek) + halkalar
-const FW=950,FS=FW/1050,FH=888*FS,FT=590+(1050-FH)/2;
+const FW=950,FS=FW/1200,FH=1257*FS,FT=560+(1090-FH)/2;
 const form=img('form-kriter',65,FT,FW);
-const rowsCss=[[21,40],[67,40],[113,40],[159,40],[205,66]];
-const frings=rowsCss.map(([y,h])=>ring(65+21*2.714*0+57,FT+y*2.714+ -4,836,h*2.714+8));
-// S3 panel: istatistikler + iş akışı, sonra yorum kartı
-const SW=455,sh=(h)=>h*SW/525;
-const stH=[sh(207),sh(207),sh(252),sh(252)];
-const GH=stH[0]+30+stH[2]+50+950*369/1056, GT=590+(1050-GH)/2;
-const sts=[img('st-onay',65,GT,SW),img('st-toplam',65+SW+40,GT,SW),img('st-ort',65,GT+stH[0]+30,SW),img('st-form',65+SW+40,GT+stH[0]+30,SW)];
-const wf=img('wf-chips',65,GT+stH[0]+30+stH[2]+50,950);
-const RV=840,RH=1275*RV/1056,rv=img('rv-kart',(1080-RV)/2,590+(1050-RH)/2,RV);
+const CY=[156,392,626,860,1094];
+const frings=CY.map(cy=>ring(65+90*FS,FT+(cy-80)*FS,1000*FS,160*FS));
+// S3 panel: 4 kutu dikey, sonra durum çipleri, sonra yorum kartı
+const SH=255*950/1086,SG=28,GT=560+(1090-(4*SH+3*SG))/2;
+const sts=['st-onay','st-toplam','st-ort','st-form'].map((n,i)=>img(n,65,GT+i*(SH+SG),950));
+const WH=756*950/1050,wf=img('wf-chips',65,560+(1090-WH)/2,950);
+const RV=880,RH=1275*RV/1056,rv=img('rv-kart',(1080-RV)/2,560+(1090-RH)/2,RV);
 // S4 trend (çizim, "örnek")
 const KEYS=[['Yemek','#4C7BD9',[4.6,4.7,4.6,4.8,4.7,4.8]],['Temizlik','#2FA36B',[4.3,4.4,4.3,4.4,4.5,4.4]],['Atmosfer','#8B5CF6',[4.0,4.1,4.2,4.1,4.2,4.3]],['Fiyat','#E8A33D',[3.9,3.8,3.9,4.0,3.9,3.9]],['Hizmet','#E0583F',[4.5,4.4,4.5,4.4,4.3,3.4]]];
-const px=(i)=>20+i*162,py=(v)=>360-(v-3.2)/1.8*340;
+const px=(i)=>20+i*162,py=(v)=>30+(5.0-v)/1.8*500;
 const paths=KEYS.map(([n,c,vs])=>vs.map((v,i)=>(i?'L':'M')+px(i)+' '+py(v)).join(' '));
 const tr=mk('card',`<div style="font-size:56px;font-weight:800;color:#1F2937;line-height:1">Kriter trendi</div><div style="font-size:36px;font-weight:600;color:#6B7280;margin-top:10px">Haftalık ortalama</div>
 <div class="leg">${KEYS.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
-<svg width="850" height="380" viewBox="0 0 850 380" style="margin-top:26px;display:block">${[0,1,2,3].map(i=>`<line x1="0" x2="850" y1="${20+i*113}" y2="${20+i*113}" stroke="#E5E9F0" stroke-width="2"/>`).join('')}${paths.map((d,i)=>`<path d="${d}" fill="none" stroke="${KEYS[i][1]}" stroke-width="${i===4?9:6}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="tl"/>`).join('')}<circle id="trdot" cx="${px(5)}" cy="${py(3.4)}" r="16" fill="#E0583F" opacity="0"/></svg>
-<div id="tral" style="position:absolute;left:52px;right:52px;bottom:44px;height:104px;border-radius:52px;background:#FDE8E4;color:#B3321F;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0"><svg width="40" height="40" viewBox="0 0 24 24" fill="#B3321F"><path d="M12 19L3 6h18z"/></svg>Hizmet · son 7 günde düştü</div>`,`top:640px;height:880px`);
+<svg width="850" height="560" viewBox="0 0 850 560" style="margin-top:26px;display:block">${[0,1,2,3].map(i=>`<line x1="0" x2="850" y1="${30+i*166.7}" y2="${30+i*166.7}" stroke="#E5E9F0" stroke-width="2"/>`).join('')}${paths.map((d,i)=>`<path d="${d}" fill="none" stroke="${KEYS[i][1]}" stroke-width="${i===4?9:6}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="tl"/>`).join('')}<circle id="trdot" cx="${px(5)}" cy="${py(3.4)}" r="16" fill="#E0583F" opacity="0"/></svg>
+<div id="tral" style="position:absolute;left:52px;right:52px;bottom:44px;height:104px;border-radius:52px;background:#FDE8E4;color:#B3321F;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0"><svg width="40" height="40" viewBox="0 0 24 24" fill="#B3321F"><path d="M12 19L3 6h18z"/></svg>Hizmet · son 7 günde düştü</div>`,`top:585px;height:1050px`);
 const tls=[...tr.querySelectorAll('.tl')];
 // başlıklar: öbek öbek, kelime kelime birikerek
 const wds=TL.P.map(({w,a,b},i)=>{const d=document.createElement('div');d.className='ph tx';d.dataset.role='head';d.style.opacity=0;
   const sp=w.map(([x,t])=>{const e=document.createElement('span');e.textContent=x;d.appendChild(e);return {e,t};});
-  $('heads').appendChild(d);const maxH=330;let fs=i===0?112:94;d.style.fontSize=fs+'px';
-  while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>64){fs-=2;d.style.fontSize=fs+'px';}
-  d.style.top=Math.max(262,578-d.scrollHeight)+'px';return {el:d,a,b,fs,sp};});
+  $('heads').appendChild(d);const maxH=262;let fs=i===0?112:94;d.style.fontSize=fs+'px';
+  while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>60){fs-=2;d.style.fontSize=fs+'px';}
+  d.style.top=(262+Math.max(0,(262-d.scrollHeight)/2))+'px';return {el:d,a,b,fs,sp};});
 const setT=(t)=>{
   const loopK=clamp((t-(TL.DUR-TL.loopFade))/TL.loopFade),keep=1-loopK;
   let th=0;for(const c of TL.curtains)th=t>=c.at?lerp(th,c.to,clamp((t-c.at)/TL.curtainDur)):th;
@@ -106,16 +101,16 @@ const setT=(t)=>{
   wds.forEach(({el,a,b,sp},i)=>{const nx=wds[i+1];const end=(nx&&nx.a-b<0.8)?nx.a-0.04:b+0.35;const o=clamp((t-a)/0.05)*(t<end?1:Math.max(0,1-(t-end)/0.1));el.style.opacity=o*keep;sp.forEach(({e,t:ts})=>{const k2=eo((t-ts)/0.14);e.style.opacity=k2;e.style.transform=`translateY(${(1-k2)*18}px)`;});});
   // S1: puan kartı
   const oa=win(t,-1,17.7,0.3,0.35);RA.el.style.opacity=oa;RA.set(0,eo((t-0.2)/1.0));
-  ringA.style.opacity=win(t,6.0,10.9,0.2,0.2)*oa;
+  {const dk=win(t,6.0,10.9,0.3,0.3);rowsA.forEach((e,k)=>{e.style.opacity=k<3?lerp(1,.3,dk):1;});}
   pill1.style.opacity=clamp((t-11.5)/0.2)*oa;pill2.style.opacity=clamp((t-12.4)/0.2)*oa;
   const qk=eo((t-16.15)/0.35);qb.style.opacity=qk*oa;qb.style.transform=`scale(${lerp(.6,1,qk)})`;
   // S2: gerçek form + halkalar
   const ob=win(t,17.3,31.0,0.4,0.3);form.style.opacity=ob;form.style.transform=`translateY(${(1-eo((t-17.3)/0.45))*22}px)`;
   frings.forEach((r,i)=>{const a=TL.rings[i],b=i<4?TL.rings[i+1]:30.7;r.style.opacity=clamp((t-a)/0.12)*(t<b-0.02?1:Math.max(0,1-(t-b+0.02)/0.1))*ob;});
   // S3: istatistik + iş akışı, sonra yorum kartı
-  const oc=win(t,30.95,33.4,0.3,0.25);sts.forEach((s,i)=>{s.style.opacity=clamp((t-31.1-i*0.12)/0.25)*oc;s.style.transform=`translateY(${(1-eo((t-31.1-i*0.12)/0.4))*20}px)`});
-  wf.style.opacity=clamp((t-32.0)/0.3)*oc;
-  const od=win(t,33.4,35.4,0.3,0.25);rv.style.opacity=od;rv.style.transform=`translateY(${(1-eo((t-33.4)/0.45))*24}px)`;
+  const oc=win(t,30.95,32.85,0.3,0.2);sts.forEach((s,i)=>{s.style.opacity=clamp((t-31.1-i*0.12)/0.25)*oc;s.style.transform=`translateY(${(1-eo((t-31.1-i*0.12)/0.4))*20}px)`});
+  wf.style.opacity=win(t,32.85,34.1,0.25,0.2);
+  const od=win(t,34.1,35.4,0.25,0.25);rv.style.opacity=od;rv.style.transform=`translateY(${(1-eo((t-34.1)/0.45))*24}px)`;
   // S4: trend (çizim)
   const oe=win(t,35.4,40.25,0.3,0.4);tr.style.opacity=oe;
   tls.forEach((p,i)=>{const k=eo((t-35.7-i*0.25)/(i===4?1.6:1.1));p.style.strokeDashoffset=1-k;});
