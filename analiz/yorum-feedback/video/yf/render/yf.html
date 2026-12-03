@@ -61,7 +61,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .rv-s div.cur:before{box-shadow:0 0 0 8px rgba(47,163,107,.25)}
 .rv-f{font-size:36px;font-weight:600;color:#4B5563;margin-top:26px;padding:20px 24px;border-radius:26px;background:#F4F6F9;line-height:1.3}
 .rv-f b{color:#1F2937;font-weight:800}
-.gc{padding:52px 52px 56px}.gc .rr{height:144px;margin-top:0;gap:22px}.gc .rr span{width:36px;font-size:50px;font-weight:700;color:#3C4043;display:block}.gc .rr i{height:26px;border-radius:13px;background:#E8EAED}.gc .rr u{border-radius:13px}
+.rc-d{height:2px;background:#EDEFF3;margin:30px 0 14px}.huge{padding:52px 52px 40px}.huge .rc-h{font-size:46px;font-weight:700;color:#5B6472}.huge .rc-m b{font-weight:700;font-size:230px}.huge .rr{height:100px;margin-top:6px}.huge .rr i{height:32px;border-radius:10px;background:#EDEFF3}.huge .rr u{border-radius:10px}.big .rc-d{margin:22px 0 8px}.big .rc-m b{font-weight:700}.big .rr i{border-radius:10px;background:#EDEFF3}.big .rr u{border-radius:10px}
 .leg{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px}
 .leg span{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:#4B5563}
 .leg i{width:26px;height:26px;border-radius:50%;display:block}
@@ -69,7 +69,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 <div id="root"><div id="gold" class="abs" style="inset:0;background:linear-gradient(155deg,#ECCD70 0%,#C9A84C 70%,#B8963E 100%);opacity:0"></div>
   <div id="labelA" class="abs tx" data-role="label">YORUM &amp; GERİ BİLDİRİM</div>
   <div id="stage"></div><div id="heads"></div>
-  <img id="logo" class="abs" src="/assets/brand/qr-menu-official-logo-v4-dark.svg" style="opacity:0;left:300px;top:1500px;width:480px;height:142px">
+  <img id="logo" class="abs" src="/assets/brand/qr-menu-official-logo-v4-dark.svg" style="opacity:0;left:300px;top:1525px;width:480px;height:142px">
 </div>
 <script src="../timeline-yf.js"></script>
 <script type="module">
@@ -84,23 +84,22 @@ const img=(n,x,y,w)=>mk('ob',`<img src="kes/${n}.png" style="width:${w}px">`,`le
 const ring=(x,y,w,h)=>mk('ring','',`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`);
 const STAR='<path d="M45 6l11.6 27.3 29.6 2.6-22.4 19.6 6.7 29L45 70.2 29.5 84.5l6.7-29L13.8 35.9l29.6-2.6z" transform="scale(.98)"/>';
 const starsRow=(fill)=>`<svg width="470" height="90" viewBox="0 0 470 90" fill="${fill}">${[0,1,2,3,4].map(i=>`<g transform="translate(${i*94},0)">${STAR}</g>`).join('')}</svg>`;
-const COL=['#2FA36B','#8CC152','#F2B233','#E8803A','#E0583F'];
+const COL=['#2E9460','#86B85A','#E8B63C','#E58B3A','#D8574B'];
 const DLOW=[.24,.14,.14,.16,.32],DHIGH=[.62,.22,.08,.05,.03];
 // puan kartı (çizim, "örnek")
-const starsS=(fill)=>`<svg width="400" height="76" viewBox="0 0 470 90" fill="${fill}">${[0,1,2,3,4].map(i=>`<g transform="translate(${i*94},0)">${STAR}</g>`).join('')}</svg>`;
 function rcBuild(top,cls=''){
-  const el=mk('card gc '+cls,`<div style="font-size:50px;font-weight:700;color:#3C4043;line-height:1">Google puanı</div><div style="display:flex;gap:44px;align-items:center;margin-top:40px"><div style="width:400px;flex:none"><b class="n" style="display:block;font-size:300px;font-weight:700;color:#202124;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums">2,8</b><div class="stars" style="width:400px;height:76px;margin-top:26px">${starsS('#DADCE0')}<div class="y" style="height:76px">${starsS('#FBBC04')}</div></div></div><div class="bars" style="flex:1">${[5,4,3,2,1].map((s_,i)=>`<div class="rr"><span>${s_}</span><i><u style="background:#FBBC04"></u></i></div>`).join('')}</div></div>`,`top:${top}px;`);
+  const el=mk('card '+cls,`<div class="rc-h">Ortalama puan</div><div class="rc-m"><b class="n">2,8</b><div class="stars">${starsRow('#D5DAE3')}<div class="y">${starsRow('#F2B233')}</div></div></div><div class="rc-d"></div><div class="bars">${[5,4,3,2,1].map((s,i)=>`<div class="rr"><span>${s}<svg width="34" height="34" viewBox="0 0 90 90" fill="#9AA3B2">${STAR}</svg></span><i><u style="background:${COL[i]}"></u></i></div>`).join('')}</div>`,`top:${top}px;`);
   const set=(k,grow)=>{const d=DLOW.map((v,i)=>lerp(v,DHIGH[i],k));const avg=d.reduce((a,v,i)=>a+v*(5-i),0);
-    el.querySelector('.n').textContent=avg.toFixed(1).replace('.',',');el.querySelector('.stars .y').style.width=(avg/5*400)+'px';
+    el.querySelector('.n').textContent=avg.toFixed(1).replace('.',',');el.querySelector('.stars .y').style.width=(avg/5*470)+'px';
     el.querySelectorAll('.rr u').forEach((u,i)=>u.style.width=(d[i]/0.64*100*grow)+'%');};
   return {el,set};
 }
 const RA=rcBuild(574,'huge'),RB=rcBuild(560,'big');
 const rowEl=(rc,i)=>rc.el.querySelectorAll('.rr')[i];
 const rowsA=[0,1,2,3,4].map(k=>rowEl(RA,k));
-const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1525px`);
-const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1525px`);
-const qb=mk('qb','?',`left:815px;top:1500px`);
+const pill1=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yemek',`left:65px;top:1552px`);
+const pill2=mk('pill ok','<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14724B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hizmet',`left:370px;top:1552px`);
+const qb=mk('qb','?',`left:815px;top:1540px`);
 // S2 form (gerçek) + halkalar
 const FRM=[['Yemek',5],['Hizmet',3],['Temizlik',4],['Servis',4],['Hız',4]];
 const form=mk('card',`<div style="font-size:52px;font-weight:800;color:#1F2937;line-height:1;padding:6px 36px 0;height:116px;display:flex;align-items:center">Misafir puanlıyor</div>${FRM.map(([n,v])=>`<div class="fr"><div class="fh"></div><div class="l">${n}</div><div class="stars">${starsRow('#B8C0CC')}<div class="y">${starsRow('#F2B233')}</div></div></div>`).join('')}`,`top:563px;padding:36px 16px 24px`);
