@@ -9,9 +9,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .abs{position:absolute}
 .tx{font-family:Manrope,sans-serif}
 #labelA{left:65px;top:270px;width:950px;height:60px;display:flex;align-items:center;font-size:36px;font-weight:800;letter-spacing:.14em}
-#hook{left:65px;top:380px;width:950px;font-size:112px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+#hook{left:65px;top:380px;width:950px;font-size:128px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 #hook b{font-weight:800}
-#hookQR{left:65px;top:800px;width:250px;height:250px}
+#hookQR{left:65px;top:860px;width:250px;height:250px}
 #krokiWrap{left:0;top:330px;width:1080px;height:690px}
 #krokiWrap canvas{width:1080px;height:690px;display:block}
 .ph{left:65px;top:340px;width:950px;height:670px;border:5px dashed #C9A84C;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;text-align:center}
@@ -135,7 +135,7 @@ function setT(t) {
     const o = win(t, b.a, b.b, 0.25, 0.16); el.style.opacity = o * keep;
     el.style.transform = `scale(${lerp(0.94, 1, eo((t - b.a) / 0.3))})`; el.style.transformOrigin = b.side === 'L' ? 'left center' : 'right center';
     if (o > 0) { const p = tp(TL.tableNums.indexOf(b.masa)); const k = eo((t - b.a - 0.15) / 0.35);
-      lop = o * keep; lx1 = p.x; ly1 = 352 + 150; lx2 = lerp(lx1, p.x, 1); ly2 = lerp(ly1, p.y - 20, k);
+      lop = o * keep; lx1 = p.x; ly1 = 352 + 150; lx2 = lerp(lx1, p.x, 1); ly2 = lerp(ly1, p.y - 66, k);
       lx1 = b.side === 'L' ? 65 + 75 : 1015 - 75 - 0; lx1 = b.side === 'L' ? 190 : 890; lx2 = lerp(lx1, p.x, k); }
   });
   const ln = $('lnk'); ln.setAttribute('x1', lx1); ln.setAttribute('y1', ly1); ln.setAttribute('x2', lx2); ln.setAttribute('y2', ly2); ln.setAttribute('opacity', lop);

@@ -53,3 +53,6 @@ Kroki B bölgesine genişletildi (fov 19, tablo tam görünür), ilk bildirim/lo
 
 ## Sesli sürüm (Cansu)
 Video ses bitince biter: 19,50 sn (ses 18,65 + 0,85). Sahneler sesin cümle sınırlarına göre yeniden zamanlandı; ekran plakaları ses cümleleriyle aynı. Rapor sahnesi (Masalar ekranı) çıkarıldı. Ses: ses/anlatim-cansu.mp3 + zemin + efekt (konuşmada zemin -%75, efekt -%55 kısılır); -14,7 LUFS, tepe -2,1 dBFS. Sahne 3 panel kırpması hâlâ yer tutucu.
+
+## UX turu 2
+Kanca 128 px; sahne 2 başıboş ikonlar kaldırıldı (yalnız ? rozetleri); bildirim çizgisi QR kodunun üstünden geçmeden halka kenarında bitiyor; bölünmüş cümle plakalarına "…" işareti. layout_check-qm: ihlal 0.
