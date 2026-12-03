@@ -63,7 +63,7 @@ const chip=(t,x,y)=>mk('ch',t,`left:${x}px;top:${y}px`);
 const wds=TL.P.map(({w,a,b})=>{const d=document.createElement('div');d.className='ph tx';d.dataset.role='head';d.style.opacity=0;
   const sp=w.map(([x,t])=>{const e=document.createElement('span');e.textContent=x;d.appendChild(e);return {e,t};});
   const hk=a<3.6;d.style.top=hk?'330px':'262px';d.style.maxHeight=hk?'430px':'330px';$('heads').appendChild(d);
-  const maxH=hk?430:330;let fs=hk?150:132;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>96){fs-=2;d.style.fontSize=fs+'px';}
+  const maxH=hk?430:330;let fs=hk?112:92;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>66){fs-=2;d.style.fontSize=fs+'px';}
   if(!hk){d.style.top=Math.max(262,578-d.scrollHeight)+'px';}
   return {el:d,a,b,fs,sp,hk};});
 const zb=$('zb');const zbars=[0.22,0.34,0.46,0.6,0.78,1].map((v,i)=>{const d=document.createElement('div');d.style.cssText=`flex:1;height:0;border-radius:20px 20px 6px 6px;background:${i<4?'#9DB4D8':i<5?'#E8A33D':'#DC4B3A'}`;zb.appendChild(d);return {d,v};});
