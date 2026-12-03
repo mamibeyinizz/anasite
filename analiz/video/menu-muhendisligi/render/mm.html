@@ -62,8 +62,9 @@ const chip=(t,x,y)=>mk('ch',t,`left:${x}px;top:${y}px`);
 // öbek öbek, kelime kelime birikerek (TL.P)
 const wds=TL.P.map(({w,a,b})=>{const d=document.createElement('div');d.className='ph tx';d.dataset.role='head';d.style.opacity=0;
   const sp=w.map(([x,t])=>{const e=document.createElement('span');e.textContent=x;d.appendChild(e);return {e,t};});
-  const hk=a<3.6;d.style.top=hk?'330px':'262px';d.style.maxHeight=hk?'430px':'300px';$('heads').appendChild(d);
-  const maxH=hk?430:300;let fs=hk?145:140;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>80){fs-=2;d.style.fontSize=fs+'px';}
+  const hk=a<3.6;d.style.top=hk?'330px':'262px';d.style.maxHeight=hk?'430px':'330px';$('heads').appendChild(d);
+  const maxH=hk?430:330;let fs=hk?150:132;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>96){fs-=2;d.style.fontSize=fs+'px';}
+  if(!hk){d.style.top=Math.max(262,578-d.scrollHeight)+'px';}
   return {el:d,a,b,fs,sp,hk};});
 const zb=$('zb');const zbars=[0.22,0.34,0.46,0.6,0.78,1].map((v,i)=>{const d=document.createElement('div');d.style.cssText=`flex:1;height:0;border-radius:20px 20px 6px 6px;background:${i<4?'#9DB4D8':i<5?'#E8A33D':'#DC4B3A'}`;zb.appendChild(d);return {d,v};});
 // S2: ürün kartları
@@ -97,13 +98,13 @@ function setT(t){
   $('labelA').style.opacity=1;$('orn').style.opacity=win(t,3.6,8.2,0.25,0.2)*keep;
   const hookOp=Math.max(t<TL.hookOut[0]?1:clamp((TL.hookOut[1]-t)/(TL.hookOut[1]-TL.hookOut[0])),loopK);
   $('hook').style.display='none';$('zam').style.display='none';$('hookL').style.opacity=hookOp;$('zc').style.opacity=hookOp;zbars.forEach(({d,v},i)=>{d.style.height=(lerp(0,v*100,eo((t-0.25-i*0.18)/0.45)))+'%'});$('zam').style.transform=`translateY(${(1-eo((t-0.2)/0.4))*20}px)`;
-  wds.forEach(({el,a,b,sp},i)=>{const nx=wds[i+1];const end=(nx&&nx.a-b<0.8)?nx.a-0.04:b+0.35;const o=clamp((t-a)/0.05)*(t<end?1:Math.max(0,1-(t-end)/0.1));el.style.opacity=o*keep;sp.forEach(({e,t:ts})=>{const k2=eo((t-ts)/0.14);e.style.opacity=k2;e.style.transform=`translateY(${(1-k2)*18}px)`;});});
+  wds.forEach(({el,a,b,sp},i)=>{const nx=wds[i+1];const end=(a<3.6&&!(nx&&nx.a<3.6))?3.5:(nx&&nx.a-b<0.8)?nx.a-0.04:b+0.35;const o=clamp((t-a)/0.05)*(t<end?1:Math.max(0,1-(t-end)/0.1));el.style.opacity=o*keep;sp.forEach(({e,t:ts})=>{const k2=eo((t-ts)/0.14);e.style.opacity=k2;e.style.transform=`translateY(${(1-k2)*18}px)`;});});
   // S2
-  pcs.style.opacity=win(t,3.7,8.0,0.25,0.25)*keep;
+  pcs.style.opacity=win(t,3.7,8.0,0.25,0.12)*keep;
   $('s1').style.width=lerp(0,88,eo((t-3.95)/0.9))+'%';$('s2').style.width=lerp(0,34,eo((t-3.95)/0.9))+'%';
   $('k1').style.width=lerp(0,26,eo((t-5.8)/0.9))+'%';$('k2').style.width=lerp(0,82,eo((t-5.8)/0.9))+'%';
   // S3
-  const o3=win(t,8.0,15.8,0.3,0.25)*keep;mods.forEach((m,i)=>{m.style.opacity=o3;m.style.transform=`translateY(${(1-eo((t-8.0-i*0.08)/0.4))*20}px)`});
+  const o3=win(t,8.0,15.8,0.15,0.25)*keep;mods.forEach((m,i)=>{m.style.opacity=o3;m.style.transform=`translateY(${(1-eo((t-8.0-i*0.08)/0.4))*20}px)`});
   mr3.style.opacity=win(t,8.3,11.4,0.2,0.2);mr2.style.opacity=win(t,11.6,15.6,0.2,0.2);
   // S4a
   const oa=win(t,15.8,19.95,0.35,0.2)*keep;sts.forEach((s,i)=>{s.style.opacity=oa;s.style.transform=`translateY(${(1-eo((t-15.8-i*0.1)/0.4))*20}px)`});
@@ -121,7 +122,7 @@ function setT(t){
   $('ic').style.opacity=win(t,34.4,37.2,0.3,0.2)*keep;
   $('lst').style.opacity=win(t,37.0,40.5,0.3,0.2)*keep;
   const k7=eo((t-37.4)/0.5);$('l3').style.top=lerp(344,0,k7)+'px';$('l1').style.top=lerp(0,172,k7)+'px';$('l2').style.top=lerp(172,344,k7)+'px';
-  $('l3').style.background=lerp(0,1,k7)>0?`rgb(${Math.round(lerp(255,232,k7))},${Math.round(lerp(255,199,k7))},${Math.round(lerp(255,102,k7))})`:'#fff';$('lem').style.opacity=clamp((t-37.9)/0.3);
+  $('l3').style.background=lerp(0,1,k7)>0?`rgb(${Math.round(lerp(255,232,k7))},${Math.round(lerp(255,199,k7))},${Math.round(lerp(255,102,k7))})`:'#fff';$('lem').style.opacity=clamp((t-37.9)/0.3);{const l3=$('l3');const lift=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-37.4)/0.5)));l3.style.zIndex=3;l3.style.transform=`scale(${1+0.03*lift})`;l3.style.boxShadow=`0 ${24*lift}px ${50*lift}px rgba(13,43,34,${0.28*lift})`;}
   $('logo').style.opacity=win(t,34.6,40.2,0.3,0.2)*keep;
 }
 window.setT=setT;window.__ready=true;
