@@ -122,10 +122,9 @@ const NOTE='Masaya gidildi, tatlı ikram edildi.';
 // S4 kriter analizi (çizim, örnek veri): bu hafta / geçen hafta
 const TRD=[['Yemek',4.7,4.8],['Hizmet',4.5,3.4],['Temizlik',4.4,4.4],['Servis',4.2,4.3],['Hız',4.1,4.0]];
 const f1=(v)=>v.toFixed(1).replace('.',',');
-const tr=mk('card',`<div style="font-size:54px;font-weight:800;color:#1F2937;line-height:1">Kriter bazlı analiz</div><div style="font-size:34px;font-weight:600;color:#6B7280;margin-top:10px">Son 7 gün · geçen haftayla karşılaştırma · örnek veri</div>
-<div style="display:flex;gap:30px;margin:12px 0 14px;font-size:32px;font-weight:700;color:#6B7280"><span style="display:flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:50%;background:#2FA36B;display:block"></i>Bu hafta</span><span style="display:flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:50%;background:#D3D8E1;display:block"></i>Geçen hafta</span></div>
-${TRD.map(([n,o,c])=>{const d=c-o,cls=Math.abs(d)<0.05?'eq':d<0?'dn':'up',tx=Math.abs(d)<0.05?'Aynı':(d<0?'▼ −':'▲ +')+f1(Math.abs(d));return `<div class="tr-row" data-n="${n}"><div class="tr-top"><span class="tr-n">${n}</span><span class="tr-v">${f1(o)} → <b>${f1(c)}</b></span><span class="tr-d ${cls}">${tx}</span></div><div class="tr-bar"><i class="o" style="width:${o/5*100}%"></i><i class="c" data-w="${c/5*100}" style="width:0;background:${d<-0.5?'#E0583F':'#2FA36B'}"></i></div></div>`}).join('')}
-<div id="tral" style="position:absolute;left:36px;right:36px;bottom:34px;height:100px;border-radius:50px;background:#FDE8E4;color:#B3321F;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0"><svg width="40" height="40" viewBox="0 0 24 24" fill="#B3321F"><path d="M12 19L3 6h18z"/></svg>Hizmet düştü: sorun burada</div>`,`top:563px;height:1085px;padding:40px 36px`);
+const tr=mk('card',`<div style="font-size:56px;font-weight:800;color:#1F2937;line-height:1">Kriter bazlı analiz</div><div style="font-size:34px;font-weight:600;color:#6B7280;margin-top:12px">Her kriterin puanı · son 7 gün · örnek veri</div>
+<div style="margin-top:26px">${TRD.map(([n,o,c])=>`<div class="tr-row" data-n="${n}" style="height:148px"><div class="tr-top"><span class="tr-n" style="font-size:54px">${n}</span><span class="tr-v" style="font-size:54px;font-weight:800;color:#1F2937">${f1(o)}</span></div><div class="tr-bar" style="height:30px;border-radius:15px;margin-top:8px"><i class="c" style="width:${o/5*100}%;background:#2FA36B;border-radius:15px"></i></div></div>`).join('')}</div>
+<div id="tral" style="position:absolute;left:36px;right:36px;bottom:34px;height:132px;border-radius:44px;background:#FDE8E4;color:#B3321F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0"><div style="font-size:50px;font-weight:800;display:flex;align-items:center;gap:14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="#B3321F"><path d="M12 19L3 6h18z"/></svg>Hizmet puanı düştü</div><div style="font-size:36px;font-weight:700">4,5 → 3,4 · sorun burada</div></div>`,`top:563px;height:1085px;padding:40px 36px`);
 const trr=[...tr.querySelectorAll('.tr-row')];
 // başlıklar: öbek öbek, kelime kelime birikerek
 const wds=TL.P.map(({w,a,b},i)=>{const d=document.createElement('div');d.className='ph tx';d.dataset.role='head';d.style.opacity=0;
@@ -161,10 +160,14 @@ const setT=(t)=>{
    $('rvnt').textContent=NOTE.slice(0,Math.floor(NOTE.length*clamp((t-35.25)/0.7)));}
   // S4: kriter bazlı analiz
   const oe=win(t,37.9,44.8,0.3,0.4);tr.style.opacity=oe;
-  trr.forEach((row,i)=>{const a=38.1+i*0.3,k=eo((t-a)/0.6);row.style.opacity=clamp((t-a)/0.25);
-    row.querySelector('.c').style.width=(k*row.querySelector('.c').dataset.w)+'%';});
-  const hk=clamp((t-40.5)/0.4);trr[1].style.background=`rgba(253,232,228,${hk})`;
-  $('tral').style.opacity=clamp((t-41.1)/0.3)*oe;$('tral').style.transform=`translateY(${(1-eo((t-41.1)/0.4))*20}px)`;
+  const dk=eo((t-40.45)/0.9);
+  trr.forEach((row,i)=>{const a=38.1+i*0.3,[,o,c]=TRD[i],hz=i===1;
+    const v=lerp(o,c,dk),ap=eo((t-a)/0.6);
+    row.style.opacity=clamp((t-a)/0.25)*(hz?1:lerp(1,.35,clamp((t-40.45)/0.5)));
+    const bar=row.querySelector('.c');bar.style.width=(v/5*100*ap)+'%';bar.style.background=hz&&dk>0.02?'#E0583F':'#2FA36B';
+    row.querySelector('.tr-v').textContent=f1(v);row.querySelector('.tr-v').style.color=hz&&dk>0.02?'#B3321F':'#1F2937';});
+  trr[1].style.background=`rgba(253,232,228,${clamp((t-40.45)/0.4)})`;
+  $('tral').style.opacity=clamp((t-41.0)/0.3)*oe;$('tral').style.transform=`translateY(${(1-eo((t-41.0)/0.4))*20}px)`;
   // S5: kapanış (puan toparlanır)
   const of=win(t,44.85,TL.DUR,0.4,0.3)*keep;RB.el.style.opacity=of;RB.set(eo((t-45.4)/4.6),1);
   $('logo').style.opacity=win(t,45.3,TL.DUR-0.3,0.3,0.2)*keep;
