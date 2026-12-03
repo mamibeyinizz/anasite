@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QR Masa Reels sesi — yalnız numpy sentezi (telifsiz). Çıktı: ham wav'lar (bed.wav, sfx.wav). Anlatım/telaffuz YOK."""
 import numpy as np, json, subprocess, sys, os, wave
-SR = 48000; DUR = 45.8; N = int(SR * DUR)
+SR = 48000; DUR = 52.5; N = int(SR * DUR)
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 TL = json.loads(subprocess.check_output(['node', '-e', "console.log(JSON.stringify(require('../timeline-yf.js')))"], cwd=os.path.dirname(os.path.abspath(__file__))))
 rng = np.random.default_rng(7)
@@ -59,12 +59,12 @@ sfx += tone(330, 16.15, 0.5, 6, 0.22, ((1, 1), (2, .25)))                       
 sfx += tone(784, 17.5, 0.5, 6, 0.2, ((1, 1), (2, .2), (3, .08)))                              # form belirir
 sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [20.45, 20.75], [180, 360]))/SR) * ((t >= 20.45) & (t <= 20.75)) * 0.07   # perde
 for k, a_ in enumerate(TL['rings']): sfx += tone([523.3, 587.3, 659.3, 698.5, 784.0][k], a_, 0.4, 7, 0.22, ((1, 1), (2, .2), (3, .06)))   # kriterler
-for k in range(4): sfx += tone(1400, 31.1 + k * 0.12, 0.05, 90, 0.2) + noise_burst(31.1 + k * 0.12, 0.006, 0.7, 400, 0.04)  # istatistik kartları
-sfx += tone(1000, 32.0, 0.06, 80, 0.18) + tone(740, 33.4, 0.4, 7, 0.22, ((1, 1), (2, .25)))   # akış çipleri, yorum kartı
-for k in range(5): sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [35.7 + k * 0.25, 36.8 + k * 0.25], [300, 420]))/SR) * ((t >= 35.7 + k * 0.25) & (t <= 36.8 + k * 0.25)) * 0.025  # çizgiler
-sfx += tone(294, 38.3, 0.6, 5, 0.2, ((1, 1), (2, .25)))                                       # uyarı (yumuşak)
-sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [40.4, 45.0], [260, 700]))/SR) * ((t >= 40.4) & (t <= 45.0)) * 0.04   # puan yükselir
-sfx += tone(392, 43.3, 1.2, 4, 0.14) + tone(587, 43.3, 1.2, 4, 0.1) + tone(784, 44.6, 1.0, 4, 0.1)
+for k in range(4): sfx += tone(1400, 31.6 + k * 0.15, 0.05, 90, 0.2) + noise_burst(31.6 + k * 0.15, 0.006, 0.7, 400, 0.04)  # istatistik kartları
+sfx += tone(1000, 34.9, 0.06, 80, 0.18) + tone(740, 37.4, 0.4, 7, 0.22, ((1, 1), (2, .25)))   # akış çipleri, yorum kartı
+for k in range(5): sfx += tone(900 + 60 * k, 39.95 + k * 0.3, 0.05, 90, 0.12)                    # analiz satırları
+sfx += tone(294, 43.2, 0.6, 5, 0.2, ((1, 1), (2, .25)))                                       # uyarı (yumuşak)
+sfx += np.sin(2*np.pi*np.cumsum(np.interp(t, [47.1, 51.7], [260, 700]))/SR) * ((t >= 47.1) & (t <= 51.7)) * 0.04   # puan yükselir
+sfx += tone(392, 49.9, 1.2, 4, 0.14) + tone(587, 49.9, 1.2, 4, 0.1) + tone(784, 51.2, 1.0, 4, 0.1)
 def stereo(x, pan=0.0, wide=0.0):
     d = np.roll(x, int(wide * SR)); L = x * (1 - pan) * .5 + d * .1; R = x * (1 + pan) * .5 + np.roll(x, 0) * .1; return np.stack([L, R], 1)
 def lowpass(x, fc):
@@ -77,7 +77,11 @@ def write(path, x):
 os.makedirs(out, exist_ok=True)
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ses', 'anlatim-yorum-v7.mp3')
 raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', VOX, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
-vox = np.frombuffer(raw, dtype='<f4').astype(np.float64); vox = np.pad(vox[:N], (0, max(0, N - len(vox))))
+vox = np.frombuffer(raw, dtype='<f4').astype(np.float64)
+segs = []; prev = 0
+for g, d in TL['gaps']:
+    i = int(g * SR); segs.append(vox[prev:i]); segs.append(np.zeros(int(d * SR))); prev = i
+segs.append(vox[prev:]); vox = np.concatenate(segs); vox = np.pad(vox[:N], (0, max(0, N - len(vox))))
 ve = np.convolve(np.abs(vox), np.ones(int(0.12 * SR)) / int(0.12 * SR), 'same'); sp = (ve > 0.02).astype(float)
 sp = np.convolve(sp, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same').clip(0, 1)   # konuşma maskesi (yumuşak)
 vox *= 0.8 / max(1e-6, np.abs(vox).max())
