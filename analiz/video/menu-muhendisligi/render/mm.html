@@ -24,7 +24,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 .br span{width:200px;font-size:56px;font-weight:700;color:#4B5563}
 .br i{flex:1;height:78px;border-radius:39px;background:#E7E2D3;overflow:hidden;display:block}
 .br b{display:block;height:100%;border-radius:39px;width:0}
-.sat b{background:#C9A84C}.kar b{background:#1E3D2F}
+.sat b{background:#4C7BD9}.kar b{background:#2FA36B}#k1{background:#E0583F!important}.pc .n{color:#1F2937}.br i{background:#E5E9F0}
 #seg{left:65px;width:950px;height:160px;border-radius:80px;background:#1E3D2F;display:flex;padding:12px;gap:10px}
 #seg div{flex:1;border-radius:63px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:#CFE0D6}
 #note{left:65px;width:950px;font-size:40px;font-weight:700;line-height:1.2;color:#0D2B22}
@@ -39,7 +39,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
   <div id="orn" class="abs tx" data-role="label">ÖRNEK</div>
   <div id="hookL" class="abs" style="inset:0"><div id="hook" data-role="hook" class="tx"><span style="display:block">Malzeme</span><span style="display:block">zamlandı.</span><span style="display:block"><b>Menünüz hâlâ</b></span><span style="display:block"><b>kazandırıyor mu?</b></span></div>
     <div id="zam" class="abs tx"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Malzeme fiyatı</span></div></div>
-  <div id="zc" class="abs" style="left:65px;top:820px;width:950px;height:700px;border-radius:44px;background:#fff;box-shadow:0 18px 50px rgba(13,43,34,.22);padding:44px 52px;opacity:0"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:64px;font-weight:800;color:#0D2B22">Malzeme fiyatı</div><div style="display:inline-flex;align-items:center;gap:12px;background:#C9A84C;color:#0D2B22;border-radius:44px;padding:8px 30px 8px 20px;font-size:52px;font-weight:800"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Zam</div></div><div id="zb" style="position:absolute;left:52px;right:52px;bottom:48px;height:470px;display:flex;align-items:flex-end;gap:22px"></div></div><div id="stage"></div><div id="heads"></div>
+  <div id="zc" class="abs" style="left:65px;top:820px;width:950px;height:700px;border-radius:44px;background:#fff;box-shadow:0 18px 50px rgba(13,43,34,.22);padding:44px 52px;opacity:0"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:64px;font-weight:800;color:#1F2937">Malzeme fiyatı</div><div style="display:inline-flex;align-items:center;gap:12px;background:#FDE8E4;color:#B3321F;border-radius:44px;padding:8px 30px 8px 20px;font-size:52px;font-weight:800"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Zam</div></div><div id="zb" style="position:absolute;left:52px;right:52px;bottom:48px;height:470px;display:flex;align-items:flex-end;gap:22px"></div></div><div id="stage"></div><div id="heads"></div>
   <div id="seg" class="abs"><div id="g0">7 gün</div><div id="g1">30 gün</div><div id="g2">90 gün</div></div>
   <div id="note" class="abs tx" data-role="note">Maliyeti girilmemiş ürün rapora giremez.</div>
   <div id="ic" class="abs"><div><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></div><div><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2M15 3v2"/></svg></div></div>
@@ -65,7 +65,7 @@ const wds=TL.P.map(({w,a,b})=>{const d=document.createElement('div');d.className
   const hk=a<3.6;d.style.top=hk?'330px':'262px';d.style.maxHeight=hk?'430px':'300px';$('heads').appendChild(d);
   const maxH=hk?430:300;let fs=hk?145:140;d.style.fontSize=fs+'px';while((d.scrollHeight>maxH||d.scrollWidth>951)&&fs>80){fs-=2;d.style.fontSize=fs+'px';}
   return {el:d,a,b,fs,sp,hk};});
-const zb=$('zb');const zbars=[0.22,0.34,0.46,0.6,0.78,1].map((v,i)=>{const d=document.createElement('div');d.style.cssText=`flex:1;height:0;border-radius:20px 20px 6px 6px;background:${i<3?'#C9A84C':i<5?'#B8963E':'#0D2B22'}`;zb.appendChild(d);return {d,v};});
+const zb=$('zb');const zbars=[0.22,0.34,0.46,0.6,0.78,1].map((v,i)=>{const d=document.createElement('div');d.style.cssText=`flex:1;height:0;border-radius:20px 20px 6px 6px;background:${i<4?'#9DB4D8':i<5?'#E8A33D':'#DC4B3A'}`;zb.appendChild(d);return {d,v};});
 // S2: ürün kartları
 const pcs=mk('','','left:0;top:0;opacity:0;width:1080px;height:1920px');
 const card=(id,name,top)=>{const d=document.createElement('div');d.className='pc';d.style.top=top+'px';d.innerHTML=`<div class="n">${name}</div><div class="br sat"><span>Satış</span><i><b id="s${id}"></b></i></div><div class="br kar"><span>Kâr</span><i><b id="k${id}"></b></i></div>`;pcs.appendChild(d)};
