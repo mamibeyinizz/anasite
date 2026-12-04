@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>QR Menu Official avatar</title><style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0C281F}
+#ring{position:absolute;left:46px;top:46px;width:988px;height:988px;border-radius:50%;border:10px solid #C9A84C;opacity:.85}
+#qr{position:absolute;left:0;width:1080px;top:136px;text-align:center;font-weight:800;font-size:470px;line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,#F0D77F 0%,#C9A84C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Manrope}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-family:Manrope;font-weight:800;color:#EBCD72;letter-spacing:.07em;line-height:1}
+#t1{top:646px;font-size:124px}#t2{top:778px;font-size:124px}
+#eye{position:absolute;display:none}
+</style></head><body><div id="ring"></div><div id="qr">QR</div><div class="t" id="t1">MENU</div><div class="t" id="t2">OFFICIAL</div>
+<svg id="eye" viewBox="-50 -30 100 60" xmlns="http://www.w3.org/2000/svg"><path d="M-46 0C-28 -26 28 -26 46 0C28 26 -28 26 -46 0Z" fill="none" stroke="#F6E7B0" stroke-width="7" stroke-linejoin="round"/><circle r="15" fill="#F6E7B0"/><circle r="7" fill="#0C281F"/><circle cx="-5" cy="-5" r="3.2" fill="#F6E7B0"/></svg>
+<script>const q=new URLSearchParams(location.search);document.fonts.load('800 100px Manrope').then(()=>document.fonts.ready).then(()=>{if(q.get('eye')){const e=document.getElementById('eye');e.style.display='block';e.style.left=q.get('x')+'px';e.style.top=q.get('y')+'px';e.setAttribute('width',q.get('w'));e.setAttribute('height',q.get('w')*0.6)}document.body.dataset.ready=1})</script></body></html>
