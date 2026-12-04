@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1280,height:800}});const p=await c.newPage();
+await p.goto('https://plus.qrmenuofficial.com/qrm',{waitUntil:'networkidle'});
+await p.fill('#user_login',process.env.QU);await p.fill('#user_pass',process.env.QP);
+await Promise.all([p.waitForNavigation({waitUntil:'networkidle'}),p.click('#wp-submit')]);
+console.log(p.url(),await p.title());
+console.log(await p.evaluate(()=>[...document.querySelectorAll('#adminmenu a')].map(a=>(a.innerText||'').trim().split('\n')[0]+' => '+a.getAttribute('href')).filter(x=>x.length>6).join('\n')));
+await p.screenshot({path:'panel0.png'});
+await c.storageState({path:'/tmp/claude-0/-home-user/5cb16548-b48c-59b6-941e-363ba918b538/scratchpad/state.json'});
+await b.close()})();
