@@ -1,0 +1,5 @@
+frames-g/
+gercek/kare-*/
+gercek/*.png
+!gercek/maske.png
+gercek/klip-test/

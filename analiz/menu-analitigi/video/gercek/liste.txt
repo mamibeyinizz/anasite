@@ -1,0 +1,7 @@
+file 'klip/A.mp4'
+file 'klip/B.mp4'
+file 'klip/C.mp4'
+file 'klip/D.mp4'
+file 'klip/E.mp4'
+file 'klip/F.mp4'
+file 'klip/G.mp4'
