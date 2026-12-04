@@ -3,3 +3,5 @@ gercek/kare-*/
 gercek/*.png
 !gercek/maske.png
 gercek/klip-test/
+frames-e/
+gercek/stil/*.jpg

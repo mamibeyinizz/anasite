@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Menü Analitiği Edit</title>
+<style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-family:Manrope,sans-serif;font-variant-numeric:tabular-nums}
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F1E8}
+#win{position:absolute;left:60px;top:610px;width:960px;height:960px;border-radius:48px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(13,43,34,.18),0 0 0 1px rgba(13,43,34,.06)}
+.shot{position:absolute;inset:0;opacity:0}
+.shot img{position:absolute;left:0;top:0;width:480px;transform-origin:0 0;will-change:transform}
+.spot{position:absolute;border-radius:22px;border:5px solid #C9A84C;box-shadow:0 0 0 3000px rgba(8,22,17,.56);opacity:0;pointer-events:none}
+.tap{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:5px solid #C9A84C;background:rgba(201,168,76,.28);opacity:0}
+.rip{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:4px solid #C9A84C;opacity:0}
+#badge{position:absolute;right:24px;top:24px;font-size:30px;font-weight:700;line-height:1;color:#F4F1E8;background:rgba(13,43,34,.86);border:1px solid rgba(244,241,232,.22);padding:14px 22px;border-radius:999px;white-space:nowrap;opacity:0;z-index:5}
+#cap{position:absolute;left:90px;width:900px;bottom:1355px;font-size:72px;line-height:1.14;font-weight:800;letter-spacing:-.03em;color:#0D2B22}
+.ch{position:absolute;left:0;bottom:0;width:900px;opacity:0;text-wrap:balance}
+.w{display:inline-block;opacity:0;margin-right:.22em;padding:0 0 6px}
+.w.k{border-radius:16px;padding:0 14px 8px;margin-right:.12em;margin-left:-.02em}
+.big{font-size:104px;line-height:1.06}
+.tile{position:absolute;width:260px;height:180px;border-radius:30px;background:#F1F3F6;border:3px solid #E3E7ED;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tile b{font-size:40px;font-weight:800;color:#4B5563;letter-spacing:-.02em}
+.tile i{font-style:normal;font-size:30px;font-weight:800;color:#7F6419;background:#FFF3D6;border-radius:999px;padding:6px 18px;opacity:0}
+.dot{width:20px;height:20px;border-radius:50%;background:#C5CCD6}
+.card{position:absolute;left:60px;width:840px;height:250px;border-radius:30px;overflow:hidden;background-repeat:no-repeat;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.ring{position:absolute;inset:0;border-radius:30px;border:5px solid #C9A84C;opacity:0}
+#logo{position:absolute;left:90px;top:1210px;width:520px;opacity:0}
+</style></head><body><div id="root">
+<div id="win"><div id="badge"></div></div>
+<div id="cap"></div>
+<img id="logo" src="/assets/brand/qr-menu-official-logo-v4-white.svg">
+</div>
+<script>
+const IMG='/analiz/menu-analitigi/video/gercek/kes/';
+const root=document.getElementById('root'),win=document.getElementById('win'),cap=document.getElementById('cap'),badge=document.getElementById('badge'),logo=document.getElementById('logo');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);                       // ease-out
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}; // ease-in-out
+const fade=(t,a,b,fi=.2,fo=.2)=>Math.min(fi>0?eo((t-a)/fi):(t>=a?1:0),b==null?1:(fo>0?1-eo((t-(b-fo))/fo):(t<b?1:0)));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mix=(c1,c2,k)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=p(c1),B=p(c2);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],k))).join(',')+')'};
+const CREAM='#F4F1E8',DARK='#0D2B22',GOLD='#C9A84C';
+function el(par,cls,html,st){const d=document.createElement('div');if(cls)d.className=cls;if(html!=null)d.innerHTML=html;if(st)Object.assign(d.style,st);par.appendChild(d);return d}
+
+// ---------------- kamera çekimleri (koordinatlar: sayfa css px, pencere 960px = 480 css @ z1)
+const SH=[];
+function shot(o){ // o: {a,b,imgs:[{src,oy,h,from}],oy,h,cam:[[t,cx,cy,z]],spots:[{a,b,r}],taps:[{t,x,y}],badge,bg}
+  const d=el(win,'shot');d.style.background=o.bg||'#fff';
+  o.els=o.imgs.map(im=>{const i=document.createElement('img');i.src=IMG+im.src+'.jpg';d.appendChild(i);return i});
+  o.spEls=(o.spots||[]).map(()=>el(d,'spot'));
+  o.tpEls=(o.taps||[]).map(()=>[el(d,'tap'),el(d,'rip')]);
+  o.d=d;SH.push(o);return o}
+function camAt(o,t){const k=o.cam;if(t<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++){if(t<=k[i][0]){const u=eio((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return [1,2,3].map(j=>lerp(k[i-1][j],k[i][j],u))}}return k[k.length-1].slice(1)}
+function renderShot(o,t){
+  const vis=fade(t,o.a,o.b,o.fi??.22,o.fo??.22);o.d.style.opacity=vis;if(vis<=0)return;
+  let [cx,cy,z]=camAt(o,t);const s=2*z,hw=240/z;
+  const top=o.oy,bot=o.oy+o.h;cx=cl(cx,hw,480-hw);cy=cl(cy,top+hw,Math.max(top+hw,bot-hw));
+  const X=v=>480+(v-cx)*s,Y=v=>480+(v-cy)*s;
+  // görüntü katmanı: imgs içinden zamana göre seçim (from)
+  let cur=0;o.imgs.forEach((im,i)=>{if(t>=(im.from??-1))cur=i});
+  o.els.forEach((e,i)=>{const im=o.imgs[i];const on=i===cur?1:(i===cur-1&&im.xf?cl(1-(t-o.imgs[cur].from)/im.xf):0);e.style.opacity=i===cur?1:on;e.style.zIndex=i===cur?1:2;e.style.transform=`translate(${X(0)}px,${Y(im.oy)}px) scale(${s})`});
+  (o.spots||[]).forEach((sp,i)=>{const e=o.spEls[i];const v=fade(t,sp.a,sp.b,.25,.2);e.style.opacity=v;if(v<=0)return;const p=sp.p??8;const r=sp.r;
+    e.style.left=X(r.x-p)+'px';e.style.top=Y(r.y-p)+'px';e.style.width=(r.w+2*p)*s+'px';e.style.height=(r.h+2*p)*s+'px';e.style.zIndex=3});
+  (o.taps||[]).forEach((tp,i)=>{const [a,r]=o.tpEls[i];const x=X(tp.x),y=Y(tp.y);[a,r].forEach(e=>{e.style.left=x+'px';e.style.top=y+'px';e.style.zIndex=4});
+    const v=fade(t,tp.t-.35,tp.t+.35,.15,.15);a.style.opacity=v;a.style.transform=`scale(${t<tp.t?1-.25*eo((t-(tp.t-.12))/.12):.75+.25*eo((t-tp.t)/.15)})`;
+    const k=cl((t-tp.t)/.45);r.style.opacity=t>=tp.t&&k<1?(1-k):0;r.style.transform=`scale(${1+1.4*eo(k)})`});
+}
+
+// ---------------- altyazı parçaları (sesle kelime kelime)
+let C,CH=[];
+function chunk(p,i0,toks,keys,o={}){CH.push({p,i0,toks,keys:new Set(keys),o})}
+function buildCaps(){
+  CH.forEach((c,ci)=>{const ph=C.phrases[c.p-1];c.ts=c.toks.map((_,j)=>ph.words[c.i0+j][1]);c.a=c.ts[0]-.06;});
+  CH.forEach((c,ci)=>{c.b=ci<CH.length-1?(CH[ci+1].o.keep?null:CH[ci+1].a-.02):null;if(c.o.until)c.b=c.o.until});
+  CH.forEach(c=>{c.d=el(cap,'ch'+(c.o.big?' big':''));if(c.o.st)Object.assign(c.d.style,c.o.st);c.ws=c.toks.map((tk,j)=>{const s=document.createElement('span');s.className='w'+(c.keys.has(j)?' k':'');s.textContent=tk;c.d.appendChild(s);return s})});
+}
+function renderCaps(t,dark){
+  CH.forEach(c=>{const v=fade(t,c.a,c.b,.08,.12);c.d.style.opacity=v;if(v<=0)return;const col=dark?CREAM:DARK;c.d.style.color=col;
+    c.ws.forEach((s,j)=>{const k=eo((t-(c.ts[j]-.06))/.2);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*14}px)`;
+      if(c.keys.has(j)){const kk=eo((t-(c.ts[j]-.02))/.18);s.style.background=`rgba(201,168,76,${kk})`;s.style.color=kk>.5?DARK:col}})});
+}
+
+// ---------------- grafik sahneler
+const G4=el(win,'shot',null,{background:'#fff'});const tiles=[];
+for(let i=0;i<12;i++){const r=Math.floor(i/3),c=i%3;const d=el(G4,'tile','<span class="dot"></span><b>Masa '+(i+1)+'</b><i>hiç açılmadı</i>',{left:(60+c*290)+'px',top:(75+r*210)+'px'});tiles.push(d)}
+const G5=el(win,'shot',null,{background:'#fff'});
+const cards=[0,1,2].map(i=>{const d=el(G5,'card',null,{top:(85+i*285)+'px'});el(d,'ring');return d});
+// kart 1: "menüde bulunamadı" (s12, css y 250..393), kart 2: fotoğrafsız ürün (mlist), kart 3: masa ızgarası kesiti
+const K=840/480;
+Object.assign(cards[0].style,{backgroundImage:`url(${IMG}s12.jpg)`,backgroundSize:`840px auto`,backgroundPosition:`0 ${-(250-100)*K}px`,backgroundColor:'#0b0b0b'});
+Object.assign(cards[1].style,{backgroundImage:`url(${IMG}mlist.jpg)`,backgroundSize:`840px auto`,backgroundPosition:`0 ${-(1910-400)*K}px`,backgroundColor:'#0b0b0b'});
+cards[2].style.background='#fff';
+[6,7,8].forEach((n,j)=>{const d=el(cards[2],'tile','<span class="dot"></span><b>Masa '+n+'</b>',{left:(30+j*275)+'px',top:'35px',width:'240px'});if(n===7){d.style.border='3px dashed #B8BFC9';d.style.background='#F8F9FB';d.querySelector('.dot').style.background='#C5CCD6'}else{d.style.background='#E3F5EC';d.style.borderColor='#14724B';d.querySelector('.dot').style.background='#14724B'}});
+
+function renderG4(t){const v=fade(t,8.55,10.7,.25,.25);G4.style.opacity=v;if(v<=0)return;
+  tiles.forEach((d,i)=>{const n=i+1;const ap=eo((t-(8.62+i*.035))/.25);d.style.opacity=ap;d.style.transform=`translateY(${(1-ap)*24}px)`;
+    if(n===7){d.style.border='3px dashed #B8BFC9';d.style.background='#F8F9FB';const g=eo((t-9.5)/.25);d.style.boxShadow=`0 0 0 ${8*g}px rgba(201,168,76,${g})`;d.querySelector('i').style.opacity=g;d.querySelector('b').style.color='#4B5563'}
+    else{const on=eo((t-(8.95+i*.045))/.2);d.style.background=mix('#F1F3F6','#E3F5EC',on);d.style.borderColor=mix('#E3E7ED','#14724B',on);d.querySelector('.dot').style.background=mix('#C5CCD6','#14724B',on);d.querySelector('b').style.color=mix('#4B5563','#0D2B22',on)}});}
+function renderG5(t){const v=fade(t,10.6,15.9,.22,.3);G5.style.opacity=v;if(v<=0)return;
+  const dk=eo((t-11.8)/.5)*(1-eo((t-15.25)/.45));G5.style.background=mix('#FFFFFF','#123A2E',dk);
+  cards.forEach((d,i)=>{const ap=eo((t-(10.7+i*.12))/.3);const blur=eo((t-11.85)/.45)*(1-eo((t-(14.78+i*.08))/.3));
+    d.style.opacity=ap*(1-.65*blur);d.style.transform=`translateY(${(1-ap)*30}px) scale(${1-.04*blur})`;d.style.filter=`blur(${14*blur}px) saturate(${1-.6*blur})`;
+    d.querySelector('.ring').style.opacity=eo((t-(14.8+i*.08))/.25)*(1-eo((t-15.5)/.3))});}
+
+(async()=>{
+C=await fetch('/analiz/menu-analitigi/video/render/cue.json').then(r=>r.json());
+const H=await fetch('/analiz/menu-analitigi/video/gercek/stil/hedef.json').then(r=>r.json());
+const cardH=H.m_kartlar.find(c=>/Hünkar/.test(c.ad));
+const M='Gerçek menü · demo restoran',P='Gerçek panel · demo verisi';
+// 1 kanca
+shot({a:-1,b:3.4,fi:0,imgs:[{src:'hero',oy:0}],oy:0,h:900,bg:'#0b0b0b',cam:[[0,240,450,1.22],[.55,240,450,1.0],[3.4,240,440,1.05]],badge:M});
+// 2 arama (3x durum karesi)
+const seq=[{src:'s00',oy:100,from:-1}];for(let i=1;i<=12;i++)seq.push({src:'s'+String(i).padStart(2,'0'),oy:100,from:3.86+i*.088});
+shot({a:3.4,b:5.98,imgs:seq,oy:100,h:460,bg:'#0b0b0b',cam:[[3.4,240,330,1.08],[3.85,190,196,1.45],[4.98,190,196,1.45],[5.3,240,325,1.12]],
+  spots:[{a:5.1,b:5.98,r:{x:14,y:250,w:452,h:200}}],taps:[{t:3.72,x:200,y:193}],badge:M});
+// 3 fotoğrafsız ürün fark edilmeden geçiliyor
+shot({a:5.98,b:8.62,imgs:[{src:'mlist',oy:400}],oy:400,h:2600,bg:'#0b0b0b',cam:[[5.98,240,760,1.0],[6.8,240,cardH.y+49,1.18],[7.62,240,cardH.y+49,1.18],[8.62,240,2700,1.0]],
+  spots:[{a:6.78,b:7.75,r:{x:cardH.x,y:cardH.y,w:cardH.w,h:cardH.h}}],badge:M});
+// 6 genel bakış
+shot({a:15.62,b:20.58,imgs:[{src:'gonce',oy:0,from:-1},{src:'gfull',oy:0,from:16.4,xf:0}],oy:0,h:1200,cam:[[15.62,240,470,1.08],[16.55,240,470,1.08],[16.95,240,668,1.0],[18.15,240,700,1.0],[18.55,240,1008,1.0]],
+  taps:[{t:16.32,x:H.g_buay.x+H.g_buay.w/2,y:H.g_buay.y+H.g_buay.h/2}],
+  spots:[{a:16.45,b:17.22,r:H.g.goruntu},{a:17.22,b:18.28,r:H.g.tekil},{a:18.35,b:20.58,r:H.g.grafik}],badge:P});
+// 7 ürünler
+shot({a:20.58,b:23.78,imgs:[{src:'ua',oy:0}],oy:0,h:1900,cam:[[20.58,240,640,1.0],[21,240,745,1.0],[22.15,240,745,1.0],[22.55,240,1400,1.0]],
+  spots:[{a:20.75,b:22.25,r:{x:24,y:530,w:432,h:410}},{a:22.4,b:23.78,r:{x:24,y:1185,w:432,h:410}}],badge:P});
+shot({a:23.78,b:25.98,imgs:[{src:'ub',oy:14200}],oy:14200,h:1524,cam:[[23.78,240,14470,1.1],[24.3,240,14542,.96]],
+  spots:[{a:24.05,b:25.98,r:H.u.detay}],badge:P});
+// 8 masalar
+const et=H.k.etiket[0];
+shot({a:25.98,b:30.08,imgs:[{src:'kk',oy:0}],oy:0,h:2600,cam:[[25.98,240,700,1.0],[26.4,240,790,1.0],[28.05,240,790,1.0],[28.5,240,et.y+10,1.15]],
+  spots:[{a:26.1,b:28.15,r:{x:24,y:554,w:432,h:450}},{a:28.42,b:30.08,r:et,p:10}],badge:P});
+// 9 bulunamayan aramalar
+shot({a:30.08,b:35.68,imgs:[{src:'ub',oy:14200}],oy:14200,h:1524,cam:[[30.08,240,15300,.96],[31.62,240,15330,.96],[31.95,240,15352,1.28],[33.15,240,15352,1.28],[33.5,240,15482,1.28]],
+  spots:[{a:30.3,b:31.65,r:H.u.arama,p:4},{a:31.78,b:33.25,r:{x:41,y:15292,w:398,h:121}},{a:33.32,b:35.68,r:{x:41,y:15421,w:398,h:121}}],badge:P});
+// 10 sepet
+shot({a:35.68,b:41.48,imgs:[{src:'pp',oy:0}],oy:0,h:2200,cam:[[35.68,240,640,1.0],[36.3,240,800,1.0],[39.25,240,800,1.0],[39.7,240,1944,1.0],[40.05,240,1944,1.0],[40.45,H.p.bekleyen.x+105-20,H.p.bekleyen.y+92,1.32]],
+  spots:[{a:37.2,b:37.78,r:H.p.eklenen},{a:37.78,b:38.48,r:H.p.gonderilen},{a:38.48,b:39.4,r:H.p.terk},{a:39.62,b:40.22,r:H.p.huni},{a:40.45,b:41.48,r:H.p.bekleyen}],badge:P});
+// 11 rapor
+shot({a:41.48,b:44.62,imgs:[{src:'kk',oy:0}],oy:0,h:2600,cam:[[41.48,240,300,1.0],[41.9,240,410,1.15]],
+  spots:[{a:41.62,b:42.12,r:{x:24,y:342,w:432,h:112}},{a:42.12,b:43.42,r:{x:30,y:440,w:420,h:92}},{a:43.45,b:44.62,r:H.k.csv}],
+  taps:[{t:42.85,x:240,y:500},{t:43.98,x:240,y:302}],badge:P});
+
+// altyazılar
+chunk(1,0,['QR','menünüzü','gerçekten','kaç','masa','kullanıyor?'],[3,4]);
+chunk(2,0,['Müşteri','menüde','bir','şey','arıyor,','bulamıyor.'],[5]);
+chunk(3,0,['Çok','özel','bir','ürün','fark','edilmeden','geçiliyor.'],[6]);
+chunk(4,0,['Bir','masa','menüyü','hiç','açmıyor.'],[3,4]);
+chunk(5,0,['Siz','bunların','hiçbirini','görmüyorsunuz.'],[2]);
+chunk(6,0,['Menü','Analitiği','bunların','hepsini','görünür','yapar.'],[4]);
+chunk(7,0,['Menünün','kaç','kez,','kaç','kişi','tarafından'],[1,2,3,4]);
+chunk(7,6,['hangi','saatte','açıldığını','görürsünüz.'],[0,1]);
+chunk(8,0,['En','çok','tıklanan','ürünleri,'],[1,2]);
+chunk(8,4,['hiç','tıklanmayanları'],[0,1]);
+chunk(8,6,['ve','detay','açılma','oranını','görürsünüz.'],[1,2,3]);
+chunk(9,0,['Hangi','masadan','kaç','hareket','geldiğini,'],[2,3]);
+chunk(9,5,['hiç','okutulmayan','masaları','da.'],[0,1]);
+chunk(10,0,['Müşterinin','menüde','aradığı','ama','bulamadığı','ürünleri'],[4]);
+chunk(10,6,['ve','hangi','ihtiyaçla','geldiğini','görürsünüz.'],[2]);
+chunk(11,0,['Sipariş','alıyorsanız,'],[]);
+chunk(11,2,['sepete','konup','gönderilmeyen','ürünleri'],[2]);
+chunk(11,6,['ve','hangi','aşamada','kaybettiğinizi','de.'],[3]);
+chunk(12,0,['Tarihe','ve','masaya','göre','filtreleyin,','raporu','indirin.'],[5,6]);
+const CL={big:true,st:{bottom:'-470px'}};
+chunk(13,0,['Düzeltin.','Yeniden','ölçün.'],[],CL);
+chunk(13,3,['Menü','Analitiği.'],[0,1],CL);
+chunk(13,5,['Tahmin','değil,','veri.'],[2],CL);
+buildCaps();
+
+await document.fonts.load('800 72px Manrope');await document.fonts.load('700 30px Manrope');await document.fonts.ready;
+await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+await Promise.all(['s12','mlist'].map(s=>{const i=new Image();i.src=IMG+s+'.jpg';return i.decode().catch(()=>{})}));
+window.__ready=true;window.DUR=C.DUR;setT(0);
+})();
+
+function setT(t){
+  // zemin: koyu aralıklar 11.9–15.6 ve kapanış 44.7+
+  const dk=Math.max(eo((t-11.9)/.6)*(1-eo((t-15.2)/.5)),eo((t-44.65)/.45));
+  root.style.background=mix(CREAM,DARK,dk);
+  const wv=1-eo((t-44.62)/.4);win.style.opacity=wv;win.style.transform=`scale(${1-.06*(1-wv)})`;
+  SH.forEach(o=>renderShot(o,t));renderG4(t);renderG5(t);
+  const b=SH.find(o=>t>=o.a&&t<o.b);const bv=b?fade(t,Math.max(b.a,.3),null,.25):0;badge.style.opacity=(t<8.55||t>15.7)&&t<44.6?bv:0;if(b)badge.textContent=b.badge;
+  renderCaps(t,dk>.5);
+  logo.style.opacity=fade(t,46.8,null,.4);logo.style.transform=`translateY(${(1-eo((t-46.8)/.4))*16}px)`;
+}
+window.setT=setT;
+</script></body></html>

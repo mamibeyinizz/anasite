@@ -23,3 +23,11 @@ Demo sitede ürün tıklaması 0, sepet 0 idi. Boş panel çekilemeyeceği için
 - Panelde kalan mavi odak çerçevesi bazı karelerde görünebilir (CSV düğmesi, Bu ay).
 - Demo sitede ürün adları (Serpme Kahvaltı, Fırın Sütlaç vb.) önceki çizim sürümdeki adlardan farklı; anlatımda ürün adı geçmiyor.
 - Alt güvenli alan yorumu önceki gibi (alt boşluk ≥360 px).
+
+## Edit v3 (out/menu-analitigi-reels-edit.mp4)
+- Canlı kayıt yerine 3x çözünürlükte gerçek ekran durum kareleri (gercek/yakala.cjs → gercek/kes/), kamera, yakınlaştırma, odak alanı ve dokunma göstergesi kare kare animasyonla (render/edit.html).
+- Altyazı sesle kelime kelime eşlenir; anahtar kelime altın vurgu. Ses kapalı izlenmeye uygun.
+- Sahne sırası: kanca → arama (yalnız arama alanı, "menüde bulunamadı") → fotoğrafsız ürün (Hünkar Beğendi) listede geçiliyor → masa ızgarası (grafik) → karartma "görmüyorsunuz" → "görünür yapar" → panel: genel, ürünler, detay oranı, masalar, bulunamayan aramalar, sepet hunisi ve ₺680 bekleyen tutar, rapor/CSV → kapanış.
+- Masa ızgarası (8,6–10,6 sn) gerçek ekran değil, hareketli grafiktir.
+- Her yakalama turu panele bir demo arama daha yazdı: "vegan burger" sayısı 9.
+- Ses: mevcut mix_n.wav (yeni geçişlere özel efekt sesi eklenmedi).
