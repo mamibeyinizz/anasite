@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Menü Analitiği Reels</title>
+<style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-family:Manrope,sans-serif;font-variant-numeric:tabular-nums}
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute}
+#lab{left:120px;top:300px;font-size:34px;font-weight:800;letter-spacing:.12em;line-height:1;color:#1E3D2F;white-space:nowrap}
+.h{position:absolute;left:120px;top:372px;width:840px;font-size:92px;line-height:1.12;font-weight:800;letter-spacing:-.035em;color:#0D2B22;text-wrap:balance}
+.h mark{background:#C9A84C;color:#0D2B22;border-radius:22px;padding:0 24px 8px;margin:0;display:inline-block;line-height:1.05}
+.card{position:absolute;left:120px;top:790px;width:840px;height:720px;border-radius:44px;background:#fff;box-shadow:0 22px 56px rgba(13,43,34,.12);overflow:hidden}
+.in{position:absolute;left:44px;top:0;right:44px;bottom:0}
+.ct{position:absolute;left:0;top:36px;font-size:40px;font-weight:800;color:#0D2B22;line-height:1.1;white-space:nowrap}
+.ct small{font-size:30px;font-weight:500;color:#6B7280;margin-left:14px}
+.pill{position:absolute;height:60px;border-radius:30px;background:#F1F3F6;border:2px solid #E3E7ED;padding:0 26px;display:flex;align-items:center;font-size:30px;font-weight:700;color:#4B5563;white-space:nowrap}
+.pill b{font-weight:800;color:#1F2937;margin-left:8px}
+.sk{position:absolute;height:34px;border-radius:17px;background:#EEF0F4}
+.bt{position:absolute;font-size:32px;font-weight:800;color:#1F2937;line-height:1.1;white-space:nowrap}
+.rw{position:absolute;left:0;right:0;height:56px;display:flex;align-items:center;gap:20px}
+.rw .n{width:290px;font-size:32px;font-weight:700;color:#1F2937;white-space:nowrap}
+.rw .tr{flex:1;height:26px;border-radius:13px;background:#EEF0F4;overflow:hidden;position:relative}
+.rw .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:13px;background:#14724B;width:0}
+.rw .v{width:96px;text-align:right;font-size:32px;font-weight:800;color:#1F2937}
+.tag{font-size:30px;font-weight:800;border-radius:26px;padding:6px 20px;white-space:nowrap}
+.tg{background:#E3F5EC;color:#14724B}.td{background:#FDE8E4;color:#B3321F}.tw{background:#FFF3D6;color:#7F6419}.tb{background:#E4ECFB;color:#2B52A8}
+.tile{position:absolute;top:0;width:240px;height:176px;border-radius:30px;background:#F6F7F9;padding:22px 24px}
+.tile .l{font-size:30px;font-weight:700;color:#6B7280;line-height:1.2}
+.tile .n{position:absolute;left:24px;bottom:18px;font-size:60px;font-weight:800;color:#0D2B22;line-height:1}
+.ring{position:absolute;border:3px solid #C9A84C;border-radius:30px;opacity:0}
+.mi{position:absolute;left:0;right:0;height:140px}
+.mi .th{position:absolute;left:0;top:10px;width:120px;height:120px;border-radius:26px}
+.mi .nm{position:absolute;left:150px;top:24px;font-size:38px;font-weight:800;color:#1F2937;line-height:1.1;white-space:nowrap}
+.mi .ds{position:absolute;left:150px;top:78px;width:300px;height:22px;border-radius:11px;background:#EEF0F4}
+.mi .ds+.ds{top:108px;width:200px}
+.tb2{position:absolute;width:220px;height:200px;border-radius:36px;background:#E8F3EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:34px;font-weight:800;color:#14724B}
+.tb2 s{text-decoration:none;display:block;width:22px;height:22px;border-radius:50%;background:#2FA36B}
+.tb2.em{background:#F1F3F6;color:#6B7280;border:3px dashed #C5CBD6}.tb2.em s{background:#C5CBD6}
+.q{position:absolute;left:0;right:0;height:92px;border-radius:26px;background:#F6F7F9;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:34px;font-weight:700;color:#4B5563}
+.q b{font-size:60px;font-weight:800;color:#6B7280}
+#logo{left:120px;top:1170px;width:420px}
+</style></head><body><div id="root"></div>
+<script>
+const FPS=30;const R=[];const root=document.getElementById('root');
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+const NOPX=new Set(['opacity','zIndex','fontWeight','lineHeight']);
+function el(par,cls,html,st){const d=document.createElement('div');d.className=cls||'';if(html!=null)d.innerHTML=html;if(st){for(const k in st){let v=st[k];if(typeof v==='number'&&!NOPX.has(k)&&v!==0)v=v+'px';d.style[k]=v}}par.appendChild(d);return d}
+function an(d,a,b,o={}){R.push({d,a,b,fi:o.fi===undefined?.3:o.fi,fo:o.fo===undefined?.2:o.fo,dy:o.dy===undefined?18:o.dy,fn:o.fn});d.style.opacity=0;return d}
+function setT(t){for(const r of R){const vi=r.fi>0?ease((t-r.a)/r.fi):(t>=r.a?1:0);const vo=r.b==null?1:(r.fo>0?1-ease((t-(r.b-r.fo))/r.fo):(t<r.b?1:0));const v=vi*vo;r.d.style.opacity=v;if(r.dy){r.d.style.transform=`translateY(${r.dy*(1-vi)}px)`}if(r.fn)r.fn(t,vi,v)}}
+window.setT=setT;
+(async()=>{
+const C=await fetch('/analiz/menu-analitigi/video/render/cue.json').then(r=>r.json());
+const P=i=>C.phrases[i-1];const WD=(i,k)=>P(i).words[k][1];
+const IN=p=>P(p).s-0.08, OUT=p=>P(p).e+0.12;
+// ---- yardımcılar
+function headline(p,html,o={}){const d=el(root,'h',html,o.st);an(d,o.a??IN(p),o.b??OUT(p),{fi:o.fi??.3,dy:o.dy??22});return d}
+function ring(par,x,y,w,h,a,b,rad){const d=el(par,'ring','',{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:(rad||30)+'px'});an(d,a,b,{fi:.25,dy:0});return d}
+function barRow(par,y,name,frac,val,a,b,o={}){const r=el(par,'rw','',{top:y+'px'});el(r,'n',name);const tr=el(r,'tr');const i=el(tr,'','');i.style.cssText='position:absolute;left:0;top:0;bottom:0;border-radius:13px;width:0;background:'+(o.col||'#14724B');el(r,'v',val);an(r,a,b,{fi:.3,dy:14,fn:(t)=>{i.style.width=(100*frac*ease((t-a-.1)/.7))+'%'}});return r}
+function ph(par,a,b,w,h,x,y,cls,html){const d=el(par,cls||'',html||'',{left:x+'px',top:y+'px',width:w?w+'px':'auto',height:h?h+'px':'auto'});an(d,a,b,{fi:.3});return d}
+// ================= TELEFON KARTI (S1–S2)
+const T0=-1,T1=OUT(5);
+const phone=el(root,'card');an(phone,T0,T1,{fi:.0001,dy:0,fo:.2});
+const pin=el(phone,'in');
+el(pin,'ct','Müşterinin telefonu');
+const ml=el(pin,'','',{position:'absolute',left:0,right:0,top:110,bottom:0,overflow:'hidden'});
+const th=['linear-gradient(135deg,#F3D9A4,#E3B96A)','linear-gradient(135deg,#CFE3D5,#9CC4A8)','linear-gradient(135deg,#F2C9B8,#E19F86)','linear-gradient(135deg,#D9D3EE,#B3A9DB)','linear-gradient(135deg,#F3E5B0,#E5C95E)','linear-gradient(135deg,#CBE0EE,#9BC3DE)'];
+const NM=['Mercimek Çorbası','Izgara Köfte','Sütlaç','Şefin Özel Tabağı','Mevsim Salata','Ayran'];
+function menuList(par,topY,withSearch){const clip=el(par,'','',{position:'absolute',left:0,right:0,top:topY+'px',bottom:0,overflow:'hidden'});const wrap=el(clip,'','',{position:'absolute',left:0,right:0,top:'0px'});NM.forEach((n,i)=>{const m=el(wrap,'mi','',{top:(i*150)+'px'});const t=el(m,'th','',{background:i==3?'#E9E6DD':th[i]});if(i==3){t.style.filter='saturate(.2)';t.style.opacity=.8}el(m,'nm',n);el(m,'ds');el(m,'ds')});return wrap}
+// S1: kaydırılan menü
+const s1=el(ml,'','',{position:'absolute',inset:0});an(s1,T0,P(1).e+0.12,{fi:.0001,dy:0});
+const s1s=el(s1,'q','<span>Menüde ara</span>',{top:'0px',height:'84px'});
+const s1l=menuList(s1,110);
+R.push({d:s1l,a:0,b:null,fi:0,fo:0,dy:0,fn:(t)=>{s1l.style.transform=`translateY(${-70*ease((t-.3)/2.6)}px)`}});
+// S2a: arama + sonuç yok
+const s2a=el(ml,'','',{position:'absolute',inset:0});an(s2a,IN(2),OUT(2),{fi:.25,dy:0});
+const sb=el(s2a,'q','',{top:'0px',height:'84px'});const sbt=el(sb,'','',{});sbt.style.cssText='font-size:34px;font-weight:700;color:#1F2937';
+const txt='vegan burger';const ta=P(2).s+0.35,tb=WD(2,4)-0.05;
+R.push({d:sbt,a:0,b:null,fi:0,fo:0,dy:0,fn:(t)=>{const n=Math.max(0,Math.min(txt.length,Math.floor((t-ta)/(tb-ta)*txt.length+1e-6)));sbt.textContent=t<ta?'Menüde ara':txt.slice(0,n)+(Math.floor(t*2)%2?'':'|');sbt.style.color=t<ta?'#6B7280':'#1F2937'}});
+const emp=el(s2a,'','<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><div style="margin-top:22px;font-size:46px;font-weight:800;color:#1F2937">Sonuç bulunamadı</div>',{position:'absolute',left:0,right:0,top:'190px',textAlign:'center'});
+an(emp,WD(2,5)-0.05,OUT(2),{fi:.3});
+// S2b: kaydırılan liste, soluk görselli özel ürün
+const s2b=el(ml,'','',{position:'absolute',inset:0});an(s2b,IN(3),OUT(3),{fi:.25,dy:0});
+const s2bs=el(s2b,'q','<span>Menüde ara</span>',{top:'0px',height:'84px'});
+const s2bl=menuList(s2b,110);const sa=P(3).s;
+R.push({d:s2bl,a:0,b:null,fi:0,fo:0,dy:0,fn:(t)=>{s2bl.style.transform=`translateY(${-380*ease((t-sa-.1)/(P(3).e-sa-.1))}px)`}});
+// S2c: masa planı
+const s2c=el(ml,'','',{position:'absolute',inset:0});an(s2c,IN(4),OUT(4),{fi:.25,dy:0});
+[[1,0,0],[2,1,0],[3,2,0],[4,0,1],[5,1,1],[7,2,1]].forEach(([n,cx,cy])=>{const t=el(s2c,'tb2'+(n==7?' em':''),'<s></s>Masa '+n,{left:(cx*266)+'px',top:(cy*236+10)+'px'});if(n==7){an(t,WD(4,3)-0.2,null,{fi:.4,dy:0});t.style.opacity=0}});
+// ilk beş masa sabit; boş masa 'hiç' kelimesine doğru belirir
+// S2d: ? satırları
+const s2d=el(ml,'','',{position:'absolute',inset:0});an(s2d,IN(5),OUT(5),{fi:.25,dy:0});
+[['Aranıp bulunamayan ürün',0],['En az bakılan ürün',1],['Hiç okutmayan masa',2]].forEach(([n,i])=>{const q=el(s2d,'q','<span>'+n+'</span><b>?</b>',{top:(i*120+10)+'px'});an(q,P(5).s+0.1+i*0.35,OUT(5),{fi:.3,dy:14})});
+// başlıklar S1–S2
+headline(1,'<mark>QR</mark> menünüzü kaç masa kullanıyor?',{a:-1,fi:.0001,dy:0});
+headline(2,'Aradığını <mark>bulamıyor.</mark>');
+headline(3,'Güzel ürün <mark>geçiliyor.</mark>');
+headline(4,'Bir masa <mark>hiç</mark> açmıyor.');
+headline(5,'Siz bunların <mark>hiçbirini</mark> görmüyorsunuz.');
+// ================= PANEL (S3–S9)
+const pa=IN(6),pb=P(12).e+0.12;
+const lab=el(root,'a','MENÜ ANALİTİĞİ',{});lab.id='lab';an(lab,pa,P(13).e+0.6,{fi:.3,dy:0});
+const panel=el(root,'card');an(panel,pa,pb,{fi:.35,dy:26,fo:.2});
+const pn=el(panel,'in');
+// filtre çubuğu (gerçek etiketler)
+const f1=el(pn,'pill','Zaman aralığı<b>▾</b>',{left:0,top:108});const f2=el(pn,'pill','Masa filtresi:<b>Tüm masalar</b>',{left:300,top:108});
+an(f1,pa+0.15,pb,{fi:.3,dy:0});an(f2,pa+0.25,pb,{fi:.3,dy:0});
+const BODY=200; // gövde başlangıcı
+function title(p,txt,sub){const d=el(pn,'ct',txt+(sub===false?'':'<small>· örnek veri</small>'));an(d,IN(p),OUT(p),{fi:.25,dy:12});return d}
+// S3 iskelet
+title(6,'Genel Bakış');
+const sk=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});an(sk,IN(6)+.2,OUT(6),{fi:.3,dy:0});
+[[0,240,190],[256,240,190],[512,240,190]].forEach(([x,w,h])=>el(sk,'sk','',{left:x+'px',top:0,width:w+'px',height:h+'px',borderRadius:'30px'}));
+el(sk,'sk','',{left:0,top:230,width:752,height:230,borderRadius:'30px'});
+// S4 Genel Bakış
+title(7,'Genel Bakış');
+const s4=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px',height:'480px'});
+[['Menü Görüntüleme','1.284',0,P(7).s+0.1],['Tekil Ziyaretçi','412',256,WD(7,4)-0.1],['Ürün Tıklama','3.906',512,WD(7,4)+0.35]].forEach(([l,n,x,ta])=>{const t=el(s4,'tile','<div class="l">'+l+'</div><div class="n">'+n+'</div>',{left:x+'px'});an(t,ta,OUT(7),{fi:.3,dy:16})});
+const ch=el(s4,'','',{position:'absolute',left:0,top:206,width:752,height:262});
+const bars=[.18,.22,.3,.46,.62,.8,.7,.52,.44,.58,.9,1,.82,.5,.3];const peak=11;
+el(ch,'bt','Saatlik',{left:0,top:0,fontSize:'30px',color:'#6B7280',fontWeight:700});
+bars.forEach((h,i)=>{const b=el(ch,'','',{position:'absolute',left:(i*50)+'px',bottom:'38px',width:'34px',height:'0px',borderRadius:'12px',background:i==peak?'#C9A84C':'#14724B'});an(b,WD(7,6)-0.1+i*0.04,OUT(7),{fi:.01,dy:0,fn:(t)=>{b.style.height=(160*h*ease((t-(WD(7,6)-0.1+i*0.04))/.5))+'px'}})});
+[[0,'10'],[200,'14'],[400,'18'],[600,'22']].forEach(([x,l])=>{const d=el(ch,'bt',l,{left:x+'px',bottom:'0',fontSize:'30px',color:'#6B7280',fontWeight:600});an(d,WD(7,6),OUT(7),{fi:.3,dy:0})});
+an(ch,P(7).s,OUT(7),{fi:.01,dy:0});
+// S5 Ürünler
+title(8,'Ürünler');
+const s5=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});
+const hA=el(s5,'bt','En Çok Tıklanan Ürünler',{top:'0px'});an(hA,P(8).s,OUT(8),{fi:.25,dy:10});
+[['Mercimek Çorbası',1,'842'],['Izgara Köfte',.74,'622'],['Sütlaç',.5,'418']].forEach(([n,f,v],i)=>barRow(s5,44+i*54,n,f,v,P(8).s+.15+i*.25,OUT(8)));
+const hB=el(s5,'bt','En Az Tıklanan Ürünler',{top:'216px'});an(hB,WD(8,4)-0.1,OUT(8),{fi:.25,dy:10});
+const rb1=barRow(s5,258,'Şefin Özel Tabağı',0,'0',WD(8,4),OUT(8),{col:'#B3321F'});
+const rb2=el(s5,'rw','',{top:'314px'});el(rb2,'n','Ayran');el(rb2,'tr');el(rb2,'tag tw','Tükendi');an(rb2,WD(8,4)+.3,OUT(8),{fi:.3,dy:14});
+const hC=el(s5,'','<span style="font-size:32px;font-weight:800;color:#1F2937">Detay modalı açılma oranı</span><span class="tag tg" style="font-size:44px;padding:8px 28px;margin-left:24px">%64</span>',{position:'absolute',top:'384px',left:0,display:'flex',alignItems:'center'});
+an(hC,WD(8,7)-0.1,OUT(8),{fi:.3,dy:12});
+// S6 Masalar
+title(9,'Masalar');
+const s6=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});
+const hm=el(s6,'bt','Masalara Göre',{top:'0px'});an(hm,P(9).s,OUT(9),{fi:.25,dy:10});
+[['Masa 1',1,'46'],['Masa 2',.68,'31'],['Masa 5',.4,'18']].forEach(([n,f,v],i)=>barRow(s6,44+i*58,n,f,v,WD(9,1)+i*.3,OUT(9)));
+const m7=el(s6,'rw','',{top:'218px'});el(m7,'n','Masa 7');el(m7,'tr');el(m7,'tag td','QR hiç okutulmadı');an(m7,WD(9,1)+.9,OUT(9),{fi:.3,dy:14});
+const m9=el(s6,'rw','',{top:'276px'});el(m9,'n','Masa 9');el(m9,'tr');el(m9,'tag td','QR hiç okutulmadı');an(m9,WD(9,1)+1.2,OUT(9),{fi:.3,dy:14});
+const md=barRow(s6,350,'Masasız erişim',.26,'12',WD(9,1)+1.5,OUT(9),{col:'#2B52A8'});
+ring(s6,-12,208,776,128,WD(9,5)-0.1,OUT(9),30);
+// S7 Aramalar
+title(10,'Ürünler');
+const s7=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});
+const h7a=el(s7,'bt','Menüde Bulunamayan Aramalar',{top:'0px'});an(h7a,WD(10,2)-0.2,OUT(10),{fi:.25,dy:10});
+[['vegan burger',1,'14'],['glütensiz makarna',.64,'9'],['sütsüz tatlı',.43,'6']].forEach(([n,f,v],i)=>barRow(s7,44+i*58,n,f,v,WD(10,2)+i*.3,OUT(10),{col:'#C9A84C'}));
+const h7b=el(s7,'bt','Filtre Kullanımı',{top:'250px'});an(h7b,WD(10,7)-0.1,OUT(10),{fi:.25,dy:10});
+[['Vegan',1,'38'],['Glütensiz',.7,'27'],['Şekersiz',.4,'15']].forEach(([n,f,v],i)=>barRow(s7,294+i*58,n,f,v,WD(10,7)+i*.3,OUT(10)));
+// S8 Sepet
+title(11,'Sepet');
+const chip=el(pn,'tag tw','sipariş alıyorsanız',{position:'absolute',right:0,top:'40px'});an(chip,P(11).s,OUT(11),{fi:.3,dy:0});
+const s8=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});
+const h8a=el(s8,'bt','Dönüşüm hunisi',{top:'0px'});an(h8a,WD(11,1),OUT(11),{fi:.25,dy:10});
+[['Görüntüleme',1,'100%'],['Tıklama',.62,'62%'],['Sepete ekleme',.21,'21%'],['Sipariş',.14,'14%']].forEach(([n,f,v],i)=>barRow(s8,44+i*58,n,f,v,WD(11,1)+.2+i*.28,OUT(11)));
+const h8b=el(s8,'bt','En çok sepete eklenip gönderilmeyen ürünler',{top:'290px',fontSize:'30px'});an(h8b,WD(11,2),OUT(11),{fi:.25,dy:10});
+[['Izgara Köfte',.8,'31'],['Sütlaç',.5,'19']].forEach(([n,f,v],i)=>barRow(s8,334+i*58,n,f,v,WD(11,2)+.2+i*.3,OUT(11),{col:'#B3321F'}));
+ring(s8,-12,152,776,124,WD(11,7)-0.1,OUT(11),30);
+// S9 Rapor
+title(12,'Masalar');
+const s9=el(pn,'','',{position:'absolute',left:0,right:0,top:BODY+'px'});
+[0,1,2,3].forEach(i=>{const d=el(s9,'sk','',{left:0,top:(i*60)+'px',width:(752-i*70)+'px'});an(d,P(12).s+i*.12,OUT(12),{fi:.3,dy:0})});
+const btn=el(s9,'','<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F4F1E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span style="margin-left:18px">Bu sayfayı CSV indir</span>',{position:'absolute',left:0,top:'300px',height:'104px',width:'752px',borderRadius:'52px',background:'#0D2B22',color:'#F4F1E8',fontSize:'38px',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center'});
+an(btn,WD(12,5)-0.1,OUT(12),{fi:.35,dy:16});
+ring(s9,-10,290,772,124,WD(12,6)-0.05,OUT(12),62);
+// filtre pillerine vurgu
+headline(6,'Menü Analitiği <mark>görünür</mark> yapar.');
+headline(7,'Kaç kez? Kaç kişi? <mark>Hangi saat?</mark>');
+headline(8,'En çok ve en az <mark>tıklanan</mark> ürünler');
+headline(9,'<mark>Hiç</mark> okutulmayan masalar');
+headline(10,'Menüde <mark>bulunamayan</mark> aramalar');
+headline(11,'Sepette kalan <mark>ürünler</mark>');
+headline(12,'Tarihe ve masaya göre <mark>rapor</mark>');
+// ================= KAPANIŞ
+const c0=IN(13);
+const cl1=el(root,'h','Düzeltin.<br>Yeniden ölçün.');an(cl1,WD(13,0)-0.08,null,{fi:.3,dy:22});
+const cl2=el(root,'h','Tahmin değil, <mark>veri.</mark>',{top:'650px'});an(cl2,WD(13,5)-0.08,null,{fi:.3,dy:22});
+const lg=document.createElement('img');lg.id='logo';lg.className='a';lg.src='/assets/brand/qr-menu-official-logo-v4-dark.svg';root.appendChild(lg);an(lg,WD(13,3)-0.08,null,{fi:.4,dy:0});
+await document.fonts.load('800 40px Manrope');await document.fonts.load('700 30px Manrope');await document.fonts.load('500 30px Manrope');await document.fonts.ready;
+const pr=(f)=>[f.offsetLeft-8,f.offsetTop-8,f.offsetWidth+16,f.offsetHeight+16];
+ring(pn,...pr(f1),WD(12,0)-0.1,OUT(12),38);ring(pn,...pr(f2),WD(12,2)-0.1,OUT(12),38);
+if(!lg.complete)await new Promise(r=>{lg.onload=r;lg.onerror=r});
+window.DUR=C.DUR;window.FPS=FPS;setT(0);window.__ready=true;
+})();
+</script></body></html>

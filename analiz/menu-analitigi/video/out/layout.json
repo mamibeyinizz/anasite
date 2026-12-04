@@ -1,0 +1,12 @@
+{
+ "samples": 84,
+ "minFont": 30,
+ "problems": 0,
+ "minTop": 300,
+ "maxBottom": 1510,
+ "axis": [
+  "card:120",
+  "h:120",
+  "a:120"
+ ]
+}
