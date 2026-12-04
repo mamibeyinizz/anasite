@@ -8,10 +8,15 @@ body{background:linear-gradient(155deg,#ECCD70 0%,#C9A84C 70%,#B8963E 100%)}
 #h{width:840px;font-size:112px;line-height:1.04;font-weight:800;letter-spacing:-.04em;color:#0D2B22;margin-left:-3px;margin-top:-15px}
 #h span{display:inline-block;background:#0D2B22;color:#E8C766;border-radius:22px;padding:0 26px 10px;margin:10px 0 0 3px}
 #r{width:96px;height:4px;background:#0D2B22;margin-top:7px}
-#s{width:760px;font-size:46px;line-height:1.36;font-weight:500;color:#0D2B22;margin-left:-2px;margin-top:-7px}
-#logo{width:380px;margin-left:-9px;margin-top:-6px;display:block}
+#s{width:760px;font-size:46px;line-height:1.36;font-weight:500;color:#0D2B22;margin-left:-2px;margin-top:-7px}#s b{font-weight:800}
+#cta{display:flex;align-items:center;gap:28px;margin-top:3px}
+#pl{width:96px;height:96px;border-radius:50%;background:#0D2B22;display:grid;place-items:center;flex:none}
+#ct{font-size:36px;line-height:1.25;font-weight:800;color:#0D2B22}
+#bar{margin-top:7px;width:840px;height:5px;background:rgba(13,43,34,.28);position:relative}#bar i{position:absolute;left:0;top:0;bottom:0;width:34%;background:#0D2B22}
+#logo{width:380px;margin-left:-9px;margin-top:-2px;display:block}
 </style></head><body><div id="c"><div id="lab">YORUM &amp; GERİ BİLDİRİM</div>
 <div id="h">Google'daki düşük puanı <span>itibara çevirin.</span></div><div id="r"></div>
-<div id="s">Misafirin puanı masada başlar, sorunu o an çözün.</div>
+<div id="s">Misafirin puanı masada başlar,<br><b>sorunu o an çözün.</b></div>
+<div id="cta"><div id="pl"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.2 12z" fill="#fff"/></svg></div><div id="ct">Detayları<br>videoda izleyin</div></div><div id="bar"><i></i></div>
 <img id="logo" src="/assets/brand/qr-menu-official-logo-v4-dark.svg"></div>
 <script>document.fonts.load('800 40px Manrope').then(()=>document.fonts.ready).then(()=>{const c=document.getElementById('c');const im=document.getElementById('logo');const go=()=>{c.style.top=(960-c.offsetHeight/2)+'px';document.body.dataset.ready=1};im.complete?go():im.onload=go})</script></body></html>
