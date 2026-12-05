@@ -1,0 +1,20 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Menü Analitiği kapak</title><style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-var-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Manrope,"Manrope Fallback",system-ui,sans-serif}
+body{background:linear-gradient(155deg,#ECCD70 0%,#C9A84C 70%,#B8963E 100%);color:#0D2B22}
+#frame{position:absolute;left:64px;top:64px;right:64px;bottom:64px;border:2px solid rgba(13,43,34,.35)}
+#c{position:absolute;left:120px;width:840px;top:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:56px}
+#lab{font-size:30px;font-weight:800;letter-spacing:.42em;line-height:1;color:#0D2B22;margin-right:-.42em}
+#h{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.04em;color:#0D2B22;text-wrap:balance}
+#h span{display:inline-block;background:#0D2B22;color:#E8C766;border-radius:22px;padding:0 24px 10px;margin-top:8px;line-height:1.14}
+#r{width:96px;height:4px;background:#0D2B22}
+#s{font-size:40px;line-height:1.4;font-weight:500;color:#0D2B22}
+#s b{font-weight:800}
+#logo{position:absolute;left:50%;bottom:232px;width:300px;margin-left:-150px;display:block}
+</style></head><body><div id="frame"></div><div id="c"><div id="lab">MENÜ ANALİTİĞİ MODÜLÜ</div>
+<div id="h">Müşteriniz menüde neyi <span>bulamıyor?</span></div><div id="r"></div>
+<div id="s">Menünüzde hangi ürünler tıklanıyor,<br>hangi masa hiç okutulmuyor?<br><b>Tahmin değil, veri.</b></div></div>
+<img id="logo" src="/assets/brand/qr-menu-official-logo-v4-dark.svg">
+<script>document.fonts.load('800 40px Manrope').then(()=>document.fonts.ready).then(()=>{const c=document.getElementById('c');const im=document.getElementById('logo');const go=()=>{c.style.top=(960-c.offsetHeight/2)+'px';document.body.dataset.ready=1};im.complete?go():(im.onload=go)})</script></body></html>
