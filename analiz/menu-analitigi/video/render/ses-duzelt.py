@@ -4,13 +4,13 @@ import numpy as np, subprocess, json, wave, os
 SR=48000; HERE=os.path.dirname(os.path.abspath(__file__)); V=os.path.join(HERE,'..','ses')
 raw=subprocess.check_output(['ffmpeg','-v','error','-i',V+'/anlatim-analitik.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'])
 x=np.frombuffer(raw,dtype='<f4').astype(np.float64)
-A_END=0.589; B_START=0.891; PAD=0.12
-a=x[:int(A_END*SR)].copy(); b=x[int(B_START*SR):].copy()
+A_END=0.589; B_START=0.891; PAD=0.0; L=0.05
+a=x[int(L*SR):int(A_END*SR)].copy(); b=x[int(B_START*SR):].copy()
 print('join RMS a-tail/b-head (dB):',20*np.log10(np.sqrt(np.mean(a[-480:]**2))+1e-9),20*np.log10(np.sqrt(np.mean(b[:480:]**2))+1e-9))
 f=int(0.005*SR); a[-f:]*=np.linspace(1,0,f); b[:f]*=np.linspace(0,1,f)
 y=np.concatenate([np.zeros(int(PAD*SR)),a,b])
 w=wave.open(V+'/anlatim-analitik-duzeltilmis.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); w.close()
-def F(t): return t+PAD if t<A_END else t-(B_START-A_END)+PAD
+def F(t): return max(0,t-L)+PAD if t<A_END else t-(B_START-A_END)-L+PAD
 print('süre',len(y)/SR)
 # silencedetect fraz sınırları (orijinal) + whisper kelime başlangıçları (orijinal)
 P=[(0.0,3.203),(3.688,5.860),(6.192,8.574),(8.930,10.573),(10.922,12.853),(13.227,15.828),(16.186,20.503),(20.818,25.875),(26.184,29.972),(30.326,35.573),(35.858,41.424),(41.768,44.594),(44.955,49.562)]
