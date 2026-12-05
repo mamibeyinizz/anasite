@@ -8,7 +8,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const GIZLE = '*:focus,*:focus-visible{outline:none!important}[class*=whatsapp],[id*=whatsapp],[class*=wa-float],[class*=ctc]{display:none!important}';
 // [kapsam metni (regex), kapsamda olması gereken ek metin, {eski: yeni}]
 const DEG = {
-  genel: [['^\\s*Men. g.r.nt.leme\\s*$', '', { '#': '312' }], ['^\\s*Tekil ziyaret', '', { '#': '87' }]],
+  genel: [['^\\s*Men. g.r.nt.leme\\s*$', '', { '#': '312' }], ['^\\s*Tekil ziyaret', '', { '#': '87' }], ['^\\s*.r.n T.klama\\s*$', '', { '#': '118' }]],
   urunler: [['En Çok Tıklanan Ürünler', '', { '9': '64', '8': '51', '4': '12' }], ['Detay modalı açılma oranı', '', { '13': '96', '13 olay': '96 olay' }],
     ['^\\s*vegan burger\\s*$', 'ARAMA SAYISI', { '9': '38' }], ['^\\s*glütensiz makarna\\s*$', 'ARAMA SAYISI', { '2': '11' }]],
   masalar: [['^\\s*Masa 1\\s*$', 'SON HAREKET', { '47': '268', '4': '41', '11': '74' }]],
