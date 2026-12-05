@@ -38,12 +38,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8;font-fam
 </style></head><body><div id="root">
 <div class="ep" id="ep">MENÜ ANALİTİĞİ</div>
 <div id="flo"></div><div id="pnl" style="position:absolute;inset:0"></div><div id="cap"></div>
-<div id="note">Görüntüler demo restoran paneli</div>
+
 <img id="logo" src="/assets/brand/qr-menu-official-logo-v4-white.svg">
 </div>
 <script>
 const IMG='/analiz/menu-analitigi/video/gercek/kes/';
-const root=document.getElementById('root'),cap=document.getElementById('cap'),logo=document.getElementById('logo'),ep=document.getElementById('ep'),note=document.getElementById('note'),pnl=document.getElementById('pnl');
+const root=document.getElementById('root'),cap=document.getElementById('cap'),logo=document.getElementById('logo'),ep=document.getElementById('ep'),pnl=document.getElementById('pnl');
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
@@ -209,7 +209,7 @@ function setT(t){
   ep.style.color=dk>.5?GOLD:'#7F6419';
   if(window.renderFlo)renderFlo(t);renderPC(t);if(window.SAY){const n=Math.round(680*eio((t-39.5)/.6));SAY.textContent='₺'+n+',00';}renderG4(t);renderG5(t);
   renderCaps(t,dk>.5);
-  note.style.opacity=fade(t,46.7,null,.4);
+  
   logo.style.opacity=fade(t,46.7,null,.4);logo.style.transform=`translateY(${(1-eo((t-46.7)/.4))*16}px)`;
 }
 window.setT=setT;
