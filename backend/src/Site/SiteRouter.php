@@ -44,7 +44,7 @@ final class SiteRouter
 	 * @param array<string, mixed> $server
 	 * @param array<string, mixed> $files
 	 * @param array<string, mixed> $post
-	 * @return array{status:int,body:string|array<string,mixed>,headers:array<string,string>}
+	 * @return array{status:int,body:string|array<string,mixed>,headers:array<string,string>,file?:string}
 	 */
 	public function dispatch(
 		string $method,
@@ -80,7 +80,7 @@ final class SiteRouter
 
 		$admin = preg_match('#^/api/admin/(analytics|posts|uploads)(?:/|$)#', $path) === 1;
 		if (!$admin) {
-			return $this->licenseRouter->dispatch($method, $uri, $rawBody, $ip, $https, $cookie, $csrf, $contentType);
+			return $this->licenseRouter->dispatch($method, $uri, $rawBody, $ip, $https, $cookie, $csrf, $contentType, $files, $post);
 		}
 
 		$decision = $this->auth->authorize($cookie, $csrf, $method, $ip, $https);

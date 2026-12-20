@@ -46,6 +46,8 @@ RewriteRule ^api(/|$) api/index.php [END,QSA]
 RewriteRule ^v1/validate/?$ api/index.php [END,QSA]
 # Eski WordPress eklentisinin adresi: kurulu müşteri eklentileri çalışmaya devam eder
 RewriteRule ^wp-json/qmls/v1/validate/?$ api/index.php [END,QSA]
+RewriteRule ^v1/(update-check|download)/?$ api/index.php [END,QSA]
+RewriteRule ^wp-json/qmls/v1/update-check/?$ api/index.php [END,QSA]
 
 # Blog: veritabanından üretilir (veritabanı yoksa statik çıktıya düşer)
 RewriteRule ^blog/?$ api/index.php [END,QSA]

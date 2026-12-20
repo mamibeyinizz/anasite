@@ -4,7 +4,7 @@
  * .htaccess yönlendirmelerinin aynısını uygular.
  */
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
-if (preg_match('#^/(api(/|$)|v1/validate/?$|wp-json/qmls/v1/validate/?$|blog/?$|blog/feed\.xml$|blog/[a-z0-9-]+/?$|sitemap-blog\.xml$)#', $path) === 1) {
+if (preg_match('#^/(api(/|$)|v1/(validate|update-check|download)/?$|wp-json/qmls/v1/(validate|update-check)/?$|blog/?$|blog/feed\.xml$|blog/[a-z0-9-]+/?$|sitemap-blog\.xml$)#', $path) === 1) {
 	require dirname(__DIR__, 2) . '/api/index.php';
 	return true;
 }

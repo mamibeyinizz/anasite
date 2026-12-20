@@ -55,9 +55,9 @@
   var ERR = {
     unauthenticated: "Oturum süresi doldu.", invalid_csrf: "Güvenlik anahtarı geçersiz; sayfayı yenileyin.", rate_limited: "Çok fazla istek; biraz bekleyin.",
     slug_taken: "Bu adres (slug) başka yazıda kullanılıyor.", customer_not_found: "Bu e-postayla kayıtlı müşteri hesabı yok.", email_not_verified: "Müşteri e-postasını henüz doğrulamamış. Hesap, e-posta sahibi olduğu kanıtlanana kadar lisans alamaz; müşteriden Hesabım'daki doğrulama bağlantısını açmasını isteyin.", invalid_field: "Alanları kontrol edin.", not_found: "Kayıt bulunamadı.", gd_missing: "Sunucuda GD/WebP yok; görsel yüklenemiyor.",
-    unsupported_image: "Yalnızca JPG, PNG veya WebP.", file_too_large: "Dosya 8 MB'dan büyük.", image_dimensions: "Görsel en az 600×300 olmalı.", confirmation_required: "Onay gerekli."
+    unsupported_image: "Yalnızca JPG, PNG veya WebP.", not_zip: "Dosya geçerli bir .zip değil.", version_mismatch: "Zip içindeki Version: başlığı girilen sürümle eşleşmiyor.", version_exists: "Bu sürüm zaten yüklü.", zip_root: "Zip kök klasörü qr-menu-suite/ olmalı.", zip_main_missing: "qr-menu-suite/qr-menu-suite.php bulunamadı.", zip_header: "Ana dosyada eklenti başlığı (Plugin Name/Version) yok.", zip_unsafe_path: "Zip'te güvensiz yol var (../, mutlak yol, ters bölü).", zip_symlink: "Zip'te sembolik bağlantı var.", zip_entries: "Zip'te dosya sayısı geçersiz.", storage_unavailable: "Sunucuda sürüm dizini yazılamıyor (release_dir).", invalid_transition: "Bu durumdan bu işleme geçilemez.", file_too_large: "Dosya boyut sınırını aşıyor.", image_dimensions: "Görsel en az 600×300 olmalı.", confirmation_required: "Onay gerekli."
   };
-  var FIELD = { title: "Başlık", slug: "Adres", category: "Kategori", seo_title: "SEO başlığı", description: "Meta açıklama (≤165)", excerpt: "Özet", answer: "Kısa cevap", body: "İçerik (en az bir H2)", cover: "Kapak", cover_alt: "Kapak alt metni", published_on: "Yayın tarihi", faq: "SSS", sources: "Kaynaklar (http/https)", products: "Çözümler", related: "İlgili yazılar", slug_taken: "Adres kullanımda", company_name: "Firma adı" };
+  var FIELD = { title: "Başlık", slug: "Adres", category: "Kategori", seo_title: "SEO başlığı", description: "Meta açıklama (≤165)", excerpt: "Özet", answer: "Kısa cevap", body: "İçerik (en az bir H2)", cover: "Kapak", cover_alt: "Kapak alt metni", published_on: "Yayın tarihi", version: "Sürüm (1.2.3)", changelog: "Değişiklik notları", requires_php: "Gereken PHP", requires_wp: "Gereken WordPress", tested_wp: "Test edilen WordPress", faq: "SSS", sources: "Kaynaklar (http/https)", products: "Çözümler", related: "İlgili yazılar", slug_taken: "Adres kullanımda", company_name: "Firma adı" };
 
   function api(method, path, body) {
     var opt = { method: method, credentials: "same-origin", headers: {} };
@@ -467,6 +467,63 @@
     });
   };
 
+  /* ---------- eklenti sürümleri (mobil öncelikli: tablo yerine kart listesi) ---------- */
+  var REL = { taslak: ["Taslak", "pill--mut"], yayinda: ["Yayında", ""], geri_cekildi: ["Geri çekildi", "pill--bad"] };
+  function mb(n) { return (n / 1048576).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " MB"; }
+  V.surumler = function (view) {
+    var max = 26214400;
+    function load() {
+      guard(api("GET", "releases")).then(function (o) {
+        max = o.max_bytes || max;
+        hint.textContent = "Yalnız .zip, en çok " + mb(max) + ". Zip kök klasörü qr-menu-suite/ ve qr-menu-suite.php başlığındaki Version: girilen sürümle aynı olmalı.";
+        warn.hidden = o.enabled !== false;
+        var list = clear(view.querySelector("[data-list]"));
+        if (!o.releases.length) { add(list, h("p", { class: "muted", text: "Henüz sürüm yok." })); }
+        o.releases.forEach(function (r) {
+          var s = REL[r.status] || [r.status, ""];
+          var acts = h("div", { class: "rel__act" },
+            r.status === "taslak" && h("button", { class: "btn btn--primary btn--sm", type: "button", text: "Yayına al", onclick: function () { confirmDlg("Yayına al", "v" + r.version + " tüm geçerli lisanslara güncelleme olarak sunulacak.", "Yayına al").then(function (y) { if (y) guard(api("POST", "releases/" + r.id + "/publish", {})).then(function () { toast("Yayında"); load(); }); }); } }),
+            r.status !== "geri_cekildi" && h("button", { class: "btn btn--danger btn--sm", type: "button", text: "Geri çek", onclick: function () { confirmDlg("Geri çek", "v" + r.version + " bir daha teklif edilmez ve indirilemez. Bu işlem geri alınamaz.", "Geri çek", true).then(function (y) { if (y) guard(api("POST", "releases/" + r.id + "/withdraw", {})).then(function () { toast("Geri çekildi"); load(); }); }); } }));
+          add(list, h("div", { class: "card rel" },
+            h("div", { class: "rel__head" }, h("strong", { class: "num", text: "v" + r.version }), h("span", { class: "pill " + s[1], text: s[0] })),
+            h("div", { class: "muted small num", text: [mb(r.size), "PHP ≥ " + (r.requires_php || "—"), "WP ≥ " + (r.requires_wp || "—"), "test " + (r.tested_wp || "—")].join(" · ") }),
+            h("div", { class: "muted small", text: "Yüklendi " + when(r.created_at) + (r.published_at ? " · yayın " + when(r.published_at) : "") }),
+            h("code", { class: "rel__sha small", text: r.sha256 }),
+            r.changelog && h("details", null, h("summary", { text: "Değişiklikler" }), h("pre", { class: "rel__log", text: r.changelog })),
+            acts));
+        });
+        var ev = clear(view.querySelector("[data-ev]"));
+        add(ev, (o.events || []).map(function (e) { return h("li", { class: "small" }, h("span", { class: "muted num", text: when(e.occurred_at) + " " }), e.actor + " · " + e.action + " · " + e.detail); }));
+      });
+    }
+    var hint = h("span", { class: "small muted" });
+    var warn = h("p", { class: "pill pill--warn", hidden: true, text: "update_token_key ayarlı değil: güncelleme uçları kapalı." });
+    var form = h("form", { class: "card form", onsubmit: function (e) {
+      e.preventDefault();
+      var f = e.target, fl = f.file.files[0];
+      if (!fl) return;
+      if (!/\.zip$/i.test(fl.name)) { toast("Yalnız .zip yüklenebilir.", true); return; }
+      if (fl.size > max) { toast("Dosya " + mb(max) + " sınırını aşıyor.", true); return; }
+      var fd = new FormData();
+      ["version", "changelog", "requires_php", "requires_wp", "tested_wp"].forEach(function (k) { fd.append(k, f[k].value.trim()); });
+      fd.append("file", fl);
+      var btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Yükleniyor…";
+      guard(api("POST", "releases", fd)).then(function () { toast("Taslak olarak yüklendi; kontrol edip yayına alın."); f.reset(); load(); })
+        .catch(function () {}).then(function () { btn.disabled = false; btn.textContent = "Yükle (taslak)"; });
+    } },
+      h("h2", { text: "Yeni sürüm yükle" }),
+      h("label", null, "Zip dosyası", h("input", { name: "file", type: "file", accept: ".zip,application/zip", required: true }), hint),
+      h("div", { class: "row2" }, h("label", null, "Sürüm (örn. 1.4.0)", h("input", { name: "version", required: true, maxlength: 32, inputmode: "decimal", autocomplete: "off", pattern: "[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.\\-]+)?" })),
+        h("label", null, "Gereken PHP", h("input", { name: "requires_php", maxlength: 16, inputmode: "decimal", placeholder: "8.1" }))),
+      h("div", { class: "row2" }, h("label", null, "Gereken WordPress", h("input", { name: "requires_wp", maxlength: 16, inputmode: "decimal", placeholder: "6.0" })),
+        h("label", null, "Test edilen WordPress", h("input", { name: "tested_wp", maxlength: 16, inputmode: "decimal", placeholder: "6.7" }))),
+      h("label", null, "Değişiklik notları", h("textarea", { name: "changelog", rows: 5, maxlength: 20000 })),
+      h("div", null, h("button", { class: "btn btn--primary", type: "submit", text: "Yükle (taslak)" })));
+    add(view, h("div", { class: "stack" }, warn, form, h("h2", { text: "Sürümler" }), h("div", { class: "stack", "data-list": true }),
+      h("div", { class: "card" }, h("h2", { text: "Son işlemler" }), h("ul", { class: "rel__ev", "data-ev": true }))));
+    load();
+  };
+
   /* ---------- lisanslar ---------- */
   var STATE = { aktif: ["Aktif", ""], pasif: ["Pasif", "pill--mut"], suresi_dolmus: ["Süresi dolmuş", "pill--bad"], arsiv: ["Arşiv", "pill--mut"] };
   var MODULES = { "restoran-menu": "Restoran Menü", "yorum-feedback": "Yorum & Feedback", "qr-masa": "QR Masa", "qr-analiz": "QR Analiz", "qr-galeri": "QR Galeri", "qr-ceviri": "QR Çeviri", "qr-chatbot": "QR Chatbot", "qr-calisma-saatleri": "QR Çalışma Saatleri", "qr-masa-oturum-guvenligi": "QR Masa Oturum Güvenliği", "qr-acilis-ekrani": "Açılış Ekranı", "header-footer-builder": "Header Footer Builder", "qr-menu-muhendisligi": "Menü Mühendisliği", "qr-servis-paneli": "Servis Paneli" };
@@ -552,8 +609,8 @@
   };
 
   /* ---------- yönlendirme ---------- */
-  var NAV = [["genel", "Genel bakış"], ["canli", "Canlı"], ["sep", "Ziyaretçi analitiği"], ["ziyaretciler", "Ziyaretçiler"], ["oturumlar", "Oturumlar"], ["sayfalar", "Gezilen sayfalar"], ["tiklamalar", "Tıklamalar"], ["olaylar", "Olay akışı"], ["sep", "İçerik"], ["blog", "Blog yazıları"], ["sep", "Lisans sunucusu"], ["lisanslar", "Lisanslar"]];
-  var TITLES = { genel: "Genel bakış", canli: "Canlı ziyaretçiler", ziyaretciler: "Ziyaretçiler", ziyaretci: "Ziyaretçi", oturumlar: "Oturumlar", oturum: "Oturum", sayfalar: "Gezilen sayfalar", tiklamalar: "Tıklanan düğmeler ve bağlantılar", olaylar: "Olay akışı", blog: "Blog yazıları", yazi: "Blog yazısı", lisanslar: "Lisanslar", lisans: "Lisans" };
+  var NAV = [["genel", "Genel bakış"], ["canli", "Canlı"], ["sep", "Ziyaretçi analitiği"], ["ziyaretciler", "Ziyaretçiler"], ["oturumlar", "Oturumlar"], ["sayfalar", "Gezilen sayfalar"], ["tiklamalar", "Tıklamalar"], ["olaylar", "Olay akışı"], ["sep", "İçerik"], ["blog", "Blog yazıları"], ["sep", "Lisans sunucusu"], ["lisanslar", "Lisanslar"], ["surumler", "Eklenti sürümleri"]];
+  var TITLES = { genel: "Genel bakış", canli: "Canlı ziyaretçiler", ziyaretciler: "Ziyaretçiler", ziyaretci: "Ziyaretçi", oturumlar: "Oturumlar", oturum: "Oturum", sayfalar: "Gezilen sayfalar", tiklamalar: "Tıklanan düğmeler ve bağlantılar", olaylar: "Olay akışı", blog: "Blog yazıları", yazi: "Blog yazısı", lisanslar: "Lisanslar", lisans: "Lisans", surumler: "Eklenti sürümleri" };
 
   function route() {
     timers.forEach(clearInterval); timers = [];

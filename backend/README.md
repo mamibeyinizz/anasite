@@ -49,7 +49,60 @@ Test: `/odeme/` test modunda giriş yapmış müşterinin siparişini `customer_
 - **Ziyaretçiler / Oturumlar:** kim, nereden, hangi cihazla geldi; oturum içi adım adım gezinti akışı. Bir ziyaretçinin verisi tek tıkla silinebilir (KVKK silme talebi).
 - **Gezilen sayfalar / Tıklamalar / Olay akışı:** sayfa bazında görüntüleme, ortalama süre ve kaydırma; en çok tıklanan düğme ve bağlantılar.
 - **Blog yazıları:** taslak/yayın, kapak yükleme (1200/720/OG otomatik), SSS/kaynak/ilgili çözümler, SEO alanları, önizleme. Yayınlanan yazı anında `/blog/`, `sitemap-blog.xml` ve `blog/feed.xml` içinde görünür.
+- **Eklenti sürümleri:** zip yükle (taslak), yayına al, geri çek (bkz. Eklenti güncelleme).
 - **Lisanslar:** oluştur/düzenle, paket şablonları, anahtarı göster/yeniden üret, domain kilidini kaldır, arşivle, aktivite geçmişi.
+
+## Eklenti güncelleme (`/v1/update-check`, `/v1/download`)
+
+Müşteri eklentisi (qr-menu-suite) WP'nin güncelleme ekranından tek tıkla güncellenir. Lisans kuralları `/v1/validate` ile aynıdır
+(`Validator::checkLicense`: geçerli + aktif + süresi dolmamış + domain eşleşmesi/kilidi + sürüm kaydı).
+
+**Kurulum:** `007_plugin_releases.sql` (yeni `plugin_releases`; `audit_events.license_id` NULL olabilir; `licenses.last_update_check_at`).
+Config: `update_token_key` (yeni, ≥32 bayt rastgele; `key_pepper`'dan türetilmez — boşsa uçlar 404), `release_dir` (belge kökü DIŞI;
+içindeyse yükleme/indirme kapanır), `release_max_bytes` (varsayılan 25 MB; PHP `upload_max_filesize`/`post_max_size` ≥ bu değer), isteğe bağlı `update_base_url`.
+
+### `POST /v1/update-check` (takma ad: `/wp-json/qmls/v1/update-check`)
+
+İstek (`Content-Type: application/json`):
+```json
+{"api_key":"ORNEK-ANAHTAR-0000","domain":"ornek-restoran.com","version":"1.2.0","php":"8.2.10","wp":"6.6.2"}
+```
+Güncelleme var:
+```json
+{"status":"active","guncel":false,"version":"1.3.0","changelog":"- Düzeltmeler","requires_php":"8.1","requires_wp":"6.0",
+ "tested_wp":"6.7","sha256":"<64 hex>","size":1843200,"package_url":"https://qrmenuofficial.com/v1/download?t=<belirteç>",
+ "domain":"ornek-restoran.com","expires_at":1797795000,"sig":"<base64>"}
+```
+Güncel: `{"status":"active","guncel":true,"domain":"…","expires_at":…,"sig":"…"}`. Daha yeni sürüm PHP yüzünden verilemiyorsa ek olarak
+`"neden":"php_yetersiz","requires_php":"8.3","engellenen_surum":"1.4.0"` (uyan daha düşük yayın varsa o teklif edilir).
+Lisans sorunu: `status` = `invalid` (404) / `inactive` / `expired` / `domain_mismatch` (200), paket alanı yok, yine imzalı. 429 imzasızdır.
+Yalnız `yayinda` ve istemciden büyük sürümler (semver, `version_compare`) teklif edilir; `taslak` ve `geri_cekildi` asla.
+
+**İmza (Ed25519, `license_signing_key`):** eklenti `sig`'i `/v1/validate` ile AYNI açık anahtarla doğrular
+(`php backend/bin/gen-signing-key.php` çıktısındaki `PUBLIC_KEY`; eklentide `QRMS_License_Client::PUBLIC_KEY` sabiti — sunucudan çekilmez,
+eklentiye gömülüdür). İmzalanan mesaj satır satır (`\n`), eksik alan boş dize:
+```
+qrmsu1 · status · domain · guncel(1|0) · version · sha256 · size · package_url · requires_php · requires_wp · tested_wp · sha256(changelog) · neden · expires_at
+```
+Eklenti: `domain` kendi alan adına eşit, `expires_at` gelecekte olmalı; indirilen zip'in SHA-256'sı `sha256` ile karşılaştırılmalı.
+
+### `GET /v1/download?t=<belirteç>`
+
+Belirteç: `base64url({r:release_id,d:domain,l:license_id,e:exp})` + `.` + HMAC-SHA256 (`update_token_key`), 15 dk.
+Domain isteğin Origin/Host'undan değil belirteçten alınır; lisansın hâlâ aktif/süresi dolmamış/domain'inin aynı olduğu yeniden kontrol edilir.
+Başarılı: `application/zip`, `Content-Length`, `Cache-Control: no-store`, dosya akış olarak. Her ret tek tip `404 {"status":"not_found"}`.
+Hız: IP başına 20/saat (geçersiz belirteçler dahil), lisans başına 10/saat → 429 + `Retry-After`. Her indirme `audit_events`
+(`eklenti_indirildi`, `v1.3.0 ip:<HMAC özeti>`). api_key ve belirteç hiçbir kayda yazılmaz.
+
+### Yayın adımları (telefondan)
+
+1. Eklentiyi zip'leyin: kök klasör `qr-menu-suite/`, ana dosya `qr-menu-suite/qr-menu-suite.php`, başlıkta `Version: 1.3.0`.
+2. `/yonetim/` → **Eklenti sürümleri** → zip seç, sürüm (`1.3.0`), PHP/WP alanları, değişiklik notları → **Yükle (taslak)**.
+   Sunucu zip'i çıkarmadan dizinini okur; kök klasör/başlık sürümü uyuşmazsa, `../`, mutlak yol, ters bölü veya symlink varsa reddeder; SHA-256'yı hesaplar.
+3. Kartta SHA-256'yı kontrol edin → **Yayına al**. Sorun çıkarsa **Geri çek** (geri alınamaz; düzeltip yeni sürüm yükleyin).
+4. Tüm işlemler kartın altındaki "Son işlemler"de ve `audit_events`'te görünür.
+
+Test: `php backend/tests/update-test.php` (sqlite, 61 kontrol).
 
 ## Ziyaretçi takibi
 
