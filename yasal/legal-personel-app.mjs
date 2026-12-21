@@ -122,8 +122,8 @@ export const PERSONEL_APP = {
       id: "silme",
       h2: "Hesap ve veri silme",
       html: `
-<p><strong>Uygulama dışından silme talebi:</strong> Hesabınızın ve verilerinizin silinmesini, uygulamayı açmadan ${todo("silme talebi e-posta adresi veya form bağlantısı")} üzerinden isteyebilirsiniz. Talebinizde kullanıcı adınızı, işletme kodunu ve çalıştığınız şubeyi yazın. Talebi işletmenize de iletebilirsiniz; yöneticiniz hesabı uygulamadan silebilir.</p>
-<p>Biz işletme adına veri işlediğimiz için talebinizi işletmenize bildirir, kimliğinizi doğrularız; talep ${todo("en geç kaç gün")} içinde sonuçlandırılır.</p>
+<p><strong>Uygulama dışından silme talebi:</strong> Hesabınızın ve verilerinizin silinmesini, uygulamayı açmadan <a href="mailto:kvkk@qrmenuofficial.com">kvkk@qrmenuofficial.com</a> adresine e-posta göndererek isteyebilirsiniz. Talebinizde kullanıcı adınızı, işletme kodunu ve çalıştığınız şubeyi yazın. Talebi işletmenize de iletebilirsiniz; yöneticiniz hesabı uygulamadan silebilir.</p>
+<p>Biz işletme adına veri işlediğimiz için talebinizi işletmenize bildirir, kimliğinizi doğrularız; talep 30 gün içinde sonuçlandırılır.</p>
 <p><strong>Hesap silindiğinde:</strong></p>
 <ul>
 <li>Giriş hesabınız ve kullanıcı kaydınız (ad, kullanıcı adı, rol, şube, bildirim belirteci) hemen silinir; açık vardiyanız kapatılır.</li>
@@ -150,8 +150,8 @@ export const PERSONEL_APP = {
       h2: "İletişim",
       html: `
 <ul>
-<li><strong>KVKK ve gizlilik başvuruları:</strong> ${todo("KVKK iletişim e-postası")}</li>
-<li><strong>KEP:</strong> ${todo("KEP adresi veya “yoktur”")}</li>
+<li><strong>KVKK ve gizlilik başvuruları:</strong> <a href="mailto:kvkk@qrmenuofficial.com">kvkk@qrmenuofficial.com</a></li>
+<li><strong>KEP:</strong> Yoktur</li>
 <li><strong>Telefon:</strong> +90 542 204 35 87</li>
 <li><strong>Genel iletişim:</strong> <a href="{rel}iletisim/">İletişim sayfası</a></li>
 </ul>

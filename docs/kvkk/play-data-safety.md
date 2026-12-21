@@ -10,7 +10,7 @@ Yollar `aiapp` deposuna göredir. `VM` = `app/src/main/java/com/example/viewmode
 |---|---|---|
 | Uygulamanız gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** | Hesap, vardiya, çağrı verisi Firestore'a yazılıyor (`VM` `collection("shifts")`, `users`, `calls`) |
 | Toplanan tüm veriler aktarım sırasında şifreleniyor mu? | **Evet** | `AndroidManifest.xml:21` `usesCleartextTraffic="false"`; Firebase SDK'ları ve `https://` uç noktaları (`LocationComponents.kt:493`, `LocationUtils.kt:299`) |
-| Kullanıcıların verilerinin silinmesini isteyebilecekleri bir yol sunuyor musunuz? | **Evet** — URL: `https://qrmenuofficial.com/gizlilik/personel-uygulamasi/#silme` | Sunucu: `functions/src/userAdmin.ts:229-276` `deleteStaffUserCore`, `functions/src/branchData.ts` `deleteBranchData`. **Uygulama dışı kanal [DOLDURULACAK: e-posta/form]** — doldurulmadan "Evet" denmemeli |
+| Kullanıcıların verilerinin silinmesini isteyebilecekleri bir yol sunuyor musunuz? | **Evet** — URL: `https://qrmenuofficial.com/gizlilik/personel-uygulamasi/#silme` | Sunucu: `functions/src/userAdmin.ts:229-276` `deleteStaffUserCore`, `functions/src/branchData.ts` `deleteBranchData`. Uygulama dışı kanal: kvkk@qrmenuofficial.com (posta kutusu açılıp çalıştığı doğrulanmadan "Evet" denmemeli) |
 | Hesap oluşturma | "Kullanıcılar uygulamada hesap oluşturamaz; hesabı işletme yöneticisi açar" — Play bunu da "uygulama içinde hesap oluşturma" sayabilir (bkz. açık kararlar) | `functions/src/staffUser.ts:12-14` `MANAGER_CREATABLE`/`ADMIN_CREATABLE`; uygulamada kendi kaydı ekranı yok |
 | Bağımsız güvenlik incelemesi (MASA) | **Hayır** | Repoda kayıt yok |
 | Aile politikası / çocuklar | Hedef kitle 18+ / çocuk değil | Personel uygulaması |

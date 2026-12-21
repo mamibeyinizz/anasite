@@ -61,7 +61,7 @@ Sayfa: `yasal/legal-personel-app.mjs` → `node yasal/build.mjs`. Sayfada görü
 
 | Karar | Not |
 |---|---|
-| **Uygulama dışı silme talebi kanalı** | Play "account deletion" şartı için zorunlu (e-posta veya web formu). Sayfada `[DOLDURULACAK]`. Kanal belirlenmeden Data safety'de "silme talebi: Evet" denmemeli. Yanıt süresi (öneri: 30 gün, KVKK m.13) de boş |
+| **Uygulama dışı silme talebi kanalı** | Play "account deletion" şartı için zorunlu (e-posta veya web formu). Geçici kanal: kvkk@qrmenuofficial.com (posta kutusu henüz açılmadı/doğrulanmadı), yanıt süresi 30 gün. Kanal çalışmadan Data safety'de "silme talebi: Evet" denmemeli. Yanıt süresi (öneri: 30 gün, KVKK m.13) de boş |
 | Uygulama içi silme | Personel kendi hesabını silemez; yalnız yönetici (`deleteStaffUser`). Hesaplar yönetici tarafından uygulama içinde açıldığı için Play bunu "uygulama içinde hesap oluşturma" sayıp uygulama içi silme yolu da isteyebilir. Seçenek: Ayarlar'a "Hesabımın silinmesini iste" (yöneticiye talep) ekle — `aiapp` değişikliği |
 | İşleyen olarak talebi yerine getirme | Personel bize yazarsa: işletmeye bildirip talimatla mı sileriz, doğrudan mı? Metin "işletmeye bildirir, talimatla" diyor; DPA'daki ilgili madde ile uyumlu olmalı |
 | Analitik / çökme SDK'sı | **Yok** (Crashlytics/Analytics bağımlılığı yok) → onay mekanizması gerekmiyor. Eklenirse metin + Data safety + onay kararı aynı değişiklikte |
