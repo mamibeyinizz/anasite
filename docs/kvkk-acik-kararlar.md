@@ -54,3 +54,31 @@ Taslaklar: `docs/kvkk/veri-isleme-sozlesmesi.md`, `aydinlatma-personel.md`, `ayd
 ## 5. Bu değişiklikte yayına giren metin
 
 `yasal/legal-data.mjs` → `node yasal/build.mjs`: gizlilik sayfasına iki bölüm ve kapsam paragrafı, mesafeli satışa "eklenti sürümü", güncelleme tarihi 21 Aralık 2026. Kaynakta (`legal-data.mjs`) taslak işareti HTML yorumu olarak duruyor; site deploy edilirse bu bölümler avukat incelemesinden önce yayına çıkar. **İstenmiyorsa bu dal birleştirilmeden önce inceleme yapılmalı.**
+
+## 6. Personel uygulaması gizlilik politikası (`/gizlilik/personel-uygulamasi/`)
+
+Sayfa: `yasal/legal-personel-app.mjs` → `node yasal/build.mjs`. Sayfada görünür "Taslak — avukat incelemesi bekliyor" notu var (`draft` alanı); onaydan sonra kaldırılır. Play formu: `docs/kvkk/play-data-safety.md`.
+
+| Karar | Not |
+|---|---|
+| **Uygulama dışı silme talebi kanalı** | Play "account deletion" şartı için zorunlu (e-posta veya web formu). Sayfada `[DOLDURULACAK]`. Kanal belirlenmeden Data safety'de "silme talebi: Evet" denmemeli. Yanıt süresi (öneri: 30 gün, KVKK m.13) de boş |
+| Uygulama içi silme | Personel kendi hesabını silemez; yalnız yönetici (`deleteStaffUser`). Hesaplar yönetici tarafından uygulama içinde açıldığı için Play bunu "uygulama içinde hesap oluşturma" sayıp uygulama içi silme yolu da isteyebilir. Seçenek: Ayarlar'a "Hesabımın silinmesini iste" (yöneticiye talep) ekle — `aiapp` değişikliği |
+| İşleyen olarak talebi yerine getirme | Personel bize yazarsa: işletmeye bildirip talimatla mı sileriz, doğrudan mı? Metin "işletmeye bildirir, talimatla" diyor; DPA'daki ilgili madde ile uyumlu olmalı |
+| Analitik / çökme SDK'sı | **Yok** (Crashlytics/Analytics bağımlılığı yok) → onay mekanizması gerekmiyor. Eklenirse metin + Data safety + onay kararı aynı değişiklikte |
+| Konum açıklama ekranı | Uygulama konumu yalnız ön planda alıyor; Play'in zorunlu "prominent disclosure" şartı arka plan konum içindir. Yine de izin isteminden önce tek ekranlık açıklama önerilir (`WaiterMainScreen.kt:758-770` doğrudan sistem istemini açıyor) — `aiapp` değişikliği |
+| Şube konumu Data safety'de | Müdürün cihaz GPS'iyle aldığı şube koordinatı sunucuya gidiyor. "Hassas konum — isteğe bağlı" beyanı önerildi (güvenli taraf) |
+| OpenFreeMap / Nominatim | Repoda hiçbir metinde geçmiyordu; IP + şube koordinatı gidiyor. Nominatim kullanım politikası tanımlayıcı User-Agent ve düşük hacim ister (`QRServis-AndroidApp/1.0` var). Hizmet sağlayıcı istisnası mı, "paylaşım" mı — teyit |
+| Süresiz kayıtlar | `announcements` (+`reads`), `audit_logs`, günlük görev/vardiya planı `retention.ts`'de yok → şube silinene kadar. Süre kararı gerekli (sayfada `[DOLDURULACAK: süre kararı]`) |
+| Firestore konumu ve m.9 mekanizması | Sayfada `[DOLDURULACAK]` (§3 ile aynı) |
+| Kimlik bilgileri | Unvan, adres, MERSİS/VERBİS, KVKK e-postası, KEP: `[DOLDURULACAK]` |
+| Pil optimizasyonu | Manifest'te `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` yok ama doğrudan istek intent'i kullanılıyor; izin eklenirse Play kısıtlı izin beyanı gerekir |
+| Sitemap + taslak | Sayfa sitemap'te ve `index,follow`. Play'e URL verilmeden önce taslak notu kaldırılmalı; dal deploy edilirse taslak hâliyle yayına çıkar |
+
+### Kod ↔ metin uyumsuzlukları (personel uygulaması)
+
+| Konu | Kod | Metindeki karşılığı |
+|---|---|---|
+| Hesap silmede anonimleştirme | `anonimlestir` yalnız `shifts.garsonAd`, `calls.onaylayanAd`, `kullaniciOlaylari.hedefAd`; **`calls.iptalEdenAd`, `audit_logs.actorName`, `announcements.senderName` dokunulmuyor** (`userAdmin.ts:283-290`) | Metin bunu açıkça yazıyor; düzeltme önerisi `aiapp`'te anonimleştirme listesine eklemek |
+| `deleteStaffUser` yorumu "audit_logs adı Silinmiş kullanıcı olur" | `anonimlestir` `audit_logs`'u kapsamıyor (`userAdmin.ts:226-228` vs `:288`) | Yorum yanlış; metin koda göre yazıldı |
+| Görev: "pil optimizasyonu izni" | Manifest'te böyle bir izin yok (`AndroidManifest.xml:5-13`) | İzinler bölümünde "isteğe bağlı ayar" olarak anlatıldı |
+| Görev: "konum sunucuya gidiyor mu" | Personel konumu gitmiyor; **şube konumu** (müdür) gidiyor + Nominatim/OpenFreeMap | İkisi ayrı anlatıldı |

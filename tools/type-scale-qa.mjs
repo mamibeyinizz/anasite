@@ -19,7 +19,7 @@ const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : [
   "/blog/menu-muhendisligi-nedir/", "/blog/qr-menu-nedir/",
   "/blog/restoran-fiyat-artisi-menuye-nasil-yansitilir/", "/blog/garson-eksikligi-az-personelle-servis/", "/blog/restoran-google-yorumlari-nasil-artirilir/", "/blog/google-isletme-profili-restoran-yerel-seo/", "/blog/turist-icin-cok-dilli-menu/", "/blog/restoran-menude-alerjen-bilgisi/", "/blog/menude-olmayan-urun-aramalari/", "/blog/restoran-siparis-hatalari/", "/blog/restoran-menu-tasarimi/", "/blog/qr-menu-fiyatlari/",
   "/blog/qr-menu-programi-secimi/", "/blog/qr-ile-masadan-siparis/", "/blog/restoranda-ek-satis/", "/blog/recete-maliyeti-hesaplama/", "/blog/menu-fiyatlandirma/", "/blog/pdf-menu-mu-dijital-menu-mu/", "/blog/restoran-cirosu-artirma/", "/blog/ucretsiz-qr-menu/", "/blog/qr-menu-guvenligi/", "/blog/kombo-menu/", "/canli-menu/", "/iletisim/", "/sss/", "/qr-menu-olustur/", "/restoran-icin-qr-menu/", "/kafe-icin-qr-menu/",
-  "/gizlilik/", "/kullanim-sartlari/", "/cerez-politikasi/", "/mesafeli-satis/"
+  "/gizlilik/", "/gizlilik/personel-uygulamasi/", "/kullanim-sartlari/", "/cerez-politikasi/", "/mesafeli-satis/"
 ];
 const VIEWPORTS = [["mobil", 390, 844], ["tablet", 820, 1100], ["masaüstü", 1440, 900]];
 const MOCK = "[class*=phone],[class*=mock],[class*=device],[class*=screen],[class*=mini],[class*=demo-ui],[class*=hubui],[class*=hubviz],[class*=-viz-],[class*=cue--lang],[class*=qm-lcard],[class*=qm-stage],[class*=qm-ui],[class*=__visual],[class*=__demo],[class*=-demo__],[class*=final-cta-v1__panel],[class*=final-cta-v1__chip]";

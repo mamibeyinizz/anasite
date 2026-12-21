@@ -16,6 +16,8 @@
    henüz repoda yoktur; sahibi eklemelidir (bkz. README "Bilinçli olarak açık kalan konular").
 ========================================================= */
 
+import { PERSONEL_APP } from "./legal-personel-app.mjs";
+
 export const UPDATED = "21 Aralık 2026";
 
 /* =========================================================
@@ -164,6 +166,8 @@ export const PAGES = [
       }
     ]
   },
+
+  PERSONEL_APP,
 
   {
     slug: "cerez-politikasi",

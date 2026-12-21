@@ -2,7 +2,7 @@
 /* =========================================================
    QR MENU OFFICIAL — YASAL SAYFA ÜRETİCİSİ
    Kullanım:  node yasal/build.mjs
-   Çıktı:     gizlilik/index.html · cerez-politikasi/index.html · kullanim-sartlari/index.html
+   Çıktı:     gizlilik/index.html · gizlilik/personel-uygulamasi/index.html · cerez-politikasi/index.html · kullanim-sartlari/index.html
    İçerik:    yasal/legal-data.mjs · Tasarım: yasal/yasal.css
    Global header/footer applyGlobal() ile yerleştirilir (sss/build.mjs ile aynı yol).
    GitHub Pages Node çalıştırmaz: yerelde çalıştırılır, sonuç commit edilir.
@@ -16,11 +16,12 @@ import { PAGES, UPDATED, SELLER_COMPLETE } from "./legal-data.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const BASE = "https://qrmenuofficial.com";
-const REL = "../";
+const relOf = (slug) => "../".repeat(slug.split("/").length);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function renderPage(page) {
+  const REL = relOf(page.slug);
   const url = `${BASE}/${page.slug}/`;
   const sections = page.sections
     .map(
@@ -64,7 +65,7 @@ function renderPage(page) {
 <meta property="og:image" content="https://qrmenuofficial.com/assets/brand/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qrmenuofficial.com/assets/brand/og-default.jpg">
-<link rel="stylesheet" href="../yasal/yasal.css">
+<link rel="stylesheet" href="${REL}yasal/yasal.css">
 <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
 <!-- QRMO:HEAD:START -->
 <!-- QRMO:HEAD:END -->
@@ -78,7 +79,8 @@ function renderPage(page) {
       <p class="qrmo-legal-kicker"><span aria-hidden="true"></span>YASAL</p>
       <h1 class="qrmo-legal-h1">${esc(page.h1)}</h1>
       <p class="qrmo-legal-lead">${esc(page.lead)}</p>
-      <p class="qrmo-legal-meta">Son güncelleme: ${page.updated || UPDATED}</p>
+      <p class="qrmo-legal-meta">Son güncelleme: ${page.updated || UPDATED}</p>${page.draft ? `
+      <p class="qrmo-legal-draft ts-bodyb" role="note">Taslak — avukat incelemesi bekliyor. Bu metin henüz geçerli değildir; ${esc(page.draft)}</p>` : ""}
     </div>
   </header>
 
@@ -107,6 +109,6 @@ for (const page of PAGES) {
   const dir = path.join(root, page.slug);
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "index.html");
-  fs.writeFileSync(file, applyGlobal(renderPage(page), { rel: REL, current: "legal", skip: "icerik" }), "utf8");
+  fs.writeFileSync(file, applyGlobal(renderPage(page), { rel: relOf(page.slug), current: "legal", skip: "icerik" }), "utf8");
   console.log(`Wrote ${page.slug}/index.html (${page.sections.length} bölüm)`);
 }
