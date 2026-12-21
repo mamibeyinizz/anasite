@@ -16,7 +16,7 @@
    henüz repoda yoktur; sahibi eklemelidir (bkz. README "Bilinçli olarak açık kalan konular").
 ========================================================= */
 
-export const UPDATED = "6 Kasım 2026";
+export const UPDATED = "21 Aralık 2026";
 
 /* =========================================================
    SATICI BİLGİLERİ — /mesafeli-satis/ sayfası bunlardan beslenir.
@@ -59,7 +59,9 @@ export const PAGES = [
         h2: "Kapsam",
         html: `
 <p>Bu metin, qrmenuofficial.com sitesini ziyaret edenler, site üzerinden bizimle iletişime geçenler ve sitede hesap açanlar içindir.</p>
-<p>Canlı demo menüler ayrı alt alan adlarında (temel, test ve full ile başlayan qrmenuofficial.com adresleri) çalışır. Hizmeti kullanan işletmelerin kendi menü ve panel verileri de bu metnin kapsamı dışındadır.</p>`
+<p>Lisanslı eklentinin lisans sunucumuza gönderdiği doğrulama bilgileri de bu metnin kapsamındadır (aşağıda “Lisans doğrulaması”).</p>
+<p>Canlı demo menüler ayrı alt alan adlarında (temel, test ve full ile başlayan qrmenuofficial.com adresleri) çalışır. Hizmeti kullanan işletmelerin kendi menü, masa müşterisi ve personel verileri bu metnin kapsamı dışındadır; bu veriler için işletme veri sorumlusudur (aşağıda “İşletmeler adına işlenen veriler”).</p>
+<!-- KVKK taslak (21.12.2026): kapsam ve aşağıdaki iki bölüm avukat incelemesinden geçmeden yayına alınmamalı. Bkz. docs/kvkk-acik-kararlar.md -->`
       },
       {
         id: "veri-sorumlusu",
@@ -78,6 +80,21 @@ export const PAGES = [
 <p><strong>Hesap (üye olursanız).</strong> Ad soyad, e-posta adresi ve parolanız; isteğe bağlı olarak işletme adı, telefon numarası ve WordPress alan adı. Parolanız düz metin olarak saklanmaz, yalnızca geri döndürülemez bir özeti tutulur. Ayrıca üyelik ve son giriş zamanı, kullanım şartlarını kabul ettiğiniz an ve oturum kayıtlarınız (oturum anahtarınızın özeti ve geçerlilik süresi) saklanır. E-posta doğrulama, parola sıfırlama ve e-posta değiştirme için üretilen tek kullanımlık bağlantıların yalnızca özeti ve geçerlilik süresi tutulur; bu bağlantılar e-posta adresinize gönderilir. Ekibimiz lisansınızı hesabınıza bağladıysa lisans bilgileriniz (firma adı, paket, modüller, başlangıç ve bitiş tarihi, etkinleştirilen alan adı, son doğrulama zamanı) ve lisans anahtarınız hesabınızda gösterilir; anahtarı görüntülemeniz denetim amacıyla kaydedilir. Paket seçip siparişi tamamladığınızda sipariş kaydınız (paket, dönem, referans numarası ve tarih) hesabınıza eklenir; kart bilgisi bu sitede alınmaz ve saklanmaz.</p>
 <p><strong>Site kullanımı (yalnızca onayınızla).</strong> Çerez çubuğunda “Kabul Et”i seçerseniz şunlar kaydedilir: ziyaret ettiğiniz sayfalar ve zamanı, tıkladığınız bağlantı ve düğmelerin adı, sayfada ne kadar kaydırdığınız, sayfada geçirdiğiniz etkin süre, tarayıcı türü, işletim sistemi, cihaz türü, ekran boyutu ve dil, sizi siteye getiren adres veya kampanya etiketi (utm), IP adresiniz, IP adresinden türetilen ülke bilgisi ve tarayıcınızda saklanan rastgele bir ziyaretçi kimliği. Form alanlarına yazdıklarınız, tuş vuruşlarınız ve sayfalardaki metin içerikleri okunmaz. Giriş, hesap ve ödeme sayfaları ölçüme hiç dahil edilmez. “Reddet”i seçerseniz veya tarayıcınız “Do Not Track” / “Global Privacy Control” sinyali gönderiyorsa bunların hiçbiri saklanmaz ve gönderilmez (ayrıntı: <a href="{rel}cerez-politikasi/">Çerez Politikası</a>).</p>
 <p><strong>Sunucu kayıtları.</strong> Barındırma hizmetini veren sağlayıcı, sitenin güvenliği ve çalışması için IP adresi, tarayıcı bilgisi ve erişim zamanı gibi sunucu kayıtlarını onayınızdan bağımsız olarak tutabilir.</p>`
+      },
+      {
+        id: "lisans-dogrulama",
+        h2: "Lisans doğrulaması",
+        html: `
+<p>QR Menu Suite eklentisi, kurulumda ve günde bir kez lisans sunucumuza <strong>lisans anahtarını, sitenin alan adını ve eklenti sürümünü</strong> gönderir. Sunucu bu bilgilerle lisansın durumunu doğrular, alan adını lisansa bağlar ve son doğrulama zamanını, eklenti sürümünü ve alan adı bağlama olaylarını lisans kaydına yazar. Lisans kaydında ayrıca firma adı, paket, modüller ve lisans tarihleri bulunur.</p>
+<p>Kötüye kullanımı sınırlamak için isteği gönderen sunucunun IP adresinden türetilen geri döndürülemez bir özet geçici sayaçta tutulur; sayaç sıfırlandıktan bir gün sonra silinir. IP adresinin kendisi lisans kaydına yazılmaz.</p>
+<p>Hukuki sebep: lisans sözleşmesinin ifası (KVKK m.5/2-c) ve hizmetin kötüye kullanımını önleme meşru menfaati (m.5/2-f). Lisans kayıtları lisans ilişkisi sürdüğü müddetçe saklanır. <!-- TODO (KVKK taslak): lisans kaydı için kodda silme yok; saklama süresi kararı docs/kvkk-acik-kararlar.md --></p>`
+      },
+      {
+        id: "isletme-verileri",
+        h2: "İşletmeler adına işlenen veriler",
+        html: `
+<p>Hizmeti kullanan bir işletmenin personel uygulaması verileri (personelin adı, rolü, şubesi, vardiya ve mola zamanları, çağrı onayları, duyuru okuma bilgisi, son giriş zamanı, cihaz bildirim belirteci) ile QR menüden gelen sipariş ve çağrılar (masa numarası, ürünler, notlar) Google Firebase altyapısında işlenir. Bu verilerde <strong>veri sorumlusu ilgili işletmedir</strong>; biz işletmenin talimatıyla veri işleyen olarak hareket ederiz. Haklarınıza ilişkin başvurunuzu öncelikle çalıştığınız veya ziyaret ettiğiniz işletmeye yapmanız gerekir; bize ulaşan başvuruları ilgili işletmeye iletiriz.</p>
+<p>QR menü eklentisinin işletme sitesinde tuttuğu veriler (yorumlar, formlar, menü istatistikleri) işletmenin kendi sunucusunda kalır; bu verilere erişmeyiz.</p>`
       },
       {
         id: "toplama-yontemi",
@@ -381,7 +398,7 @@ export const PAGES = [
         id: "lisans-dogrulama",
         h2: "Lisans doğrulaması",
         html: `
-<p>Eklenti, lisansın geçerli olduğunu doğrulamak için günde bir kez ve kurulum sırasında qrmenuofficial.com sunucusuna lisans anahtarını ve sitenizin alan adını gönderir; sunucu lisansın durumunu ve açılacak modülleri imzalı bir cevapla bildirir.</p>
+<p>Eklenti, lisansın geçerli olduğunu doğrulamak için günde bir kez ve kurulum sırasında qrmenuofficial.com sunucusuna lisans anahtarını, sitenizin alan adını ve eklenti sürümünü gönderir; sunucu lisansın durumunu ve açılacak modülleri imzalı bir cevapla bildirir.</p>
 <ul>
 <li>Sunucuya ulaşılamazsa sitenizdeki menü çalışmaya devam eder.</li>
 <li>Lisans geçersiz sayılırsa (iptal, süre dolması, başka alan adında kullanım) modüller <strong>24 saat sonra</strong> kapanır. Lisansı yeniden geçerli yaptığınızda modüller geri gelir.</li>
