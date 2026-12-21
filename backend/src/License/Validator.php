@@ -152,7 +152,101 @@ final class Validator
 	 */
 	private function validateUnsigned(string $apiKey, string $domain, string $version, string $ip): array
 	{
-		$limit = $this->consumeRateLimit($ip);
+		return $this->checkLicense($apiKey, $domain, $version, $ip);
+	}
+
+	/**
+	 * /v1/validate ile aynı lisans kuralları (hız sınırı, durum, bitiş, domain kilidi, sürüm kaydı).
+	 * Diğer uçlar (güncelleme denetimi) bu kuralları kopyalamadan buradan kullanır.
+	 * Cevap imzasızdır; status=active ise $license doldurulur.
+	 *
+	 * @param array{id:int,domain:string,expires_on:?string}|null $license
+	 * @return array{status:int,body:array<string,mixed>,headers:array<string,string>}
+	 */
+	public function checkLicense(string $apiKey, string $domain, string $version, string $ip, string $scope = 'validate', ?array &$license = null): array
+	{
+		$license = null;
+		$found = null;
+		$result = $this->evaluate($apiKey, $domain, $version, $ip, $scope, $found);
+		if (($result['body']['status'] ?? '') === 'active' && is_array($found)) {
+			$license = array('id' => $found['id'], 'domain' => self::normalizeDomain($domain), 'expires_on' => $found['expires_on']);
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Ed25519 ayrık imza (base64); anahtar yoksa null.
+	 */
+	public function signDetached(string $message): ?string
+	{
+		if ($this->signingKey === '') {
+			return null;
+		}
+
+		return base64_encode(sodium_crypto_sign_detached($message, $this->signingKey));
+	}
+
+	public function now(): DateTimeImmutable
+	{
+		return ($this->now)();
+	}
+
+	/**
+	 * Lisans hâlâ kullanılabilir mi (arşivsiz, aktif, süresi dolmamış, kilitli domain eşleşiyor).
+	 */
+	public function licenseUsable(int $id, string $domain): bool
+	{
+		$statement = $this->pdo->prepare('SELECT domain, status, expires_on FROM licenses WHERE id = :id AND archived_at IS NULL');
+		$statement->execute(array('id' => $id));
+		$row = $statement->fetch();
+		if (!is_array($row) || (string) $row['status'] !== 'aktif') {
+			return false;
+		}
+		$expires = isset($row['expires_on']) && $row['expires_on'] !== null && $row['expires_on'] !== '' ? (string) $row['expires_on'] : null;
+		if (self::isExpired($expires, ($this->now)())) {
+			return false;
+		}
+		$saved = self::normalizeDomain((string) ($row['domain'] ?? ''));
+
+		return $saved !== '' && $saved === self::normalizeDomain($domain);
+	}
+
+	/**
+	 * rate_buckets üzerinde genel sabit pencere sınırı.
+	 *
+	 * @return array{allowed:bool,retry_after:int}
+	 */
+	public function hit(string $bucket, int $max, int $window): array
+	{
+		$now = ($this->now)();
+		$nowSql = $now->format('Y-m-d H:i:s');
+		$resetSql = $now->modify('+' . $window . ' seconds')->format('Y-m-d H:i:s');
+		for ($attempt = 0; $attempt < 3; $attempt++) {
+			try {
+				return $this->writeRateLimit($bucket, $now, $nowSql, $resetSql, $max);
+			} catch (PDOException $e) {
+				if ($this->pdo->inTransaction()) {
+					$this->rollbackWrite();
+				}
+				if ($attempt < 2 && $this->isRetryableLock($e)) {
+					continue;
+				}
+				throw $e;
+			}
+		}
+
+		return array('allowed' => false, 'retry_after' => $window);
+	}
+
+	/**
+	 * @param array{id:int,domain:string,status:string,expires_on:?string,client_version:string}|null $found
+	 * @return array{status:int,body:array<string,mixed>,headers:array<string,string>}
+	 */
+	private function evaluate(string $apiKey, string $domain, string $version, string $ip, string $scope, ?array &$found): array
+	{
+		$found = null;
+		$limit = $this->consumeRateLimit($ip, $scope);
 		if (!$limit['allowed']) {
 			return array(
 				'status' => 429,
@@ -168,6 +262,7 @@ final class Validator
 		if ($license === null) {
 			return $this->result(404, array('status' => 'invalid'));
 		}
+		$found = $license;
 
 		$now = ($this->now)();
 		$nowSql = $now->format('Y-m-d H:i:s');
@@ -260,30 +355,11 @@ final class Validator
 	/**
 	 * @return array{allowed:bool,retry_after:int}
 	 */
-	private function consumeRateLimit(string $ip): array
+	private function consumeRateLimit(string $ip, string $scope = 'validate'): array
 	{
 		$identity = $ip !== '' ? $ip : 'unknown';
-		$bucket = 'validate:' . hash('sha256', $identity);
-		$now = ($this->now)();
-		$reset = $now->modify('+' . $this->rateWindow . ' seconds');
-		$nowSql = $now->format('Y-m-d H:i:s');
-		$resetSql = $reset->format('Y-m-d H:i:s');
 
-		for ($attempt = 0; $attempt < 3; $attempt++) {
-			try {
-				return $this->writeRateLimit($bucket, $now, $nowSql, $resetSql);
-			} catch (PDOException $e) {
-				if ($this->pdo->inTransaction()) {
-					$this->rollbackWrite();
-				}
-				if ($attempt < 2 && $this->isRetryableLock($e)) {
-					continue;
-				}
-				throw $e;
-			}
-		}
-
-		return array('allowed' => false, 'retry_after' => $this->rateWindow);
+		return $this->hit($scope . ':' . hash('sha256', $identity), $this->rateMax, $this->rateWindow);
 	}
 
 	/**
@@ -292,7 +368,7 @@ final class Validator
 	 *
 	 * @return array{allowed:bool,retry_after:int}
 	 */
-	private function writeRateLimit(string $bucket, DateTimeImmutable $now, string $nowSql, string $resetSql): array
+	private function writeRateLimit(string $bucket, DateTimeImmutable $now, string $nowSql, string $resetSql, int $max): array
 	{
 		$this->beginWrite();
 		try {
@@ -339,7 +415,7 @@ final class Validator
 				return array('allowed' => true, 'retry_after' => 0);
 			}
 
-			if ($hits >= $this->rateMax) {
+			if ($hits >= $max) {
 				$this->commitWrite();
 				$retry = $this->secondsUntil($resetAt, $now);
 				return array('allowed' => false, 'retry_after' => $retry);
@@ -350,7 +426,7 @@ final class Validator
 			);
 			$update->execute(array(
 				'bucket' => $bucket,
-				'max' => $this->rateMax,
+				'max' => $max,
 				'now' => $nowSql,
 			));
 			if ($update->rowCount() !== 1) {

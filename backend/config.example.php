@@ -68,6 +68,17 @@ return array(
 	'mail_file'            => '',
 	// Analitik verisinin saklama süresi (gün). bin/prune.php bu süreyi aşanları siler.
 	'retention_days'  => 180,
+	// Eklenti güncelleme indirme belirteçlerinin HMAC anahtarı (en az 32 bayt; base64 veya hex). key_pepper'dan
+	// TÜRETİLMEZ, ayrı üretin: php -r 'echo base64_encode(random_bytes(32)), PHP_EOL;'. Boşsa /v1/update-check ve
+	// /v1/download kapalıdır (404). Değiştirmek yalnız verilmiş (en çok 15 dk'lık) indirme bağlantılarını geçersiz kılar.
+	'update_token_key'     => '',
+	// package_url kökü (boşsa site_url).
+	'update_base_url'      => '',
+	// Yüklenen eklenti zip'lerinin dizini. Belge kökü DIŞINDA olmalı (içindeyse yükleme/indirme kapanır). Boş: belge kökünün
+	// bir üstünde qr-releases/ (cPanel: /home/KULLANICI/qr-releases). İzin 0700.
+	'release_dir'          => '',
+	// Zip yükleme sınırı (bayt). PHP upload_max_filesize ve post_max_size en az bu kadar olmalı.
+	'release_max_bytes'    => 26214400,
 	// Site dosyalarının kökü (boşsa backend/'in bir üstü).
 	'site_root'       => '',
 );

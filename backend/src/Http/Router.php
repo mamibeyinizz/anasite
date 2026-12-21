@@ -11,6 +11,7 @@ namespace QRLicense\Http;
 use QRLicense\Admin\Auth;
 use QRLicense\License\LicenseAdmin;
 use QRLicense\License\Validator;
+use QRLicense\Update\Releases;
 
 final class Router
 {
@@ -24,8 +25,11 @@ final class Router
 
 	private ?LicenseAdmin $licenses;
 
-	public function __construct(Validator $validator, ?Auth $auth = null, ?LicenseAdmin $licenses = null)
+	private ?Releases $releases;
+
+	public function __construct(Validator $validator, ?Auth $auth = null, ?LicenseAdmin $licenses = null, ?Releases $releases = null)
 	{
+		$this->releases = $releases;
 		$this->validator = $validator;
 		$this->auth = $auth;
 		$this->licenses = $licenses;
@@ -42,7 +46,9 @@ final class Router
 		bool $https = true,
 		string $cookieHeader = '',
 		string $csrfHeader = '',
-		?string $contentType = null
+		?string $contentType = null,
+		array $files = array(),
+		array $post = array()
 	): array {
 		$path = parse_url($uri, PHP_URL_PATH);
 		$path = is_string($path) ? $path : '/';
@@ -58,7 +64,28 @@ final class Router
 			return $this->licenses($path, $method, $uri, $rawBody, $ip, $https, $cookieHeader, $csrfHeader, $contentType);
 		}
 
-		if ($path !== '/v1/validate' && $path !== '/wp-json/qmls/v1/validate') {
+		if ($path === '/v1/download') {
+			if ($this->releases === null) {
+				return array('status' => 404, 'body' => array('status' => 'not_found'), 'headers' => array());
+			}
+			if (strtoupper($method) !== 'GET' && strtoupper($method) !== 'HEAD') {
+				return array('status' => 405, 'body' => array('status' => 'method_not_allowed'), 'headers' => array('Allow' => 'GET'));
+			}
+			$t = $this->query($uri)['t'] ?? '';
+
+			return $this->releases->download(is_string($t) ? $t : '', $ip);
+		}
+
+		if ($path === '/api/admin/releases' || preg_match('#^/api/admin/releases/[0-9]+/(?:publish|withdraw)$#', $path) === 1) {
+			return $this->releaseAdmin($path, $method, $ip, $https, $cookieHeader, $csrfHeader, $files, $post);
+		}
+
+		$isUpdate = $path === '/v1/update-check' || $path === '/wp-json/qmls/v1/update-check';
+		if ($isUpdate && $this->releases === null) {
+			return array('status' => 404, 'body' => array('status' => 'not_found'), 'headers' => array());
+		}
+
+		if (!$isUpdate && $path !== '/v1/validate' && $path !== '/wp-json/qmls/v1/validate') {
 			return array(
 				'status' => 404,
 				'body' => array('status' => 'not_found'),
@@ -109,6 +136,10 @@ final class Router
 				return $this->badRequest('missing_field');
 			}
 			$version = $payload['version'];
+		}
+
+		if ($isUpdate && $this->releases !== null) {
+			return $this->releases->updateCheck($payload, $ip);
 		}
 
 		return $this->validator->validate($payload['api_key'], $payload['domain'], $version, $ip);
@@ -185,6 +216,46 @@ final class Router
 		}
 
 		return $this->auth->login($username, $password, $ip, $https);
+	}
+
+	/**
+	 * @param array<string, mixed> $files
+	 * @param array<string, mixed> $post
+	 * @return array{status:int,body:array<string,mixed>,headers:array<string,string>}
+	 */
+	private function releaseAdmin(string $path, string $method, string $ip, bool $https, string $cookieHeader, string $csrfHeader, array $files, array $post): array
+	{
+		if ($this->auth === null || $this->releases === null) {
+			return array('status' => 404, 'body' => array('status' => 'not_found'), 'headers' => array());
+		}
+		$method = strtoupper($method);
+		$allowed = $path === '/api/admin/releases' ? array('GET', 'POST') : array('POST');
+		if (!in_array($method, $allowed, true)) {
+			return array('status' => 405, 'body' => array('status' => 'method_not_allowed'), 'headers' => array('Allow' => implode(', ', $allowed)));
+		}
+		$decision = $this->auth->authorize($cookieHeader, $csrfHeader, $method, $ip, $https);
+		if (!$decision['ok']) {
+			$headers = array('Cache-Control' => 'no-store');
+			if ($decision['retry_after'] > 0) {
+				$headers['Retry-After'] = (string) $decision['retry_after'];
+			}
+
+			return array('status' => $decision['status'], 'body' => array('status' => 'error', 'error' => $decision['error']), 'headers' => $headers);
+		}
+		if ($path === '/api/admin/releases') {
+			if ($method === 'GET') {
+				return $this->releases->listReleases();
+			}
+			$file = isset($files['file']) && is_array($files['file']) ? $files['file'] : array();
+
+			return $this->releases->upload($file, $post, $decision['username']);
+		}
+		preg_match('#^/api/admin/releases/([0-9]+)/(publish|withdraw)$#', $path, $m);
+		if (preg_match('/^[1-9][0-9]{0,17}$/', $m[1]) !== 1) {
+			return $this->badRequest('invalid_id');
+		}
+
+		return $this->releases->transition((int) $m[1], $m[2], $decision['username']);
 	}
 
 	private function isLicensePath(string $path): bool

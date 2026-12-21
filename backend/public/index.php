@@ -1,7 +1,8 @@
 <?php
 /**
  * Tek giriş noktası (api/index.php buraya yönlendirir).
- * Yollar: /api/collect, /api/account/*, /blog…, /sitemap-blog.xml, /api/admin/*, /v1/validate, /wp-json/qmls/v1/validate
+ * Yollar: /api/collect, /api/account/*, /blog…, /sitemap-blog.xml, /api/admin/*, /v1/validate, /wp-json/qmls/v1/validate,
+ * /v1/update-check, /wp-json/qmls/v1/update-check, /v1/download
  * Hata gövdesinde SQL, dosya yolu, parola veya yığın izi yoktur.
  */
 declare(strict_types=1);
@@ -18,6 +19,7 @@ use QRLicense\Site\Blog;
 use QRLicense\Site\Collector;
 use QRLicense\Site\SiteRouter;
 use QRLicense\Store\Database;
+use QRLicense\Update\Releases;
 
 $backend = dirname(__DIR__);
 spl_autoload_register(static function (string $class) use ($backend): void {
@@ -64,7 +66,21 @@ try {
 		isset($config['session_ttl']) ? (int) $config['session_ttl'] : 43200,
 		isset($config['session_cookie']) ? (string) $config['session_cookie'] : 'qrl_session'
 	);
-	$licenseRouter = new Router(new Validator($pdo, $keys, null, Validator::RATE_LIMIT_MAX, Validator::RATE_LIMIT_WINDOW, isset($config['license_signing_key']) ? (string) $config['license_signing_key'] : ''), $auth, new LicenseAdmin($pdo, $keys, null, accountMailer($config), isset($config['site_url']) ? (string) $config['site_url'] : 'https://qrmenuofficial.com'));
+	$validator = new Validator($pdo, $keys, null, Validator::RATE_LIMIT_MAX, Validator::RATE_LIMIT_WINDOW, isset($config['license_signing_key']) ? (string) $config['license_signing_key'] : '');
+	$releaseDir = isset($config['release_dir']) && is_string($config['release_dir']) && $config['release_dir'] !== '' ? $config['release_dir'] : dirname($backend, 2) . '/qr-releases';
+	if (!Releases::outsideRoot($releaseDir, $root)) {
+		error_log('qr-site release_dir belge kökü içinde; eklenti sürümleri kapalı');
+		$releaseDir = '';
+	}
+	$releases = new Releases(
+		$pdo,
+		$validator,
+		isset($config['update_token_key']) ? (string) $config['update_token_key'] : '',
+		isset($config['update_base_url']) && is_string($config['update_base_url']) && $config['update_base_url'] !== '' ? $config['update_base_url'] : (isset($config['site_url']) ? (string) $config['site_url'] : 'https://qrmenuofficial.com'),
+		$releaseDir,
+		isset($config['release_max_bytes']) ? (int) $config['release_max_bytes'] : Releases::DEFAULT_MAX_BYTES
+	);
+	$licenseRouter = new Router($validator, $auth, new LicenseAdmin($pdo, $keys, null, accountMailer($config), isset($config['site_url']) ? (string) $config['site_url'] : 'https://qrmenuofficial.com'), $releases);
 	$hosts = isset($config['site_hosts']) && is_array($config['site_hosts']) ? array_values(array_filter($config['site_hosts'], 'is_string')) : array();
 	$accounts = new Accounts(
 		$pdo,
@@ -111,7 +127,7 @@ try {
 		$_FILES,
 		$_POST
 	);
-	emit($result['status'], $result['body'], $result['headers'], $method);
+	emit($result['status'], $result['body'], $result['headers'], $method, isset($result['file']) && is_string($result['file']) ? $result['file'] : '');
 	/* Yanıt istemciye gittikten sonra: ertelenmiş e-postalar (parola sıfırlama) gönderilir. */
 	if ($accounts instanceof Accounts) {
 		if (function_exists('fastcgi_finish_request')) {
@@ -130,7 +146,7 @@ try {
  * @param string|array<string, mixed> $body
  * @param array<string, string> $headers
  */
-function emit(int $status, $body, array $headers, string $method): void
+function emit(int $status, $body, array $headers, string $method, string $file = ''): void
 {
 	$isJson = is_array($body);
 	if (PHP_SAPI !== 'cli') {
@@ -156,6 +172,14 @@ function emit(int $status, $body, array $headers, string $method): void
 		}
 	}
 	if (strtoupper($method) === 'HEAD' || $status === 204) {
+		return;
+	}
+	if ($file !== '') {
+		/* Akış: tamponları boşalt, dosyayı belleğe almadan gönder. */
+		while (ob_get_level() > 0) {
+			ob_end_clean();
+		}
+		readfile($file);
 		return;
 	}
 	echo $isJson ? json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : $body;
