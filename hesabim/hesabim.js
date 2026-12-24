@@ -7,7 +7,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
   var PERIOD = { monthly: "Aylık", annual: "Yıllık" };
-  var MODULES = { "restoran-menu": "Restoran Menü", "yorum-feedback": "Yorum & Geri Bildirim", "qr-masa": "QR Masa", "qr-analiz": "QR Analiz", "qr-galeri": "QR Galeri", "qr-ceviri": "QR Çeviri", "qr-chatbot": "QR Chatbot", "qr-calisma-saatleri": "QR Çalışma Saatleri", "qr-masa-oturum-guvenligi": "QR Masa Oturum Güvenliği", "qr-acilis-ekrani": "Açılış Ekranı", "header-footer-builder": "Header Footer Builder", "qr-menu-muhendisligi": "Menü Mühendisliği", "qr-servis-paneli": "Servis Paneli" };
+  var MODULES = { "restoran-menu": "Restoran Menü", "yorum-feedback": "Yorum & Geri Bildirim", "qr-masa": "QR Masa", "qr-analiz": "QR Analiz", "qr-galeri": "QR Galeri", "qr-ceviri": "QR Çeviri", "qr-chatbot": "QR Chatbot", "qr-calisma-saatleri": "QR Çalışma Saatleri", "qr-masa-oturum-guvenligi": "QR Masa Oturum Güvenliği", "qr-acilis-ekrani": "Açılış Ekranı", "header-footer-builder": "Header Footer Builder", "qr-menu-muhendisligi": "Menü Mühendisliği", "qr-servis-paneli": "Servis Paneli", "qr-paket-siparis": "WhatsApp Paket Sipariş" };
+  var TIER = { baslangic: "Temel", pro: "Pro", kurumsal: "Plus" };
   var LSTATE = { kullanilabilir: "Kullanılabilir", pasif: "Pasif", suresi_dolmus: "Süresi dolmuş" };
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -94,7 +95,7 @@
     if (c.pending_email) pe.textContent = c.pending_email + " adresine onay bağlantısı gönderildi. Bağlantıyı açana kadar giriş adresiniz değişmez.";
 
     var st = clear($("ac-stats"));
-    if (lic) st.appendChild(stat("", "Lisans", LSTATE[lic.state] || lic.state, (lic.tier ? lic.tier + " paketi · " : "") + (lic.expires_on ? "Bitiş: " + dateOnly(lic.expires_on) : "Süresiz")));
+    if (lic) st.appendChild(stat("", "Lisans", LSTATE[lic.state] || lic.state, (lic.tier ? (TIER[lic.tier] || lic.tier) + " paketi · " : "") + (lic.expires_on ? "Bitiş: " + dateOnly(lic.expires_on) : "Süresiz")));
     else st.appendChild(stat("", "Abonelik", "Aktif abonelik yok", last ? "Son kayıt: " + (lp ? lp.name : last.plan) + " · " + (PERIOD[last.period] || last.period) + " (test)" : "Henüz paket seçmediniz"));
     st.appendChild(stat("", "Siparişler", String(orders.length), orders.length ? "Son sipariş: " + date(last.created_at) : "Henüz sipariş yok"));
     st.appendChild(stat("", "Alan adı", c.domain || "Kaydedilmedi", c.domain ? "Lisans bu alan adına bağlanır" : "Profil bölümünden ekleyin"));
@@ -207,7 +208,7 @@
       head.appendChild(el("span", "qrmo-ac-badge ts-capb" + (L.state === "kullanilabilir" ? "" : " qrmo-ac-badge--test"), LSTATE[L.state] || L.state));
       art.appendChild(head);
       var dl = el("dl", "qrmo-ac-lic-list");
-      dl.appendChild(row("Paket", L.tier || "Özel"));
+      dl.appendChild(row("Paket", TIER[L.tier] || L.tier || "Özel"));
       var mods = el("ul", "qrmo-ac-chips");
       (L.modules || []).forEach(function (m) { mods.appendChild(el("li", "ts-cap", MODULES[m] || m)); });
       dl.appendChild(row("Modüller", L.modules && L.modules.length ? mods : "—"));

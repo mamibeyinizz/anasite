@@ -11,6 +11,7 @@ import { fileURLToPath } from "url";
 import { applyGlobal } from "../global/inject.mjs";
 import { POSTS, CATEGORIES, AUTHOR } from "./posts.mjs";
 import { writeLlms } from "../tools/llms-txt.mjs";
+import { exportPosts } from "../backend/bin/export-posts.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -292,6 +293,10 @@ ${[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<item><tit
 `
 );
 console.log("sitemap-blog.xml + blog/feed.xml yazıldı");
+
+/* Canlı blog veritabanından okur; sunucu bu dosyayla kendiliğinden eşitlenir (PostSync). */
+exportPosts();
+console.log("backend/data/posts.json yazıldı");
 
 /* llms.txt: yapay zekâ arama motorları için site özeti (yazı listesiyle eşit kalsın). */
 await writeLlms();

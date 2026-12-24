@@ -347,7 +347,7 @@ final class BlogView
 	{
 		$ld = '';
 		foreach ($jsonld as $o) {
-			$ld .= '<script type="application/ld+json">' . str_replace('<', '<', (string) json_encode($o, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . "</script>\n";
+			$ld .= '<script type="application/ld+json">' . str_replace('<', '\\u003c', (string) json_encode($o, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . "</script>\n";
 		}
 
 		return '<!DOCTYPE html>

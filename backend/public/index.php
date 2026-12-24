@@ -17,8 +17,12 @@ use QRLicense\License\Validator;
 use QRLicense\Site\Analytics;
 use QRLicense\Site\Blog;
 use QRLicense\Site\Collector;
+use QRLicense\Site\IndexNow;
+use QRLicense\Site\PostSync;
 use QRLicense\Site\SiteRouter;
+use QRLicense\Site\System;
 use QRLicense\Store\Database;
+use QRLicense\Store\Schema;
 use QRLicense\Update\Releases;
 
 $backend = dirname(__DIR__);
@@ -93,14 +97,21 @@ try {
 		accountMailer($config),
 		$keys
 	);
+	$sync = new PostSync($pdo, $backend . '/data');
+	/* Yalnız gerçek alan adında bildirim gider; yerel ve kopya kurulumda kapalıdır. */
+	$siteHost = (string) parse_url(isset($config['site_url']) ? (string) $config['site_url'] : 'https://qrmenuofficial.com', PHP_URL_HOST);
+	$indexNow = new IndexNow(isset($_SERVER['HTTP_HOST']) && strtolower((string) $_SERVER['HTTP_HOST']) === $siteHost ? $siteHost : '');
 	$router = new SiteRouter(
 		$auth,
 		$licenseRouter,
 		new Collector($pdo, $hosts),
 		new Analytics($pdo, isset($config['tz_offset_hours']) ? (int) $config['tz_offset_hours'] : 3),
-		new Blog($pdo, $root),
+		new Blog($pdo, $root, null, $sync),
 		$root,
-		$accounts
+		$accounts,
+		$sync,
+		$indexNow,
+		new System($pdo, new Schema($pdo, $backend . '/migrations'), $releases, $releaseDir, $backend . '/data', $config)
 	);
 
 	$method = isset($_SERVER['REQUEST_METHOD']) ? (string) $_SERVER['REQUEST_METHOD'] : 'GET';
@@ -137,6 +148,7 @@ try {
 		}
 		$accounts->flushDeferred();
 	}
+	$indexNow->flush();
 } catch (Throwable $e) {
 	error_log('qr-site ' . $e::class . ': ' . ($e instanceof RuntimeException ? $e->getMessage() : 'detay gizli'));
 	emit(500, array('status' => 'error', 'error' => 'server_error'), array(), 'GET');

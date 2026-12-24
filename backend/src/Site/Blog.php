@@ -37,12 +37,15 @@ final class Blog
 	/** @var callable(): DateTimeImmutable */
 	private $now;
 
+	private ?PostSync $sync;
+
 	/**
 	 * @param string $root Site kök dizini (assets/blog altına kapak yazılır).
 	 * @param callable(): DateTimeImmutable|null $now
 	 */
-	public function __construct(PDO $pdo, string $root, ?callable $now = null)
+	public function __construct(PDO $pdo, string $root, ?callable $now = null, ?PostSync $sync = null)
 	{
+		$this->sync = $sync;
 		$this->pdo = $pdo;
 		$this->root = rtrim($root, '/');
 		$this->now = $now ?? static function (): DateTimeImmutable {
@@ -242,6 +245,18 @@ final class Blog
 	 */
 	public function delete(int $id): array
 	{
+		/* Depodan gelen yazı silinirse eşitleme onu yeniden eklerdi: taslağa alınır, siteden kalkar. */
+		if ($this->sync !== null) {
+			$q = $this->pdo->prepare('SELECT slug FROM blog_posts WHERE id = :id');
+			$q->execute(array('id' => $id));
+			$slug = $q->fetchColumn();
+			if (is_string($slug) && $this->sync->owns($slug)) {
+				$this->pdo->prepare("UPDATE blog_posts SET status = 'taslak', featured = 0, updated_at = :now WHERE id = :id")
+					->execute(array('now' => gmdate('Y-m-d H:i:s'), 'id' => $id));
+
+				return $this->ok(array('deleted' => false, 'unpublished' => true));
+			}
+		}
 		$s = $this->pdo->prepare('DELETE FROM blog_posts WHERE id = :id');
 		$s->execute(array('id' => $id));
 

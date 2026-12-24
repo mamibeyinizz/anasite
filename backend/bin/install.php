@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use QRLicense\Admin\Auth;
 use QRLicense\Store\Database;
+use QRLicense\Store\Schema;
 
 if (PHP_SAPI !== 'cli') {
 	http_response_code(404);
@@ -31,6 +32,7 @@ if (!is_string($configPath) || $configPath === '') {
 }
 
 require_once $root . '/src/Store/Database.php';
+require_once $root . '/src/Store/Schema.php';
 require_once $root . '/src/Admin/Auth.php';
 
 try {
@@ -50,7 +52,7 @@ try {
 		throw new RuntimeException('invalid');
 	}
 	$parsed = parseMysqlDsn((string) ($db['dsn'] ?? ''));
-	foreach (array('001_schema.sql', '002_license_tier.sql', '003_site.sql', '004_customers.sql', '005_customer_recovery.sql', '006_customer_licenses.sql', '007_plugin_releases.sql') as $migration) {
+	foreach (array_keys(Schema::FILES) as $migration) {
 		applySql($parsed, (string) ($db['user'] ?? ''), (string) ($db['password'] ?? ''), $root . '/migrations/' . $migration);
 	}
 

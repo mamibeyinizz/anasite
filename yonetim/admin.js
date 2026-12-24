@@ -55,7 +55,7 @@
   var ERR = {
     unauthenticated: "Oturum süresi doldu.", invalid_csrf: "Güvenlik anahtarı geçersiz; sayfayı yenileyin.", rate_limited: "Çok fazla istek; biraz bekleyin.",
     slug_taken: "Bu adres (slug) başka yazıda kullanılıyor.", customer_not_found: "Bu e-postayla kayıtlı müşteri hesabı yok.", email_not_verified: "Müşteri e-postasını henüz doğrulamamış. Hesap, e-posta sahibi olduğu kanıtlanana kadar lisans alamaz; müşteriden Hesabım'daki doğrulama bağlantısını açmasını isteyin.", invalid_field: "Alanları kontrol edin.", not_found: "Kayıt bulunamadı.", gd_missing: "Sunucuda GD/WebP yok; görsel yüklenemiyor.",
-    unsupported_image: "Yalnızca JPG, PNG veya WebP.", not_zip: "Dosya geçerli bir .zip değil.", version_mismatch: "Zip içindeki Version: başlığı girilen sürümle eşleşmiyor.", version_exists: "Bu sürüm zaten yüklü.", zip_root: "Zip kök klasörü qr-menu-suite/ olmalı.", zip_main_missing: "qr-menu-suite/qr-menu-suite.php bulunamadı.", zip_header: "Ana dosyada eklenti başlığı (Plugin Name/Version) yok.", zip_unsafe_path: "Zip'te güvensiz yol var (../, mutlak yol, ters bölü).", zip_symlink: "Zip'te sembolik bağlantı var.", zip_entries: "Zip'te dosya sayısı geçersiz.", storage_unavailable: "Sunucuda sürüm dizini yazılamıyor (release_dir).", invalid_transition: "Bu durumdan bu işleme geçilemez.", file_too_large: "Dosya boyut sınırını aşıyor.", image_dimensions: "Görsel en az 600×300 olmalı.", confirmation_required: "Onay gerekli."
+    unsupported_image: "Yalnızca JPG, PNG veya WebP.", not_zip: "Dosya geçerli bir .zip değil.", version_mismatch: "Zip içindeki Version: başlığı girilen sürümle eşleşmiyor.", version_exists: "Bu sürüm zaten yüklü.", zip_root: "Zip kök klasörü qr-menu-suite/ olmalı.", zip_main_missing: "qr-menu-suite/qr-menu-suite.php bulunamadı.", zip_header: "Ana dosyada eklenti başlığı (Plugin Name/Version) yok.", zip_unsafe_path: "Zip'te güvensiz yol var (../, mutlak yol, ters bölü).", zip_symlink: "Zip'te sembolik bağlantı var.", zip_entries: "Zip'te dosya sayısı geçersiz.", storage_unavailable: "Sunucuda sürüm dizini yazılamıyor (release_dir).", invalid_transition: "Bu durumdan bu işleme geçilemez.", file_too_large: "Dosya boyut sınırını aşıyor.", image_dimensions: "Görsel en az 600×300 olmalı.", confirmation_required: "Onay gerekli.", migration_failed: "Veritabanı güncellenemedi. Veritabanı kullanıcısının ALTER ve CREATE yetkisi olmalı."
   };
   var FIELD = { title: "Başlık", slug: "Adres", category: "Kategori", seo_title: "SEO başlığı", description: "Meta açıklama (≤165)", excerpt: "Özet", answer: "Kısa cevap", body: "İçerik (en az bir H2)", cover: "Kapak", cover_alt: "Kapak alt metni", published_on: "Yayın tarihi", version: "Sürüm (1.2.3)", changelog: "Değişiklik notları", requires_php: "Gereken PHP", requires_wp: "Gereken WordPress", tested_wp: "Test edilen WordPress", faq: "SSS", sources: "Kaynaklar (http/https)", products: "Çözümler", related: "İlgili yazılar", slug_taken: "Adres kullanımda", company_name: "Firma adı" };
 
@@ -368,6 +368,8 @@
 
   /* ---------- blog ---------- */
   var BSTATUS = { taslak: ["Taslak", "pill--mut"], yayinda: ["Yayında", ""] };
+  /* Yayında işaretli ama tarihi gelmemiş yazı: gününe kadar sitede görünmez. */
+  function future(r) { return r.status === "yayinda" && r.published_on > new Date(Date.now() + TZ).toISOString().slice(0, 10); }
   V.blog = function (view, actions) {
     add(actions, h("a", { class: "btn btn--primary", href: "#/blog/yeni", text: "+ Yeni yazı" }));
     var st = { q: "", status: "", page: 1 };
@@ -375,9 +377,9 @@
       guard(api("GET", "posts" + qs({ q: st.q, status: st.status, page: st.page }))).then(function (o) {
         var cats = {}; o.categories.forEach(function (c) { cats[c.slug] = c.name; });
         var tb = view.querySelector("[data-body]"); clear(tb);
-        add(tb, [table([{ h: "Başlık", t: 1, v: function (r) { return h("a", { href: "#/blog/" + r.id, text: r.title }); } }, { h: "Durum", v: function (r) { return h("span", { class: "pill " + BSTATUS[r.status][1], text: BSTATUS[r.status][0] }); } },
+        add(tb, [table([{ h: "Başlık", t: 1, v: function (r) { return h("a", { href: "#/blog/" + r.id, text: r.title }); } }, { h: "Durum", v: function (r) { return future(r) ? h("span", { class: "pill pill--warn", text: "Zamanlandı" }) : h("span", { class: "pill " + BSTATUS[r.status][1], text: BSTATUS[r.status][0] }); } },
           { h: "Kategori", v: function (r) { return cats[r.category] || r.category; } }, { h: "Yayın tarihi", v: function (r) { return r.published_on; } }, { h: "Okuma", r: 1, v: function (r) { return r.read_min + " dk"; } },
-          { h: "", v: function (r) { return r.status === "yayinda" ? h("a", { href: "/blog/" + r.slug + "/", target: "_blank", rel: "noopener", text: "Gör →" }) : ""; } }], o.posts, "Yazı yok."), pager(o, function (p) { st.page = p; load(); })]);
+          { h: "", v: function (r) { return r.status === "yayinda" && !future(r) ? h("a", { href: "/blog/" + r.slug + "/", target: "_blank", rel: "noopener", text: "Gör →" }) : ""; } }], o.posts, "Yazı yok."), pager(o, function (p) { st.page = p; load(); })]);
       });
     }
     add(view, [h("div", { class: "toolbar" },
@@ -461,12 +463,15 @@
       }
       add(actions, [
         !isNew && h("a", { class: "btn", href: post.status === "yayinda" ? "/blog/" + post.slug + "/" : "#/blog/" + id, target: post.status === "yayinda" ? "_blank" : null, rel: "noopener", text: post.status === "yayinda" ? "Sayfayı gör" : "Taslak (yayında değil)" }),
-        !isNew && h("button", { class: "btn btn--danger", type: "button", text: "Sil", onclick: function () { confirmDlg("Yazıyı sil", "“" + post.title + "” kalıcı olarak silinir.", "Sil", true).then(function (y) { if (y) guard(api("DELETE", "posts/" + id)).then(function () { toast("Silindi"); location.hash = "#/blog"; }); }); } }),
+        !isNew && h("button", { class: "btn btn--danger", type: "button", text: "Sil", onclick: function () { confirmDlg("Yazıyı sil", "“" + post.title + "” siteden kaldırılır.", "Sil", true).then(function (y) { if (y) guard(api("DELETE", "posts/" + id)).then(function (r) { toast(r.unpublished ? "Yayından kaldırıldı; site dosyalarındaki hazır yazı olduğu için taslakta duruyor" : "Silindi"); location.hash = "#/blog"; }); }); } }),
         h("button", { class: "btn btn--primary", type: "button", text: "Kaydet", onclick: save })]);
       add(view, form);
     });
   };
 
+  /* Kayıt defteri işlem adları (backend slug yazar) */
+  var ACT = { olusturuldu: "Lisans oluşturuldu", guncellendi: "Lisans güncellendi", arsivlendi: "Arşivlendi", anahtar_goruntulendi: "Anahtar görüntülendi", anahtar_yenilendi: "Anahtar yenilendi", domain_kilitlendi: "Domain kilitlendi", domain_kilidi_kaldirildi: "Domain kilidi kaldırıldı", musteri_baglandi: "Müşteri hesabı bağlandı", musteri_baglantisi_kaldirildi: "Müşteri bağlantısı kaldırıldı", eklenti_indirildi: "Eklenti indirildi", surum_yuklendi: "Sürüm yüklendi", surum_guncellendi: "Sürüm güncellendi", surum_yayinlandi: "Sürüm yayınlandı", surum_geri_cekildi: "Sürüm geri çekildi" };
+  var TIER = { baslangic: "Temel", pro: "Pro", kurumsal: "Plus" };
   /* ---------- eklenti sürümleri (mobil öncelikli: tablo yerine kart listesi) ---------- */
   var REL = { taslak: ["Taslak", "pill--mut"], yayinda: ["Yayında", ""], geri_cekildi: ["Geri çekildi", "pill--bad"] };
   function mb(n) { return (n / 1048576).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " MB"; }
@@ -493,7 +498,7 @@
             acts));
         });
         var ev = clear(view.querySelector("[data-ev]"));
-        add(ev, (o.events || []).map(function (e) { return h("li", { class: "small" }, h("span", { class: "muted num", text: when(e.occurred_at) + " " }), e.actor + " · " + e.action + " · " + e.detail); }));
+        add(ev, (o.events || []).map(function (e) { return h("li", { class: "small" }, h("span", { class: "muted num", text: when(e.occurred_at) + " " }), e.actor + " · " + (ACT[e.action] || e.action) + (e.detail ? " · " + e.detail : "")); }));
       });
     }
     var hint = h("span", { class: "small muted" });
@@ -524,9 +529,27 @@
     load();
   };
 
+  /* ---------- sistem durumu ---------- */
+  function migrate(done) {
+    confirmDlg("Veritabanını güncelle", "Bekleyen tablo ve sütunlar eklenir. Kayıt silinmez; yine de önce barındırma panelinizden yedek almanız önerilir.", "Güncelle").then(function (y) {
+      if (y) guard(api("POST", "system/migrate", {})).then(function () { toast("Veritabanı güncellendi"); done(); }).catch(function () {});
+    });
+  }
+  V.sistem = function (view) {
+    guard(api("GET", "system")).then(function (o) {
+      clear(view);
+      add(view, h("div", { class: "stack" },
+        o.pending.length > 0 && h("div", { class: "card notice" }, h("div", null, h("h2", { text: "Veritabanı güncellemesi bekliyor" }), h("p", { class: "muted small", text: "Yüklenen site dosyaları yeni tablolar istiyor. Uygulanana kadar ilgili özellikler çalışmaz: " + o.pending.join(", ") })),
+          h("button", { class: "btn btn--primary", type: "button", text: "Şimdi güncelle", onclick: function () { migrate(route); } })),
+        h("div", { class: "card" }, h("ul", { class: "sys" }, o.checks.map(function (c) {
+          return h("li", null, h("span", { class: "pill " + (c.ok ? "" : c.level === "error" ? "pill--bad" : "pill--warn"), text: c.ok ? "Tamam" : c.level === "error" ? "Sorun" : "Uyarı" }), h("div", null, h("strong", { text: c.title }), h("span", { class: "muted small", text: c.detail })));
+        })))));
+    });
+  };
+
   /* ---------- lisanslar ---------- */
-  var STATE = { aktif: ["Aktif", ""], pasif: ["Pasif", "pill--mut"], suresi_dolmus: ["Süresi dolmuş", "pill--bad"], arsiv: ["Arşiv", "pill--mut"] };
-  var MODULES = { "restoran-menu": "Restoran Menü", "yorum-feedback": "Yorum & Feedback", "qr-masa": "QR Masa", "qr-analiz": "QR Analiz", "qr-galeri": "QR Galeri", "qr-ceviri": "QR Çeviri", "qr-chatbot": "QR Chatbot", "qr-calisma-saatleri": "QR Çalışma Saatleri", "qr-masa-oturum-guvenligi": "QR Masa Oturum Güvenliği", "qr-acilis-ekrani": "Açılış Ekranı", "header-footer-builder": "Header Footer Builder", "qr-menu-muhendisligi": "Menü Mühendisliği", "qr-servis-paneli": "Servis Paneli" };
+  var STATE = { aktif: ["Aktif", ""], kullanilabilir: ["Kullanılabilir", ""], pasif: ["Pasif", "pill--mut"], suresi_dolmus: ["Süresi dolmuş", "pill--bad"], arsiv: ["Arşiv", "pill--mut"] };
+  var MODULES = { "restoran-menu": "Restoran Menü", "yorum-feedback": "Yorum & Feedback", "qr-masa": "QR Masa", "qr-analiz": "QR Analiz", "qr-galeri": "QR Galeri", "qr-ceviri": "QR Çeviri", "qr-chatbot": "QR Chatbot", "qr-calisma-saatleri": "QR Çalışma Saatleri", "qr-masa-oturum-guvenligi": "QR Masa Oturum Güvenliği", "qr-acilis-ekrani": "Açılış Ekranı", "header-footer-builder": "Header Footer Builder", "qr-menu-muhendisligi": "Menü Mühendisliği", "qr-servis-paneli": "Servis Paneli", "qr-paket-siparis": "WhatsApp Paket Sipariş" };
 
   V.lisanslar = function (view, actions) {
     add(actions, h("a", { class: "btn btn--primary", href: "#/lisans/yeni", text: "+ Yeni lisans" }));
@@ -539,7 +562,7 @@
         var sumEl = clear(view.querySelector("[data-sum]"));
         add(sumEl, [stat("Toplam", fmt(sm.total)), stat("Kullanılabilir", fmt(sm.usable)), stat("Pasif", fmt(sm.inactive)), stat("Süresi dolmuş", fmt(sm.expired))]);
         add(tb, [table([{ h: "Firma", v: function (r) { return h("a", { href: "#/lisans/" + r.id, text: r.company_name }); } }, { h: "Durum", v: function (r) { var s = STATE[r.state] || [r.state, ""]; return h("span", { class: "pill " + s[1], text: s[0] }); } },
-          { h: "Paket", v: function (r) { return r.tier || "özel"; } }, { h: "Domain", t: 1, v: function (r) { return r.domain || "Henüz aktifleşmedi"; } }, { h: "Modül", r: 1, v: function (r) { return r.modules.length + "/13"; } },
+          { h: "Paket", v: function (r) { return TIER[r.tier] || r.tier || "Özel"; } }, { h: "Domain", t: 1, v: function (r) { return r.domain || "Henüz aktifleşmedi"; } }, { h: "Modül", r: 1, v: function (r) { return r.modules.length + "/13"; } },
           { h: "Bitiş", v: function (r) { return r.expires_on || "süresiz"; } }, { h: "Ücret", v: function (r) { return r.amount_paid || "—"; } }, { h: "Son görülme", v: function (r) { return r.last_seen_at ? ago(r.last_seen_at) : "—"; } }, { h: "Sürüm", v: function (r) { return r.client_version || "—"; } }], o.licenses, "Lisans yok."), pager(o, function (p) { st.page = p; load(); })]);
       });
     }
@@ -596,7 +619,7 @@
       if (!isNew) {
         var kv = [["Durum", (STATE[L.state] || [L.state])[0]], ["Anahtar", L.key_hint || "—"], ["Kayıtlı domain", L.domain || "Henüz aktifleşmedi"], ["Son görülme", L.last_seen_at ? when(L.last_seen_at) + " (" + ago(L.last_seen_at) + ")" : "—"], ["İstemci sürümü", L.client_version || "—"], ["Oluşturulma", when(L.created_at)]];
         var audit = h("div", { class: "card" }, h("h2", { text: "Aktivite geçmişi" }), h("p", { class: "muted small", text: "Yükleniyor…" }));
-        guard(api("GET", "audit" + qs({ license: id, per_page: 50 }))).then(function (a) { var items = a.events || a.audit || a.items || []; clear(audit); add(audit, [h("h2", { text: "Aktivite geçmişi" }), items.length ? h("ol", { class: "tl" }, items.map(function (e) { return h("li", { class: "minor" }, h("span", { class: "muted small", text: when(e.occurred_at) + " · " + e.actor + " · " }), h("span", { text: e.action + (e.detail ? " — " + e.detail : "") })); })) : h("p", { class: "muted", text: "Kayıt yok." })]); });
+        guard(api("GET", "audit" + qs({ license: id, per_page: 50 }))).then(function (a) { var items = a.events || a.audit || a.items || []; clear(audit); add(audit, [h("h2", { text: "Aktivite geçmişi" }), items.length ? h("ol", { class: "tl" }, items.map(function (e) { return h("li", { class: "minor" }, h("span", { class: "muted small", text: when(e.occurred_at) + " · " + e.actor + " · " }), h("span", { text: (ACT[e.action] || e.action) + (e.detail ? " — " + e.detail : "") })); })) : h("p", { class: "muted", text: "Kayıt yok." })]); });
         side = [h("div", { class: "card" }, h("h2", { text: "Durum" }), h("dl", { class: "kv" }, kv.map(function (r) { return [h("dt", { text: r[0] }), h("dd", { text: r[1] })]; })),
           h("div", { class: "tools", style: null }, h("button", { class: "btn btn--sm", type: "button", text: "Anahtarı göster", onclick: function () { guard(api("POST", "licenses/" + id + "/reveal", {})).then(function (r) { keyDialog(r.api_key, "API anahtarı"); }); } }),
             h("button", { class: "btn btn--sm", type: "button", text: "Domain kilidini kaldır", onclick: function () { confirmDlg("Domain kilidi", "Kayıtlı domain silinir; sonraki doğrulamada gelen ilk domain kilitlenir.", "Kaldır").then(function (y) { if (y) guard(api("POST", "licenses/" + id + "/unlock-domain", { confirm: true })).then(function () { toast("Kilit kaldırıldı"); route(); }); }); } }),
@@ -609,8 +632,8 @@
   };
 
   /* ---------- yönlendirme ---------- */
-  var NAV = [["genel", "Genel bakış"], ["canli", "Canlı"], ["sep", "Ziyaretçi analitiği"], ["ziyaretciler", "Ziyaretçiler"], ["oturumlar", "Oturumlar"], ["sayfalar", "Gezilen sayfalar"], ["tiklamalar", "Tıklamalar"], ["olaylar", "Olay akışı"], ["sep", "İçerik"], ["blog", "Blog yazıları"], ["sep", "Lisans sunucusu"], ["lisanslar", "Lisanslar"], ["surumler", "Eklenti sürümleri"]];
-  var TITLES = { genel: "Genel bakış", canli: "Canlı ziyaretçiler", ziyaretciler: "Ziyaretçiler", ziyaretci: "Ziyaretçi", oturumlar: "Oturumlar", oturum: "Oturum", sayfalar: "Gezilen sayfalar", tiklamalar: "Tıklanan düğmeler ve bağlantılar", olaylar: "Olay akışı", blog: "Blog yazıları", yazi: "Blog yazısı", lisanslar: "Lisanslar", lisans: "Lisans", surumler: "Eklenti sürümleri" };
+  var NAV = [["genel", "Genel bakış"], ["canli", "Canlı"], ["sep", "Ziyaretçi analitiği"], ["ziyaretciler", "Ziyaretçiler"], ["oturumlar", "Oturumlar"], ["sayfalar", "Gezilen sayfalar"], ["tiklamalar", "Tıklamalar"], ["olaylar", "Olay akışı"], ["sep", "İçerik"], ["blog", "Blog yazıları"], ["sep", "Lisans sunucusu"], ["lisanslar", "Lisanslar"], ["surumler", "Eklenti sürümleri"], ["sep", "Bakım"], ["sistem", "Sistem"]];
+  var TITLES = { genel: "Genel bakış", canli: "Canlı ziyaretçiler", ziyaretciler: "Ziyaretçiler", ziyaretci: "Ziyaretçi", oturumlar: "Oturumlar", oturum: "Oturum", sayfalar: "Gezilen sayfalar", tiklamalar: "Tıklanan düğmeler ve bağlantılar", olaylar: "Olay akışı", blog: "Blog yazıları", yazi: "Blog yazısı", lisanslar: "Lisanslar", lisans: "Lisans", surumler: "Eklenti sürümleri", sistem: "Sistem durumu" };
 
   function route() {
     timers.forEach(clearInterval); timers = [];
@@ -624,8 +647,7 @@
     $("title").textContent = TITLES[key] || "";
     document.title = (TITLES[key] || "Panel") + " | Yönetim";
     var view = clear($("view")), actions = clear($("actions"));
-    $("side").classList.remove("open"); $("menu-btn").setAttribute("aria-expanded", "false");
-    if (key === "lisanslar" || key === "blog" || key === "yazi" || key === "lisans" || key === "ziyaretci" || key === "oturum") { /* arg ile */ }
+    drawer(false);
     V[key](view, actions, arg);
     view.focus({ preventScroll: true });
   }
@@ -639,6 +661,10 @@
   function showApp(sess) {
     csrf = sess.csrf_token; $("who").textContent = sess.username;
     $("login").hidden = true; $("app").hidden = false; buildNav(); route();
+    api("GET", "system").then(function (o) {
+      var a = $("nav").querySelector("[data-k=sistem]"), bad = o.checks.filter(function (c) { return !c.ok && c.level === "error"; }).length;
+      if (a && bad) a.appendChild(h("span", { class: "pill pill--bad", text: bad, "aria-label": bad + " sorun" }));
+    }).catch(function () {});
   }
 
   $("login-form").addEventListener("submit", function (e) {
@@ -653,11 +679,18 @@
       }).catch(function () { err.textContent = "Sunucuya ulaşılamadı."; err.hidden = false; });
   });
   $("logout").addEventListener("click", function () { api("POST", "logout", {}).catch(function () {}).then(showLogin); });
-  $("menu-btn").addEventListener("click", function () { var o = $("side").classList.toggle("open"); this.setAttribute("aria-expanded", String(o)); });
+  function drawer(open) { $("side").classList.toggle("open", open); $("menu-btn").setAttribute("aria-expanded", String(open)); }
+  $("menu-btn").addEventListener("click", function () { var o = !$("side").classList.contains("open"); drawer(o); if (o) { var a = $("nav").querySelector("[aria-current]") || $("nav").querySelector("a"); if (a) a.focus(); } });
+  document.addEventListener("click", function (e) { if ($("side").classList.contains("open") && !e.target.closest("#side, #menu-btn")) drawer(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("side").classList.contains("open")) { drawer(false); $("menu-btn").focus(); } });
   window.addEventListener("hashchange", function () { if (!$("app").hidden) route(); });
 
   function init() {
-    fetch(API + "session", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) { if (j.authenticated) showApp(j); else showLogin(); }).catch(showLogin);
+    fetch(API + "session", { credentials: "same-origin" }).then(function (r) {
+      /* İstek sınırı oturumun bittiği anlamına gelmez: giriş ekranı gösterilmez, süre dolunca yeniden denenir. */
+      if (r.status === 429) { var w = Math.min(60, Number(r.headers.get("Retry-After")) || 15); toast("Çok fazla istek; " + w + " sn sonra yeniden denenecek", true); setTimeout(init, w * 1000); return; }
+      return r.json().then(function (j) { if (j.authenticated) showApp(j); else showLogin(); });
+    }).catch(showLogin);
   }
   init();
 })();

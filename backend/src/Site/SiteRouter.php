@@ -29,8 +29,17 @@ final class SiteRouter
 
 	private Accounts $accounts;
 
-	public function __construct(Auth $auth, LicenseRouter $licenseRouter, Collector $collector, Analytics $analytics, Blog $blog, string $root, Accounts $accounts)
+	private ?PostSync $sync;
+
+	private IndexNow $indexNow;
+
+	private ?System $system;
+
+	public function __construct(Auth $auth, LicenseRouter $licenseRouter, Collector $collector, Analytics $analytics, Blog $blog, string $root, Accounts $accounts, ?PostSync $sync = null, ?IndexNow $indexNow = null, ?System $system = null)
 	{
+		$this->sync = $sync;
+		$this->indexNow = $indexNow ?? new IndexNow();
+		$this->system = $system;
 		$this->accounts = $accounts;
 		$this->auth = $auth;
 		$this->licenseRouter = $licenseRouter;
@@ -78,7 +87,7 @@ final class SiteRouter
 			return $this->blogPage($method, $path);
 		}
 
-		$admin = preg_match('#^/api/admin/(analytics|posts|uploads)(?:/|$)#', $path) === 1;
+		$admin = preg_match('#^/api/admin/(analytics|posts|uploads|system)(?:/|$)#', $path) === 1;
 		if (!$admin) {
 			return $this->licenseRouter->dispatch($method, $uri, $rawBody, $ip, $https, $cookie, $csrf, $contentType, $files, $post);
 		}
@@ -125,6 +134,17 @@ final class SiteRouter
 			return $this->notFound();
 		}
 
+		if ($path === '/api/admin/system' && $this->system !== null) {
+			return $method === 'GET'
+				? $this->json(200, array('status' => 'ok') + $this->system->status())
+				: $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'GET'));
+		}
+		if ($path === '/api/admin/system/migrate' && $this->system !== null) {
+			return $method === 'POST'
+				? $this->system->migrate()
+				: $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'POST'));
+		}
+
 		if ($path === '/api/admin/uploads') {
 			if ($method !== 'POST') {
 				return $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'POST'));
@@ -140,13 +160,15 @@ final class SiteRouter
 			$id = isset($m[1]) ? (int) $m[1] : null;
 			if ($id === null) {
 				if ($method === 'GET') {
+					$this->syncPosts();
+
 					return $this->blog->listPosts($query);
 				}
 				if ($method !== 'POST') {
 					return $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'GET, POST'));
 				}
 
-				return $this->created($this->blog->create($this->payload($contentType, $rawBody)));
+				return $this->created($this->announce($this->blog->create($this->payload($contentType, $rawBody))));
 			}
 			if ($method === 'GET') {
 				return $this->blog->detail($id);
@@ -158,7 +180,7 @@ final class SiteRouter
 				return $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'GET, PATCH, DELETE'));
 			}
 
-			return $this->blog->update($id, $this->payload($contentType, $rawBody));
+			return $this->announce($this->blog->update($id, $this->payload($contentType, $rawBody)));
 		}
 
 		return $this->notFound();
@@ -175,6 +197,7 @@ final class SiteRouter
 			return $this->json(405, array('status' => 'method_not_allowed'), array('Allow' => 'GET, HEAD'));
 		}
 
+		$this->syncPosts();
 		try {
 			$view = new BlogView($this->root, $this->blog->published(), $this->blog->categories());
 			if ($path === '/blog') {
@@ -197,6 +220,39 @@ final class SiteRouter
 
 			return $this->staticFallback($path) ?? $this->json(500, array('status' => 'error', 'error' => 'server_error'));
 		}
+	}
+
+	/** Dosyayla gelen yeni yazıları yayına alır; hata olursa blog eldeki yazılarla açılır. */
+	private function syncPosts(): void
+	{
+		if ($this->sync === null) {
+			return;
+		}
+		try {
+			$r = $this->sync->run();
+			$new = array_merge($r['added'], $r['updated']);
+			if ($new !== array()) {
+				$this->indexNow->add(array_merge(array('/blog/'), array_map(static fn (string $s): string => '/blog/' . $s . '/', $new)));
+			}
+		} catch (\Throwable $e) {
+			error_log('qr-blog-sync ' . $e::class);
+		}
+	}
+
+	/**
+	 * Panelden yayına alınan yazıyı arama motorlarına bildirir.
+	 *
+	 * @param array{status:int,body:array<string,mixed>,headers:array<string,string>} $r
+	 * @return array{status:int,body:array<string,mixed>,headers:array<string,string>}
+	 */
+	private function announce(array $r): array
+	{
+		$p = $r['body']['post'] ?? null;
+		if ($r['status'] === 200 && is_array($p) && $p['status'] === 'yayinda' && $p['published_on'] <= gmdate('Y-m-d', time() + 10800)) {
+			$this->indexNow->add(array('/blog/', '/blog/' . $p['slug'] . '/'));
+		}
+
+		return $r;
 	}
 
 	/**

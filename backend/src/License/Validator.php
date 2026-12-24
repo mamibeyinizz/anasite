@@ -42,6 +42,7 @@ final class Validator
 		'header-footer-builder',
 		'qr-menu-muhendisligi',
 		'qr-servis-paneli',
+		'qr-paket-siparis',
 	);
 
 	private PDO $pdo;
