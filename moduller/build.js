@@ -43,8 +43,10 @@ for (const m of MOD.modules) {
   if (!a) continue;
   m.pageClass = "qrmo-apple"; /* eski modüle özel sınıflar (ör. servis-paneli) şablonla çakışmasın */
   m.v3Order = ["hero", "gaps", "flow", "features", "reviews", "faq", "more", "closing"];
-  /* Geçici: Restoran Menü yorumları tüm modüllerde; modüle özel yorum için apple-data.js içinde `reviews` verin */
-  m.reviews = a.reviews || MOD.modules.find((x) => x.slug === "restoran-menu").reviews;
+  /* Geçici: Restoran Menü yorumları tüm modüllerde; modüle özel yorum için apple-data.js içinde `reviews` verin,
+     yorumu olmayan yeni modülde `reviews: false` (bölüm hiç basılmaz; başka özelliğin yorumu gösterilmez). */
+  if (a.reviews === false) m.v3Order = m.v3Order.filter((k) => k !== "reviews");
+  else m.reviews = a.reviews || MOD.modules.find((x) => x.slug === "restoran-menu").reviews;
   m.hideCrumbs = true;
   m.notesInApple = true;
   m.cta = m.cta || { primary: { label: "Canlı menüyü görün", path: "canli-menu/" }, secondary: { label: "Paketleri karşılaştırın", path: "paketler/#karsilastirma" } };
@@ -450,6 +452,7 @@ function hubBoxIcon(slug) {
     "qr-masa": ICON.qr,
     "servis-paneli": ICON.board,
     "masa-oturum-guvenligi": ICON.lock,
+    "whatsapp-paket-siparis": ICON.chat,
     "menu-asistani": ICON.chat,
     "qr-analytics": ICON.chart,
     "yorum-geri-bildirim": ICON.star,
@@ -560,6 +563,19 @@ function hubBoxUi(slug) {
                   <span class="qrmo-mod-hubui-pane-t">Kayıtsız adres</span>
                   <span class="qrmo-mod-hubui-lock">Oturum gerekli</span>
                 </span>
+              </span>
+              ${cap}
+            </span>`;
+  } else if (slug === "whatsapp-paket-siparis") {
+    body = `
+            <span class="qrmo-mod-hubui qrmo-mod-hubui--chat">
+              <span class="qrmo-mod-hubui-bar">
+                <span class="qrmo-mod-hubui-bar-t">WhatsApp mesajı</span>
+              </span>
+              <span class="qrmo-mod-hubui-thread">
+                <span class="qrmo-mod-hubui-msg qrmo-mod-hubui-msg--user">2 x Adana Dürüm, 1 x Ayran. Toplam: 395 ₺. Ödeme: Nakit</span>
+                <span class="qrmo-mod-hubui-msg qrmo-mod-hubui-msg--bot">Siparişinizi aldık, 35 dakikada adresinizde.</span>
+                <span class="qrmo-mod-hubui-hit">Adres ve telefon mesajda</span>
               </span>
               ${cap}
             </span>`;
@@ -1410,7 +1426,7 @@ const SECTION = {
       const pills = join(PKG.packages, (p, i) => {
         const inc = i >= ctx.minIdx;
         return `
-          <li class="${inc ? "is-in" : "is-out"}"><span class="qrmo-ap-pk-n">${esc(p.name)}</span><span class="qrmo-ap-pk-t">${esc(p.tagline)}</span>${m.closing && m.closing.showPrice ? `<b class="qrmo-ap-pk-p">${p.price.monthly.toLocaleString("tr-TR")} ₺<small>/ay</small></b>` : ""}<span class="qrmo-ap-pk-s">${ICON.check}<span>${inc ? "Dahil" : "Dahil değil"}</span></span></li>`;
+          <li class="${inc ? "is-in" : "is-out"}"><span class="qrmo-ap-pk-n">${esc(p.name)}</span><span class="qrmo-ap-pk-t">${esc(p.tagline)}</span>${m.closing && m.closing.showPrice ? `<b class="qrmo-ap-pk-p">${p.price.monthly.toLocaleString("tr-TR")} ₺<small>/ay</small></b>` : ""}<span class="qrmo-ap-pk-s">${inc ? ICON.check : ICON.dash}<span>${inc ? "Dahil" : "Dahil değil"}</span></span></li>`;
       });
       const p1 = (m.closing && m.closing.primary) || { label: "Canlı menüyü görün", path: "canli-menu/" };
       const p2 = (m.closing && m.closing.secondary) || { label: "Paketleri karşılaştırın", path: "paketler/#karsilastirma" };
@@ -1689,13 +1705,13 @@ function validate(faqById) {
   });
   fs.writeFileSync(path.join(ROOT, "index.html"), index);
 
-  /* Site haritası: mevcut bir dağıtım sistemi varsayılmaz; dosya yalnızca üretilir.
-     robots.txt'e eklemek veya mevcut sitemap'e katmak dağıtım tarafının işidir. */
+  /* Site haritası: sitemap.xml dizinine bağlıdır; lastmod yalnızca içerik değişince ilerler (seo/lastmod.js). */
   const urls = [`${MOD.site.baseUrl}/`, `${MOD.site.baseUrl}/paketler/`, `${MOD.site.baseUrl}/iletisim/`, `${MOD.site.baseUrl}/canli-menu/`, `${MOD.site.baseUrl}/gizlilik/`, `${MOD.site.baseUrl}/cerez-politikasi/`, `${MOD.site.baseUrl}/kullanim-sartlari/`, `${MOD.site.baseUrl}/sss/`, `${MOD.site.baseUrl}/moduller/`]  /* mesafeli-satis noindex: haritada yok */
     .concat(MOD.modules.map((m) => `${MOD.site.baseUrl}/moduller/${m.slug}/`));
+  const dates = require("../seo/lastmod.js").lastmod(urls.map((u) => u.slice(MOD.site.baseUrl.length + 1)));
   fs.writeFileSync(path.join(ROOT, "..", "sitemap-paketler-moduller.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n") + `\n</urlset>\n`);
+    urls.map((u) => { const d = dates[u.slice(MOD.site.baseUrl.length + 1)]; return `  <url><loc>${esc(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`; }).join("\n") + `\n</urlset>\n`);
 
   console.log(`${MOD.modules.length} modül sayfası + dizin + sitemap üretildi.`);
 })().catch((e) => { console.error(e); process.exit(1); });

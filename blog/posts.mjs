@@ -11,6 +11,10 @@ import { POSTS_2A } from "./posts-2a.mjs";
 import { POSTS_2B } from "./posts-2b.mjs";
 import { POSTS_3A } from "./posts-3a.mjs";
 import { POSTS_3B } from "./posts-3b.mjs";
+import { POSTS_4A } from "./posts-4a.mjs";
+import { POSTS_4B } from "./posts-4b.mjs";
+import { POSTS_4C } from "./posts-4c.mjs";
+import { POSTS_4D } from "./posts-4d.mjs";
 
 export const CATEGORIES = [
   { id: "qr-menu", name: "QR Menü", lead: "Dijital menüye geçiş, kurulum ve seçim rehberleri." },
@@ -133,6 +137,7 @@ export const POSTS = [
     slug: "karekod-fiyat-listesi-yonetmeligi",
     category: "mevzuat",
     date: "2026-10-30",
+    updated: "2026-12-24",
     readMin: 7,
     title: "Karekodla Fiyat Listesi: Restoran ve Kafeler İçin Yönetmelik Rehberi",
     seoTitle: "Karekodla Fiyat Listesi Yönetmeliği: Restoran Rehberi",
@@ -163,7 +168,13 @@ export const POSTS = [
 <p>Haberlerin ve Bakanlık açıklamalarının ortak noktası, misafirin içeri girmeden fiyatı görebilmesidir. Karekod düzenlemesi masadaki listeye ilişkindir. Kapıdaki listeyi karekodla değiştirmeden önce güncel metni ve il müdürlüğünüzün uygulamasını kontrol edin.</p>
 
 <h2 id="servis-ucreti">Servis, masa ve kuver ücreti alınabilir mi?</h2>
-<p>Bakanlık açıklamalarına göre hangi ad altında olursa olsun servis, masa veya kuver ücreti talep edilemez; bahşiş tüketicinin isteğine bağlıdır. Menüde ya da hesapta bu tür bir kalem kullanıyorsanız gözden geçirin.</p>
+<p>Hayır. 30 Ocak 2026 tarihli ve 33153 sayılı Resmî Gazete'de yayımlanan değişiklikle yönetmeliğin 8. maddesine açık hüküm eklendi: lokanta, kafe, restoran, pastane ve benzeri işyerlerinde servis, masa, kuver ya da başka bir ad altında ek ödeme talep edilemez. Ücreti menüye yazmak durumu değiştirmez; bahşiş ise tüketicinin isteğine bağlıdır. Madde metni, istisna ve menüde değiştirilecek ifadeler için <a href="@/blog/servis-ucreti-kuver-yasagi/">servis ücreti ve kuver yasağı rehberine</a> bakın.</p>
+
+<h2 id="eksik-urun">Listede eksik ürün neden önemli?</h2>
+<p>Yönetmeliğe göre hizmete sunulan bütün ürünler fiyat listesinde yer almalıdır. Aykırılık sayısı belirlenirken eksik ya da fiyatı hatalı ürün sayısı dikkate alınır. Yani tek bir "unutulmuş içecek kategorisi" tek hata sayılmaz. Dijital menüyü güncelledikten sonra basılı listeyi ve kapıdaki listeyi aynı ürün sayısıyla karşılaştırın.</p>
+
+<h2 id="fiyat-disi">Fiyat dışında menüde ne istenecek?</h2>
+<p>Fiyat Etiketi Yönetmeliği'nden bağımsız olarak, gıda mevzuatındaki içerik ve kalori bilgisi yükümlülüğü de menüyü ilgilendiriyor. Tek şubeli işletmeler için içerik bilgisinin son tarihi 31 Aralık 2026'dır. Takvim ve hazırlık adımları <a href="@/blog/menude-kalori-icerik-bilgisi-zorunlulugu/">içerik ve kalori zorunluluğu yazısında</a>.</p>
 
 <h2 id="uyum-listesi">İşletmeler için uyum kontrol listesi</h2>
 <ol>
@@ -191,15 +202,16 @@ export const POSTS = [
     faq: [
       { q: "Restoranda yalnızca QR menü kullanmak yasak mı?", a: "2025 değişikliğiyle masada fiyat listesi karekodla gösterilebilir. Ancak tüketici talep ederse fiyat listesinin fiziksel olarak da gösterilmesi gerekir; yani basılı liste hazır olmalıdır." },
       { q: "Değişiklik ne zaman yürürlüğe girdi?", a: "Ticaret Bakanlığı'na göre değişiklikler 11.10.2025 tarihli ve 33044 sayılı Resmî Gazete'de yayımlanarak yürürlüğe girdi." },
-      { q: "Servis ücreti almak serbest mi?", a: "Bakanlık açıklamalarına göre servis, masa veya kuver ücreti hangi ad altında olursa olsun talep edilemez; bahşiş isteğe bağlıdır." },
+      { q: "Servis ücreti almak serbest mi?", a: "Hayır. Fiyat Etiketi Yönetmeliği'nin 30 Ocak 2026'da değişen 8. maddesine göre restoran, kafe, lokanta ve pastanelerde servis, masa, kuver ya da benzeri ad altında ek ödeme talep edilemez. Bahşiş isteğe bağlıdır." },
       { q: "Fiyat listesini Bakanlığa bildirmek zorunlu mu?", a: "Kriterleri Bakanlıkça belirlenen işletmeler için evet. İşletmenizin bu kapsamda olup olmadığını Bakanlık duyurularından takip edin." }
     ],
     sources: [
       { label: "T.C. Ticaret Bakanlığı — Fiyat etiketinde yeni dönem başlıyor", url: "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yeni-donem-basliyor" },
       { label: "Resmî Gazete — 11.10.2025 tarihli ve 33044 sayılı sayı", url: "https://www.resmigazete.gov.tr/eskiler/2025/10/20251011.htm" },
-      { label: "Mevzuat Bilgi Sistemi — Fiyat Etiketi Yönetmeliği", url: "https://www.mevzuat.gov.tr/" }
+      { label: "Resmî Gazete — 30.01.2026 tarihli ve 33153 sayılı değişiklik", url: "https://www.resmigazete.gov.tr/eskiler/2026/01/20260130-2.htm" },
+      { label: "Mevzuat Bilgi Sistemi — Fiyat Etiketi Yönetmeliği", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19819&MevzuatTur=7&MevzuatTertip=5" }
     ],
-    related: ["qr-menu-nedir", "dijital-menu-nasil-hazirlanir", "menu-muhendisligi-nedir"],
+    related: ["servis-ucreti-kuver-yasagi", "menude-kalori-icerik-bilgisi-zorunlulugu", "masa-qr-kodu-baski-rehberi"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Sıkça sorulan sorular", path: "sss/" }
@@ -500,5 +512,15 @@ export const POSTS = [
   ...POSTS_2A,
   ...POSTS_2B,
   ...POSTS_3A,
-  ...POSTS_3B
+  ...POSTS_3B,
+  ...POSTS_4A,
+  ...POSTS_4B,
+  ...POSTS_4C,
+  ...POSTS_4D
 ];
+
+/* Okuma süresi elle yazılmaz: gövde + kısa cevap + SSS kelime sayısından hesaplanır (dakikada 200 kelime). */
+for (const p of POSTS) {
+  const text = [p.answer, p.body, ...p.faq.map((f) => `${f.q} ${f.a}`)].join(" ").replace(/<[^>]+>/g, " ");
+  p.readMin = Math.max(2, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
+}

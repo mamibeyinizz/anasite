@@ -9,6 +9,7 @@ export const POSTS_3B = [
     slug: "pdf-menu-mu-dijital-menu-mu",
     category: "qr-menu",
     date: "2026-10-31",
+    updated: "2026-12-24",
     readMin: 6,
     title: "PDF Menü mü, Dijital Menü mü? QR Kodlu Menüde Doğru Seçim",
     seoTitle: "PDF Menü mü Dijital Menü mü? QR Kod Menü Karşılaştırması",
@@ -59,6 +60,17 @@ export const POSTS_3B = [
 <h2 id="yasal">Yasal açıdan fark var mı?</h2>
 <p>Fiyat Etiketi Yönetmeliği'ndeki 2025 değişikliği, masada fiyat listesinin karekodla gösterilmesine izin verir; karekodun bir PDF'e ya da dijital menüye gitmesi arasında ayrım yapmaz. Her iki durumda da misafir isterse fiziksel liste gösterilmelidir. Ayrıntılar için <a href="@/blog/karekod-fiyat-listesi-yonetmeligi/">karekodla fiyat listesi rehberine</a> bakın.</p>
 
+<h2 id="google">Google'da görünürlük farkı</h2>
+<p>Metin içeren bir PDF arama motorunca okunabilir, ama ürün bazında öne çıkması ve telefonda rahat kullanılması zordur. Taranmış resimden oluşan PDF'te ise okunacak metin yoktur. Kendi alan adınızda metin olarak yayınlanan menü, "mutfak türü + semt" gibi aramalarda şansınızı artırır. Ayrıntılar <a href="@/blog/restoran-web-sitesi-seo/">restoran web sitesi SEO rehberinde</a>.</p>
+<h2 id="pdf-hazirlama">PDF kullanacaksanız beş kural</h2>
+<ol>
+  <li>Dikey sayfa ve tek sütun; yatay A4 telefonda okunmaz.</li>
+  <li>En az 14 punto gövde yazısı.</li>
+  <li>Dosya boyutu 2 MB'ın altında; fotoğrafları sıkıştırın.</li>
+  <li>Dosya adı ve adresi hep aynı kalsın; yeni sürümü üzerine yükleyin.</li>
+  <li>Sayfanın altına "son güncelleme" tarihi yazın.</li>
+</ol>
+
 <h2 id="gecis">PDF'ten dijital menüye geçiş</h2>
 <p>Elinizdeki PDF, dijital menünün ilk taslağıdır: kategorileri ve ürünleri bir tabloya aktarıp sisteme toplu yükleyebilirsiniz. Adım adım anlatım için <a href="@/blog/dijital-menu-nasil-hazirlanir/">dijital menü hazırlama rehberine</a> bakın. QR Menu Official'da CSV ile toplu ürün aktarma Temel paketten itibaren vardır.</p>
 
@@ -78,7 +90,7 @@ export const POSTS_3B = [
       { label: "T.C. Ticaret Bakanlığı — Fiyat etiketinde yeni dönem başlıyor", url: "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yeni-donem-basliyor" },
       { label: "web.dev — Görselleri optimize etme", url: "https://web.dev/learn/images" }
     ],
-    related: ["qr-menu-nedir", "dijital-menu-nasil-hazirlanir", "restoran-menu-tasarimi"],
+    related: ["qr-menu-ornekleri", "dijital-menu-nasil-hazirlanir", "ucretsiz-qr-menu"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Çoklu Dil modülü", path: "moduller/coklu-dil/" },
@@ -91,6 +103,7 @@ export const POSTS_3B = [
     slug: "restoran-cirosu-artirma",
     category: "karlilik",
     date: "2026-10-30",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Restoran Cirosunu Etkileyen 10 Operasyonel Kalem",
     seoTitle: "Restoran Cirosu Nasıl Artırılır? 10 Operasyonel Kalem",
@@ -131,6 +144,15 @@ export const POSTS_3B = [
 <h3 id="k10">10. Yerel görünürlük</h3>
 <p>Yakındaki birinin sizi bulması. Bkz. <a href="@/blog/google-isletme-profili-restoran-yerel-seo/">Google İşletme Profili rehberi</a> ve <a href="@/blog/restoran-google-yorumlari-nasil-artirilir/">Google yorumları</a>.</p>
 
+<h2 id="oncelik">Hangi kalemden başlamalı?</h2>
+<p>On kalemi aynı anda düzeltmeye çalışmak hiçbirini düzeltmemektir. Darboğazınızı üç soruyla bulun:</p>
+<ul>
+  <li><strong>Kapıda bekleyen var mı?</strong> Varsa kapasite sorununuz var: 1, 2, 3 ve 4. kalemler. Süreyi ölçme yöntemi <a href="@/blog/masa-devir-hizi-hesaplama/">masa devir hızı rehberinde</a>.</li>
+  <li><strong>Masalar boş mu?</strong> Talep sorununuz var: 9 ve 10. kalemler. Masa devrini hızlandırmak burada hiçbir şey kazandırmaz.</li>
+  <li><strong>Mekân dolu ama para kalmıyor mu?</strong> Kârlılık sorununuz var: 5, 6, 7 ve 8. kalemler. Önce <a href="@/blog/restoran-basabas-noktasi-hesaplama/">başabaş noktanızı</a> hesaplayın.</li>
+</ul>
+<p>Ciroyu yüzde 10 artırıp kampanya indirimiyle katkı payını yüzde 15 düşüren işletme daha çok çalışıp daha az kazanır. Her değişikliği ciroyla değil, kalan tutarla değerlendirin.</p>
+
 <h2 id="olcum">Nasıl ölçülür?</h2>
 <p>Bu kalemlerin çoğu kasa ve rezervasyon kayıtlarınızdan, bir kısmı ise birkaç vardiya boyunca yapılacak basit gözlemle ölçülebilir. Her ay aynı yöntemle ölçüp değişikliğin etkisini karşılaştırın. Aynı anda birden fazla şeyi değiştirmek, hangisinin işe yaradığını görmeyi zorlaştırır.</p>
 
@@ -154,7 +176,7 @@ export const POSTS_3B = [
       { label: "TÜİK — Hizmet sektörü istatistikleri", url: "https://data.tuik.gov.tr/" },
       { label: "QR Menu Official — Paketler ve fiyatlar", url: "https://qrmenuofficial.com/paketler/" }
     ],
-    related: ["restoranda-ek-satis", "menu-muhendisligi-nedir", "garson-eksikligi-az-personelle-servis"],
+    related: ["masa-devir-hizi-hesaplama", "restoran-basabas-noktasi-hesaplama", "restoranda-ek-satis"],
     products: [
       { label: "Paketler ve fiyatlar", path: "paketler/" },
       { label: "Servis Paneli modülü", path: "moduller/servis-paneli/" },
@@ -167,6 +189,7 @@ export const POSTS_3B = [
     slug: "ucretsiz-qr-menu",
     category: "qr-menu",
     date: "2026-10-29",
+    updated: "2026-12-24",
     readMin: 6,
     title: "Ücretsiz QR Menü Araçlarının Sınırları: Ne Zaman Yeterli, Ne Zaman Değil?",
     seoTitle: "Ücretsiz QR Menü Yeterli mi? Sınırlar ve Dikkat Edilecekler",
@@ -216,6 +239,14 @@ export const POSTS_3B = [
 <h2 id="maliyet">Gerçek maliyeti hesaplayın</h2>
 <p>Ücretsiz bir aracın maliyeti sıfır değildir: güncellemeye harcanan zaman, ileride yeniden basılacak kodlar ve araç değiştirildiğinde menünün yeniden girilmesi de maliyettir. Ücretli bir sistemi değerlendirirken neye bakmanız gerektiğini <a href="@/blog/qr-menu-programi-secimi/">QR menü programı seçimi</a> ve <a href="@/blog/qr-menu-fiyatlari/">QR menü fiyatları</a> yazılarında anlattık.</p>
 
+<h2 id="gecis">Ücretsiz araçtan ücretliye geçerken kodu kaybetmemek</h2>
+<p>En pahalı hata, araç değiştirirken masadaki bütün kodların çöpe gitmesidir. Bunu önlemenin yolu baştan bellidir: karekodu ücretsiz aracın adresine değil, <strong>kendi alan adınızdaki kısa bir adrese</strong> verin (ornek.com/menu) ve oradan kullandığınız araca yönlendirin. Araç değiştiğinde yalnızca yönlendirmeyi değiştirirsiniz, masadaki kod aynı kalır.</p>
+<ul>
+  <li>Alan adınız yoksa önce onu alın; menü programından daha uzun ömürlüdür.</li>
+  <li>Ürün listenizi bir tabloda ayrıca saklayın. Dışa aktarma sunmayan araçta tek yedeğiniz bu tablodur.</li>
+  <li>Kod basmadan önce boyut ve boş kenar kurallarını <a href="@/blog/masa-qr-kodu-baski-rehberi/">masa QR kodu baskı rehberinden</a> kontrol edin.</li>
+</ul>
+
 <div class="qb-cta-inline">
   <p><strong>Reklamsız, panelden yönetilen bir menünün nasıl göründüğüne bakın.</strong></p>
   <a class="qb-btn" href="@/canli-menu/">Canlı Menüyü Gör <span aria-hidden="true">→</span></a>
@@ -232,7 +263,7 @@ export const POSTS_3B = [
       { label: "ISO/IEC 18004 — QR Code bar code symbology specification", url: "https://www.iso.org/standard/62021.html" },
       { label: "QR Menu Official — Paketler ve fiyatlar", url: "https://qrmenuofficial.com/paketler/" }
     ],
-    related: ["qr-menu-programi-secimi", "qr-menu-fiyatlari", "pdf-menu-mu-dijital-menu-mu"],
+    related: ["qr-menu-fiyatlari", "qr-menu-programi-secimi", "wordpress-qr-menu-eklentisi"],
     products: [
       { label: "Paketler ve fiyatlar", path: "paketler/" },
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
@@ -245,6 +276,7 @@ export const POSTS_3B = [
     slug: "qr-menu-guvenligi",
     category: "servis",
     date: "2026-10-28",
+    updated: "2026-12-24",
     readMin: 7,
     title: "QR Menü Güvenliği: Masa Oturumu Neyi Çözer, Neyi Çözmez?",
     seoTitle: "QR Menü Güvenliği: Masa Oturumu Neyi Çözer?",
@@ -292,6 +324,16 @@ export const POSTS_3B = [
   <li>Misafire menünün adresini (alan adınızı) gösterin; farklı bir adres açılırsa fark edebilsin.</li>
 </ol>
 
+<h2 id="supheli">Şüpheli bir sipariş geldiğinde ne yapmalı?</h2>
+<ol>
+  <li>Hazırlığa başlamadan masaya bakın: masa dolu mu, sipariş kişi sayısına uyuyor mu?</li>
+  <li>Misafire siparişi tekrar ederek teyit edin; suçlayıcı bir dil kullanmayın.</li>
+  <li>Masa boşsa siparişi iptal edin ve saati not edin.</li>
+  <li>Aynı masadan tekrarlıyorsa o masanın kodunu geçici olarak kapatıp kartı kontrol edin.</li>
+</ol>
+<h2 id="sahte-kod">Sahte karekodu fark etmek</h2>
+<p>Kodun üzerine yapıştırılmış etiketin kenarı parmakla hissedilir. Haftada bir masaları dolaşıp iki şeye bakın: kod yüzeyle bütün mü ve açılan adres sizin alan adınız mı? Baskıya alan adınızı küçük yazıyla eklemek, misafirin de fark etmesini sağlar. Sahte bir sayfaya yönlendirilen misafirden kart bilgisi istenmişse durumu misafire açıklayın, kodu saklayın ve kolluğa bildirin.</p>
+
 <h2 id="qr-menu-official">QR Menu Official'da masa oturum güvenliği</h2>
 <p>Pro paketten itibaren sunulan <a href="@/moduller/masa-oturum-guvenligi/">Masa Oturum Güvenliği</a>'nde oturum imzalıdır ve yalnızca kayıtlı masalar için açılır. Varsayılan süre toplam 90 dakika ve 30 dakika hareketsizliktir; işletme bu süreleri ayarlayabilir. Hesap tamamlandığında oturum sona erer. Kayıtlı olmayan ya da geçersiz bir masa adresinde misafire "Oturum Gerekli" kilit ekranı gösterilir.</p>
 `,
@@ -306,7 +348,7 @@ export const POSTS_3B = [
       { label: "QR Menu Official — Masa Oturum Güvenliği modül sayfası", url: "https://qrmenuofficial.com/moduller/masa-oturum-guvenligi/" },
       { label: "OWASP — Session Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" }
     ],
-    related: ["qr-ile-masadan-siparis", "garson-cagirma-sistemi", "qr-menu-nedir"],
+    related: ["masa-qr-kodu-baski-rehberi", "qr-ile-masadan-siparis", "garson-cagirma-sistemi"],
     products: [
       { label: "Masa Oturum Güvenliği", path: "moduller/masa-oturum-guvenligi/" },
       { label: "Servis Paneli modülü", path: "moduller/servis-paneli/" },
@@ -319,6 +361,7 @@ export const POSTS_3B = [
     slug: "kombo-menu",
     category: "karlilik",
     date: "2026-10-27",
+    updated: "2026-12-24",
     readMin: 6,
     title: "Kampanya ve Kombo Menü Nasıl Kurgulanır?",
     seoTitle: "Kombo Menü ve Restoran Kampanyası Nasıl Kurgulanır?",
@@ -346,6 +389,20 @@ export const POSTS_3B = [
 <p><strong>Kombo katkısı = Kombo fiyatı − Kombodaki ürünlerin toplam maliyeti</strong></p>
 <p>Bu tutarı, ürünlerin ayrı ayrı satıldığındaki katkıyla karşılaştırın. Kombo, ayrı satıştan daha düşük katkı bırakıyorsa satış adedini artırması gerekir. Maliyet hesabı için <a href="@/blog/recete-maliyeti-hesaplama/">reçete maliyeti rehberine</a> bakın.</p>
 
+<h3 id="ornek-hesap">Örnek hesap: kombo gerçekten kazandırıyor mu?</h3>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th></th><th>Fiyat</th><th>Maliyet</th><th>Katkı</th></tr></thead>
+  <tbody>
+    <tr><td>Hamburger</td><td>260 TL</td><td>95 TL</td><td>165 TL</td></tr>
+    <tr><td>Patates</td><td>90 TL</td><td>20 TL</td><td>70 TL</td></tr>
+    <tr><td>İçecek</td><td>70 TL</td><td>20 TL</td><td>50 TL</td></tr>
+    <tr><td>Ayrı ayrı toplam</td><td>420 TL</td><td>135 TL</td><td>285 TL</td></tr>
+    <tr><td><strong>Kombo</strong></td><td><strong>360 TL</strong></td><td><strong>135 TL</strong></td><td><strong>225 TL</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Kombo, üçünü birden zaten alacak misafirde 60 TL kaybettirir. Yalnızca hamburger alacak misafirde ise katkıyı 165 TL'den 225 TL'ye çıkarır, yani 60 TL kazandırır. Bu örnekte denge, kombo alan her iki misafirden en az birinin normalde yalnızca ana ürünü alacak olmasıdır. Kasa kayıtlarından "yalnız hamburger" oranınıza bakmadan indirim oranı belirlemeyin.</p>
+<p class="qb-note">Tutarlar yöntemi göstermek içindir, KDV hariç düşünülmüştür.</p>
+
 <h2 id="gosterim">3. Menüde net gösterin</h2>
 <ul>
   <li>Kombonun içinde ne olduğunu tek satırda yazın.</li>
@@ -368,13 +425,14 @@ export const POSTS_3B = [
       { q: "Kombo fiyatı nasıl belirlenir?", a: "Ürünlerin ayrı ayrı toplamından düşük, ama toplam maliyeti rahatça karşılayacak şekilde. Kombo katkısını ayrı satıştaki katkıyla karşılaştırın." },
       { q: "Hangi ürünler komboya konmalı?", a: "Misafirlerin zaten birlikte tercih ettiği ve işletme için kârlı olan ürünler. Mutfağı yoğun saatte zorlayan ürünlerden kaçının." },
       { q: "Kampanya süresi geçince ne olur?", a: "Menüde kalırsa misafirle tartışmaya yol açabilir. Bitiş tarihini önceden belirleyip kampanyayı zamanında kapatmak gerekir." },
-      { q: "QR Menu Official kampanyaları otomatik başlatır mı?", a: "Kampanyalar panelden açılıp kapatılır. Belirli saatlerde kendiliğinden devreye giren bir zamanlama özelliği varmış gibi planlamayın." }
+      { q: "QR Menu Official kampanyaları otomatik başlatır mı?", a: "Kampanyalar panelden açılıp kapatılır. Belirli saatlerde kendiliğinden devreye giren bir zamanlama özelliği varmış gibi planlamayın." },
+      { q: "Kombo indirimi yüzde kaç olmalı?", a: "Sabit bir oran yoktur. Kombo katkısını, misafirin kombo olmasaydı vereceği siparişin katkısıyla karşılaştırın; fark sıfırın altındaysa indirim fazladır." }
     ],
     sources: [
       { label: "QR Menu Official — Restoran Menü modül sayfası", url: "https://qrmenuofficial.com/moduller/restoran-menu/" },
       { label: "T.C. Ticaret Bakanlığı — Fiyat etiketinde yeni dönem başlıyor", url: "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yeni-donem-basliyor" }
     ],
-    related: ["restoranda-ek-satis", "recete-maliyeti-hesaplama", "menu-fiyatlandirma"],
+    related: ["restoranda-ek-satis", "gunun-menusu-hazirlama", "menu-fiyatlandirma"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Menü Mühendisliği modülü", path: "moduller/menu-muhendisligi/" },

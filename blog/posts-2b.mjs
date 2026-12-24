@@ -10,6 +10,7 @@ export const POSTS_2B = [
     slug: "restoran-menude-alerjen-bilgisi",
     category: "mevzuat",
     date: "2026-11-10",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Restoran Menüsünde Alerjen Bilgisi: Neden Önemli, Nasıl Gösterilir?",
     seoTitle: "Menüde Alerjen Bilgisi Nasıl Gösterilir? Restoran Rehberi",
@@ -30,7 +31,8 @@ export const POSTS_2B = [
 
 <h2 id="mevzuat">Mevzuat ne diyor?</h2>
 <p>Türkiye'de gıda bilgilerinin tüketiciye sunulması, Türk Gıda Kodeksi kapsamındaki etiketleme ve tüketiciyi bilgilendirme yönetmeliğiyle düzenlenir. Bu düzenleme alerjen bilgisini önemli bilgiler arasında sayar ve ambalajsız sunulan gıdalar için de tüketicinin bilgilendirilmesini öngörür. Avrupa Birliği'nde aynı konu 1169/2011 sayılı tüketiciyi gıda konusunda bilgilendirme tüzüğüyle düzenlenir ve 14 alerjen grubunu listeler.</p>
-<p>Ayrıntılar ve işletmenize düşen somut yükümlülük zaman içinde değişebileceği için, güncel metni resmî kaynaklardan kontrol etmenizi öneririz.</p>
+<p>2026'da buna yeni bir halka eklendi: yönetmelik kılavuzunun 13 Mart 2026 güncellemesiyle toplu tüketim yerlerinde <strong>içerik ve enerji (kalori) bilgisi</strong> sunmak da zorunlu hale geldi. Ulusal zincirler 1 Temmuz 2026'dan beri kapsamda; aynı ilde üç ve üzeri şubesi olan işletmeler ile diğer işletmelerin içerik bilgisi için son tarih 31 Aralık 2026, tek şubeli işletmelerin kalori bilgisi için 31 Aralık 2027. Ayrıntılı takvim <a href="@/blog/menude-kalori-icerik-bilgisi-zorunlulugu/">içerik ve kalori bilgisi yazısında</a>.</p>
+<p>İşletmenize düşen somut yükümlülük değişebileceği için güncel metni resmî kaynaklardan kontrol etmenizi öneririz.</p>
 
 <h2 id="14-alerjen">14 temel alerjen grubu</h2>
 <p>AB tüzüğünün ekinde sayılan ve Türk mevzuatında da esas alınan alerjen grupları şunlardır:</p>
@@ -74,6 +76,15 @@ export const POSTS_2B = [
 <p>Basılı menüde alerjen bilgisini her ürünün altına sığdırmak zordur. Dijital menüde ürün detayında alerjenler simgeleriyle gösterilebilir; misafir de istemediği alerjeni seçip o alerjeni içeren ürünleri listeden çıkarabilir.</p>
 <p>QR Menu Official'da alerjen tanımları ve <a href="@/moduller/akilli-filtreleme/">Akıllı Filtreleme</a> Temel paketten itibaren vardır. Filtre, yalnızca ürünlere girdiğiniz alerjen bilgisine dayanır; sistem bir ürünün içeriğini kendisi tahmin etmez. Misafir menüde "glutensiz" ya da "sütsüz" gibi bir arama yaptığında da, o alerjen tanımlıysa onu içermeyen ürünler listelenir.</p>
 
+<h2 id="tablo">Mutfakta kullanabileceğiniz tek sayfalık tablo</h2>
+<p>Bilgiyi menüye girmeden önce tek bir tabloda toplayın. Satırlara ürünleri, sütunlara 14 alerjeni yazın ve üç işaret kullanın:</p>
+<ul>
+  <li><strong>V</strong>: üründe var.</li>
+  <li><strong>İ</strong>: iz riski var (ortak fritöz, tezgâh, bıçak).</li>
+  <li><strong>Boş</strong>: yok ve reçeteden doğrulandı.</li>
+</ul>
+<p>Tablonun altına tarih ve dolduran kişinin adını ekleyin. Tedarikçi değiştiğinde yalnızca o malzemenin geçtiği satırları yeniden kontrol edersiniz. Servis ekibi de "bunda fındık var mı?" sorusunda mutfağa değil bu sayfaya bakar.</p>
+
 <h2 id="garson">Garsonun rolü</h2>
 <p>Yazılı bilgi garsonun yerini tutmaz. Alerjisini söyleyen misafiri mutfağa bildirmek, emin olunmayan bir soruda "kontrol edip geliyorum" demek ve tahminle cevap vermemek, ekibin her üyesinin bilmesi gereken kurallardır.</p>
 
@@ -91,10 +102,11 @@ export const POSTS_2B = [
     ],
     sources: [
       { label: "EUR-Lex — (AB) 1169/2011 sayılı tüketiciyi gıda konusunda bilgilendirme tüzüğü", url: "https://eur-lex.europa.eu/eli/reg/2011/1169/oj" },
+      { label: "TOBB/Kırıkkale TSO — Etiketleme mevzuatı düzenlemeleri (15.04.2026)", url: "https://www.kirikkaletso.org.tr/ktso/dosyalar/g%C4%B1da%20etiketi%20mevzuat%C4%B1.pdf" },
       { label: "T.C. Tarım ve Orman Bakanlığı", url: "https://www.tarimorman.gov.tr/" },
       { label: "Mevzuat Bilgi Sistemi", url: "https://www.mevzuat.gov.tr/" }
     ],
-    related: ["turist-icin-cok-dilli-menu", "dijital-menu-nasil-hazirlanir", "karekod-fiyat-listesi-yonetmeligi"],
+    related: ["menude-kalori-icerik-bilgisi-zorunlulugu", "turist-icin-cok-dilli-menu", "karekod-fiyat-listesi-yonetmeligi"],
     products: [
       { label: "Akıllı Filtreleme modülü", path: "moduller/akilli-filtreleme/" },
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
@@ -252,6 +264,7 @@ export const POSTS_2B = [
     slug: "restoran-menu-tasarimi",
     category: "qr-menu",
     date: "2026-11-07",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Restoran Menü Tasarımı: Telefonda Okunan ve Seçimi Kolaylaştıran Menü İçin İlkeler",
     seoTitle: "Restoran Menü Tasarımı: Mobil Menü İçin 10 İlke",
@@ -290,6 +303,10 @@ export const POSTS_2B = [
 <h3 id="ilke-10">10. Hızlı açılsın</h3>
 <p>Misafir menüyü masada, çoğu zaman mobil veriyle açar. Büyük ve sıkıştırılmamış görseller menünün geç açılmasına yol açar. Fotoğrafları web için küçültmek ve modern biçimlerde (ör. WebP) sunmak, açılış süresini kısaltır.</p>
 
+<h2 id="iskelet">Boş sayfadan başlamayın</h2>
+<p>İlkeleri uygulamanın en kısa yolu, işletme tipinize yakın bir iskeletten başlamaktır. Kahveci, kahvaltı kafesi, tatlıcı ve çalışma kafesi için kategori ve ürün sayılarıyla hazır planları <a href="@/blog/kafe-menusu-ornekleri/">kafe menüsü örneklerinde</a>, bitmiş dijital menüleri karşılaştırmak için puan tablosunu <a href="@/blog/qr-menu-ornekleri/">QR menü örneklerinde</a> bulabilirsiniz.</p>
+<p>2026 sonunda başlayan içerik bilgisi yükümlülüğü tasarımı da etkiliyor: açıklama satırına en az bir satır içerik ve alerjen simgesi için yer ayırın, kartı buna göre ölçülendirin.</p>
+
 <h2 id="hatalar">Sık yapılan hatalar</h2>
 <ul>
   <li>Basılı menünün fotoğrafını ya da PDF'ini dijital menü olarak kullanmak.</li>
@@ -319,7 +336,7 @@ export const POSTS_2B = [
       { label: "web.dev — Görselleri optimize etme", url: "https://web.dev/learn/images" },
       { label: "QR Menu Official — Restoran Menü modül sayfası", url: "https://qrmenuofficial.com/moduller/restoran-menu/" }
     ],
-    related: ["dijital-menu-nasil-hazirlanir", "menu-muhendisligi-nedir", "qr-menu-fiyatlari"],
+    related: ["kafe-menusu-ornekleri", "qr-menu-ornekleri", "menu-muhendisligi-nedir"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Akıllı Filtreleme modülü", path: "moduller/akilli-filtreleme/" },

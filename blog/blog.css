@@ -148,7 +148,8 @@ body.qb-page {
 }
 
 .qb-article__layout { display: grid; gap: 28px; margin-top: clamp(36px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1024px) { .qb-article__layout { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); } }
+/* İçindekiler sütunu yoksa metin tek sütunda kalır (280px'lik alana sıkışmaz) */
+@media (min-width: 1024px) { .qb-article__layout:has(> .qb-toc) { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 96px); } }
 
 .qb-toc details { background: var(--qb-paper); border: 1px solid var(--qb-line); border-radius: 20px; padding: 4px 20px; }
 .qb-toc summary { cursor: pointer; padding: 12px 0; font-weight: 800; color: var(--qb-green-dark); list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
@@ -166,8 +167,9 @@ body.qb-page {
 .qb-prose > * + * { margin-top: 18px; }
 .qb-prose h2 { margin-top: 52px; font-weight: 800; font-size: clamp(23px, 2.4vw, 30px); line-height: 1.25; letter-spacing: -.015em; color: var(--qb-green-dark); scroll-margin-top: calc(var(--qrmo-gh-h, 72px) + 24px); }
 .qb-prose h3 { margin-top: 32px; font-weight: 800; font-size: 19.5px; line-height: 1.3; color: var(--qb-green-dark); scroll-margin-top: calc(var(--qrmo-gh-h, 72px) + 24px); }
-.qb-prose p, .qb-prose li { color: var(--qb-text); }
+.qb-prose p, .qb-prose li { color: var(--qb-text); overflow-wrap: anywhere; } /* uzun adresler (wa.me/…) mobilde taşmasın */
 .qb-prose ul, .qb-prose ol { padding-left: 22px; display: grid; gap: 8px; }
+.qb-prose blockquote { margin-inline: 0; padding: 16px 20px; border-radius: 14px; background: rgba(36, 73, 58, .07); }
 .qb-prose li::marker { color: var(--qb-gold-ink); font-weight: 700; }
 .qb-prose strong { color: var(--qb-green-dark); }
 .qb-prose a { color: var(--qb-green-dark); font-weight: 700; }

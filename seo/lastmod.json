@@ -1,0 +1,102 @@
+{
+ "": {
+  "hash": "1eeab696c2ae",
+  "date": "2026-12-01"
+ },
+ "canli-menu/": {
+  "hash": "796607abfadd",
+  "date": "2026-12-01"
+ },
+ "cerez-politikasi/": {
+  "hash": "f9806f9dda47",
+  "date": "2026-11-15"
+ },
+ "fast-food-icin-qr-menu/": {
+  "hash": "8b2433148759",
+  "date": "2026-12-24"
+ },
+ "gizlilik/": {
+  "hash": "06862a44f55c",
+  "date": "2026-11-16"
+ },
+ "iletisim/": {
+  "hash": "078f4a2260b3",
+  "date": "2026-12-01"
+ },
+ "kafe-icin-qr-menu/": {
+  "hash": "ec0612a84f13",
+  "date": "2026-12-24"
+ },
+ "kullanim-sartlari/": {
+  "hash": "fdf6ead18f5a",
+  "date": "2026-11-08"
+ },
+ "moduller/": {
+  "hash": "139a4d4b3d42",
+  "date": "2026-12-24"
+ },
+ "moduller/akilli-filtreleme/": {
+  "hash": "d985157e5ed8",
+  "date": "2026-12-01"
+ },
+ "moduller/coklu-dil/": {
+  "hash": "8db3d66ec58b",
+  "date": "2026-12-01"
+ },
+ "moduller/masa-oturum-guvenligi/": {
+  "hash": "792c5be1f095",
+  "date": "2026-12-24"
+ },
+ "moduller/menu-asistani/": {
+  "hash": "08d4934e8fcc",
+  "date": "2026-12-24"
+ },
+ "moduller/menu-muhendisligi/": {
+  "hash": "bc01bac3b291",
+  "date": "2026-12-24"
+ },
+ "moduller/qr-analytics/": {
+  "hash": "056ae63df9ca",
+  "date": "2026-12-24"
+ },
+ "moduller/qr-masa/": {
+  "hash": "04426deb300f",
+  "date": "2026-12-01"
+ },
+ "moduller/restoran-menu/": {
+  "hash": "4181fb496192",
+  "date": "2026-12-01"
+ },
+ "moduller/servis-paneli/": {
+  "hash": "45c71b29ffb5",
+  "date": "2026-12-24"
+ },
+ "moduller/whatsapp-paket-siparis/": {
+  "hash": "5cbad54b1335",
+  "date": "2026-12-24"
+ },
+ "moduller/yorum-geri-bildirim/": {
+  "hash": "309eb9914b46",
+  "date": "2026-12-24"
+ },
+ "paketler/": {
+  "hash": "2e0884d22ce3",
+  "date": "2026-12-24"
+ },
+ "pastane-icin-qr-menu/": {
+  "hash": "99849467bef4",
+  "date": "2026-12-24"
+ },
+ "qr-menu-olustur/": {
+  "hash": "6dc6206b91ae",
+  "date": "2026-12-24"
+ },
+ "restoran-icin-qr-menu/": {
+  "hash": "5254ae6f44b1",
+  "date": "2026-12-24"
+ },
+ "sss/": {
+  "hash": "9221c9144303",
+  "date": "2026-12-24"
+ }
+}

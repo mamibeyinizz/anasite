@@ -2,7 +2,7 @@
 /* =========================================================
    BLOG KAPAK GÖRSELLERİ — özgün, marka renkleriyle çizilmiş SVG sahneler.
    Lisans: QR Menu Official'a ait özgün çalışma (üçüncü taraf görsel yok).
-   Kullanım: node blog/covers.mjs  (Playwright + ImageMagick gerekir)
+   Kullanım: node blog/covers.mjs [slug …]  (Playwright + ImageMagick gerekir)
    Çıktı: assets/blog/<slug>-1200.webp, <slug>-720.webp, <slug>-og.jpg (Open Graph)
 ========================================================= */
 import fs from "fs";
@@ -37,6 +37,8 @@ function qr(x, y, s, n = 21, seed = 7, fg = G) {
 const phone = (x, y, w, h, inner) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="38" fill="#0A1F18" stroke="${AU}" stroke-opacity=".55" stroke-width="2"/><rect x="${x + 12}" y="${y + 12}" width="${w - 24}" height="${h - 24}" rx="28" fill="${CR}"/><rect x="${x + w / 2 - 34}" y="${y + 22}" width="68" height="8" rx="4" fill="#0A1F18" fill-opacity=".8"/>${inner}</g>`;
 const card = (x, y, w, h, fill = "#FFFDF8") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/>`;
 const bar = (x, y, w, o = 1, c = G) => `<rect x="${x}" y="${y}" width="${w}" height="10" rx="5" fill="${c}" fill-opacity="${o}"/>`;
+
+const label = (x, y, t, size, fill) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="800" font-size="${size}" fill="${fill}">${t}</text>`;
 
 const SCENES = {
   "qr-menu-nedir": frame(`
@@ -210,7 +212,122 @@ const SCENES = {
       <g transform="translate(20 0)"><path d="M0 70 a100 70 0 0 1 200 0z" fill="${AU}"/><rect y="70" width="200" height="22" rx="6" fill="${G3}"/><rect y="92" width="200" height="16" rx="6" fill="${AU2}"/><path d="M0 108 h200 v20 a20 20 0 0 1 -20 20 h-160 a20 20 0 0 1 -20 -20z" fill="${AU}"/></g>
       <g transform="translate(250 30)"><path d="M0 0 h90 l-14 120 h-62z" fill="#B4473A"/>${[0, 1, 2, 3].map((k) => `<rect x="${10 + k * 18}" y="-30" width="10" height="40" rx="3" fill="${AU2}"/>`).join("")}</g>
       <g transform="translate(380 10)"><rect width="90" height="140" rx="14" fill="${CR}"/><rect x="30" y="-24" width="10" height="40" rx="4" fill="${G3}"/><rect y="40" width="90" height="40" fill="${AU}"/></g></g>
-    <g transform="translate(800 140)"><circle cx="120" cy="120" r="120" fill="${AU}"/><text x="120" y="110" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="800" font-size="34" fill="${G}">KOMBO</text><text x="120" y="160" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="800" font-size="40" fill="${G}">₺</text></g>`)
+    <g transform="translate(800 140)"><circle cx="120" cy="120" r="120" fill="${AU}"/><text x="120" y="110" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="800" font-size="34" fill="${G}">KOMBO</text><text x="120" y="160" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="800" font-size="40" fill="${G}">₺</text></g>`),
+
+  /* ---------- 4. paket (26–45) ---------- */
+  "menude-kalori-icerik-bilgisi-zorunlulugu": frame(`
+    <g transform="translate(130 110)"><rect width="430" height="420" rx="22" fill="${CR}"/><rect x="24" y="24" width="382" height="150" rx="16" fill="${AU}" fill-opacity=".55"/><ellipse cx="215" cy="102" rx="96" ry="46" fill="${G3}"/><ellipse cx="215" cy="94" rx="70" ry="30" fill="${AU2}"/>
+      ${bar(30, 206, 220, 0.85)}${[0, 1, 2].map((i) => bar(30, 236 + i * 26, [300, 260, 180][i], 0.35)).join("")}
+      <rect x="30" y="330" width="170" height="56" rx="28" fill="${G}"/>${label(115, 367, "590 kcal", 24, CR)}<rect x="214" y="330" width="176" height="56" rx="28" fill="${G}" fill-opacity=".12"/>${label(302, 367, "İçerik", 24, G)}</g>
+    <g transform="translate(700 150)"><rect width="360" height="340" rx="24" fill="#FFFDF8"/><rect width="360" height="86" rx="24" fill="${AU}"/><rect y="56" width="360" height="30" fill="${AU}"/>${label(180, 58, "ARALIK 2026", 30, G)}${label(180, 230, "31", 130, G)}${bar(90, 286, 180, 0.3)}</g>`),
+
+  "servis-ucreti-kuver-yasagi": frame(`
+    <g transform="translate(190 70)"><path d="M0 0 h380 v470 l-32 -22 -32 22 -32 -22 -32 22 -32 -22 -32 22 -32 -22 -32 22 -32 -22 -32 22 -30 -22 -30 22z" fill="${CR}"/>
+      ${label(190, 66, "HESAP", 30, G)}${[0, 1, 2].map((i) => `${bar(36, 112 + i * 44, [170, 200, 140][i], 0.7)}${bar(290, 112 + i * 44, 54, 0.5)}`).join("")}
+      <rect x="24" y="250" width="332" height="58" rx="14" fill="#B4473A" fill-opacity=".14"/><text x="42" y="288" font-family="Manrope,sans-serif" font-weight="800" font-size="24" fill="#B4473A">Servis ücreti</text><path d="M34 280 H346" stroke="#B4473A" stroke-width="6" stroke-linecap="round"/>
+      ${bar(36, 346, 110, 0.9)}${bar(270, 346, 76, 0.9, AU)}</g>
+    <g transform="translate(860 300)"><circle r="130" fill="#0A1F18" stroke="${AU2}" stroke-width="20"/><path d="M-92 -92 L92 92" stroke="${AU2}" stroke-width="20"/><rect x="-104" y="-42" width="208" height="84" rx="22" fill="${CR}"/><text x="0" y="22" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="62" fill="#B4473A">+ %10</text></g>`),
+
+  "e-adisyon-nedir": frame(`
+    <g transform="translate(130 110)"><rect width="520" height="410" rx="28" fill="#0A1F18" stroke="${AU}" stroke-opacity=".5" stroke-width="2"/><rect x="18" y="18" width="484" height="374" rx="16" fill="${CR}"/>
+      <text x="46" y="70" font-family="Manrope,sans-serif" font-weight="800" font-size="30" fill="${G}">Masa 7</text><rect x="360" y="42" width="116" height="38" rx="19" fill="${AU}"/>${label(418, 68, "Açık", 20, G)}
+      ${[0, 1, 2, 3].map((i) => `<rect x="46" y="${104 + i * 56}" width="34" height="34" rx="9" fill="${G}" fill-opacity=".12"/>${label(63, 128 + i * 56, String([2, 1, 3, 1][i]), 18, G)}${bar(100, 116 + i * 56, [190, 150, 210, 130][i], 0.65)}${bar(410, 116 + i * 56, 60, 0.4)}`).join("")}
+      <rect x="46" y="336" width="430" height="38" rx="12" fill="${G}"/>${bar(66, 350, 90, 0.8, CR)}${bar(390, 350, 66, 1, AU2)}</g>
+    <path d="M690 315 h70" stroke="${AU2}" stroke-width="5" stroke-linecap="round"/><path d="M752 299 l18 16 -18 16" stroke="${AU2}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(810 160)"><path d="M0 24 a24 24 0 0 1 24 -24 h150 l76 76 v210 a24 24 0 0 1 -24 24 h-202 a24 24 0 0 1 -24 -24z" fill="#FFFDF8"/><path d="M174 0 v52 a24 24 0 0 0 24 24 h52z" fill="${AU}" fill-opacity=".6"/><text x="125" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="92" fill="${G}">e</text>${bar(54, 226, 142, 0.35)}${bar(80, 250, 90, 0.35)}</g>`),
+
+  "kafe-acmak-icin-gerekli-belgeler": frame(`
+    <g transform="translate(120 130)"><rect y="90" width="460" height="300" rx="14" fill="${CR}"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${i * 76.67} 50 h76.67 v70 a38.3 34 0 0 1 -76.67 0z" fill="${i % 2 ? CR : AU}"/>`).join("")}<rect x="120" y="0" width="220" height="50" rx="12" fill="${G3}" stroke="${AU}" stroke-width="3"/>${label(230, 35, "KAFE", 28, AU2)}
+      <rect x="40" y="190" width="220" height="140" rx="10" fill="${G3}" fill-opacity=".3"/><rect x="300" y="190" width="110" height="200" rx="10" fill="${G3}"/><circle cx="390" cy="296" r="6" fill="${AU2}"/></g>
+    <g transform="translate(690 110)"><rect width="360" height="420" rx="22" fill="#FFFDF8"/>${label(180, 62, "BELGELER", 26, G)}${[0, 1, 2, 3, 4].map((i) => `<rect x="36" y="${100 + i * 60}" width="36" height="36" rx="10" fill="${i < 3 ? G3 : "none"}" stroke="${G3}" stroke-width="3"/>${i < 3 ? `<path d="M${45} ${118 + i * 60} l8 9 14 -17" stroke="${AU2}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${bar(94, 113 + i * 60, [200, 170, 220, 150, 190][i], 0.6)}`).join("")}</g>`),
+
+  "whatsapp-paket-siparis": frame(`
+    ${phone(170, 60, 310, 520, `<rect x="182" y="72" width="286" height="66" rx="28" fill="${G3}"/>${bar(230, 104, 110, 0.9, CR)}<circle cx="212" cy="108" r="14" fill="${AU2}"/>
+      <path d="M212 170 h230 a18 18 0 0 1 18 18 v180 a18 18 0 0 1 -18 18 h-230 a18 18 0 0 1 -18 -18 v-180 a18 18 0 0 1 18 -18z" fill="#DDEBDA"/>${[0, 1, 2, 3, 4].map((i) => bar(214, 196 + i * 34, [150, 180, 120, 200, 90][i], i === 4 ? 0.85 : 0.5)).join("")}
+      <path d="M212 410 h110 a18 18 0 0 1 18 18 v34 a18 18 0 0 1 -18 18 h-110 a18 18 0 0 1 -18 -18 v-34 a18 18 0 0 1 18 -18z" fill="#fff"/>${bar(214, 440, 90, 0.5)}<circle cx="430" cy="528" r="24" fill="${G3}"/><path d="M421 517 l22 11 -22 11 4 -11z" fill="${AU2}"/>`)}
+    <g transform="translate(680 170)"><path d="M20 90 h300 l24 260 h-348z" fill="${AU}"/><path d="M100 120 v-60 a70 60 0 0 1 140 0 v60" stroke="${AU2}" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="92" y="180" width="156" height="104" rx="18" fill="${G}"/>${label(170, 246, "PAKET", 32, CR)}</g>`),
+
+  "paket-servis-komisyon-hesaplama": frame(`
+    <g transform="translate(150 140)"><path d="M10 80 h270 l22 270 h-314z" fill="${AU}"/><path d="M80 110 v-50 a65 55 0 0 1 130 0 v50" stroke="${AU2}" stroke-width="13" fill="none" stroke-linecap="round"/>${label(145, 250, "500 TL", 46, G)}</g>
+    <g transform="translate(560 130)">${[["Komisyon", 0.2, "#B4473A"], ["Taşıma", 0.12, AU2], ["Ambalaj", 0.08, AU], ["Malzeme", 0.3, G3], ["Kalan", 0.33, CR]].map(([t, w, c], i) => `<g transform="translate(0 ${i * 78})"><text x="0" y="36" font-family="Manrope,sans-serif" font-weight="700" font-size="24" fill="${CR}">${t}</text><rect x="160" y="8" width="${w * 1100}" height="42" rx="12" fill="${c}"/></g>`).join("")}</g>`),
+
+  "masa-devir-hizi-hesaplama": frame(`
+    <g transform="translate(330 315)"><circle r="190" fill="none" stroke="${AU}" stroke-opacity=".25" stroke-width="22"/><path d="M0 -190 A190 190 0 1 1 -164 -95" fill="none" stroke="${AU2}" stroke-width="22" stroke-linecap="round"/><path d="M-200 -108 l40 -16 8 44z" fill="${AU2}"/>
+      <circle r="92" fill="${CR}"/><circle r="66" fill="${G3}" fill-opacity=".15"/>${[0, 90, 180, 270].map((a) => `<rect x="-26" y="-140" width="52" height="34" rx="12" fill="${G3}" transform="rotate(${a})"/>`).join("")}${label(0, 14, "2,4", 48, G)}</g>
+    <g transform="translate(860 300)"><circle r="150" fill="${CR}"/><circle r="122" fill="none" stroke="${G}" stroke-opacity=".18" stroke-width="10"/><rect x="-16" y="-196" width="32" height="40" rx="8" fill="${AU}"/><path d="M0 0 V-86" stroke="${G}" stroke-width="12" stroke-linecap="round"/><path d="M0 0 L58 34" stroke="${AU}" stroke-width="12" stroke-linecap="round"/><circle r="14" fill="${G}"/></g>`),
+
+  "food-cost-orani-kac-olmali": frame(`
+    ${[["Teorik", "%28", 0.56, G3, CR], ["Gerçek", "%31", 0.72, AU, G]].map(([t, v, h, c, ink], i) => `<g transform="translate(${190 + i * 260} 110)"><rect width="200" height="410" rx="24" fill="${CR}" fill-opacity=".08"/><rect y="${410 - 410 * h}" width="200" height="${410 * h}" rx="24" fill="${c}"/>${label(100, 370, t, 26, ink)}${label(100, 410 - 410 * h + 62, v, 46, ink)}</g>`).join("")}
+    <path d="M420 291 H 760" stroke="${AU2}" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M700 225 H 760" stroke="${AU2}" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+    <g transform="translate(900 258)"><circle r="104" fill="${CR}"/>${label(0, 10, "3,4", 56, G)}${label(0, 46, "puan", 24, G)}</g><path d="M770 226 v64" stroke="${AU2}" stroke-width="8" stroke-linecap="round"/>`),
+
+  "restoran-basabas-noktasi-hesaplama": frame(`
+    <g transform="translate(230 90)"><rect width="740" height="450" rx="24" fill="${CR}" fill-opacity=".06" stroke="${AU}" stroke-opacity=".35"/>
+      <path d="M50 400 H700 M50 400 V40" stroke="${CR}" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 280 L690 150" stroke="#D98B7F" stroke-width="8" stroke-linecap="round"/><path d="M50 400 L690 60" stroke="${AU2}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="415" cy="206" r="20" fill="${CR}" stroke="${G}" stroke-width="6"/><path d="M415 232 V400" stroke="${CR}" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+      <rect x="300" y="100" width="230" height="58" rx="29" fill="${CR}"/>${label(415, 138, "Başabaş", 28, G)}</g>`),
+
+  "restoranda-fire-azaltma": frame(`
+    <g transform="translate(130 110)">${[0, 1].map((r) => `<rect x="0" y="${190 + r * 210}" width="500" height="16" rx="8" fill="${CR}" fill-opacity=".45"/>${[0, 1, 2].map((c) => `<g transform="translate(${20 + c * 164} ${50 + r * 210})"><rect width="132" height="140" rx="16" fill="${[AU, G3, CR][(c + r) % 3]}"/><rect x="18" y="52" width="96" height="46" rx="8" fill="#FFFDF8"/>${bar(28, 66, 56, 0.75)}<rect x="28" y="82" width="40" height="7" rx="3.5" fill="${G}" fill-opacity=".35"/><rect x="-4" y="-10" width="140" height="22" rx="11" fill="${AU2}"/></g>`).join("")}`).join("")}</g>
+    <g transform="translate(720 150)">${[0, 1, 2, 3].map((i) => `<rect x="${i * 90}" y="${i * 70}" width="60" height="${320 - i * 70}" rx="12" fill="${i === 3 ? AU2 : G3}"/>`).join("")}<path d="M20 -20 L300 180" stroke="${AU2}" stroke-width="7" stroke-linecap="round"/><path d="M300 180 l-32 -6 m32 6 l-8 -31" stroke="${AU2}" stroke-width="7" stroke-linecap="round"/></g>`),
+
+  "kafe-menusu-ornekleri": frame(`
+    <g transform="translate(130 210)"><path d="M0 60 h250 v90 a110 110 0 0 1 -110 110 h-30 a110 110 0 0 1 -110 -110z" fill="${CR}"/><path d="M250 90 h34 a48 48 0 0 1 0 96 h-40" stroke="${CR}" stroke-width="22" fill="none"/><ellipse cx="125" cy="62" rx="125" ry="26" fill="${G3}"/><ellipse cx="125" cy="62" rx="98" ry="17" fill="${AU}"/>
+      ${[60, 125, 190].map((x) => `<path d="M${x} 8 q-18 -28 0 -56 t0 -56" stroke="${AU2}" stroke-opacity=".7" stroke-width="8" fill="none" stroke-linecap="round"/>`).join("")}</g>
+    <g transform="translate(580 90)"><rect width="480" height="450" rx="22" fill="#FFFDF8"/>${label(240, 58, "MENÜ", 30, G)}
+      ${["Kahve", "Kahvaltı", "Tatlı", "Soğuk"].map((t, i) => `<g transform="translate(${30 + (i % 2) * 220} ${90 + Math.floor(i / 2) * 174})"><rect width="200" height="156" rx="16" fill="${i === 0 ? AU : G}" fill-opacity="${i === 0 ? 0.55 : 0.08}"/><text x="20" y="42" font-family="Manrope,sans-serif" font-weight="800" font-size="24" fill="${G}">${t}</text>${[0, 1, 2].map((k) => `${bar(20, 64 + k * 28, [96, 110, 80][k], 0.5)}${bar(146, 64 + k * 28, 34, 0.35)}`).join("")}</g>`).join("")}</g>`),
+
+  "masa-qr-kodu-baski-rehberi": frame(`
+    <g transform="translate(330 90)"><rect width="380" height="430" rx="24" fill="${CR}"/><rect x="50" y="40" width="280" height="280" rx="10" fill="#fff"/>${qr(82, 72, 216, 25, 91)}<rect x="50" y="40" width="280" height="280" rx="10" fill="none" stroke="${AU}" stroke-width="4" stroke-dasharray="10 10"/>${label(190, 384, "MASA 5", 34, G)}</g>
+    <g transform="translate(250 130)"><rect width="46" height="280" rx="8" fill="${AU}"/>${Array.from({ length: 14 }, (_, i) => `<rect x="0" y="${10 + i * 20}" width="${i % 2 ? 14 : 24}" height="4" fill="${G}"/>`).join("")}</g>
+    <g transform="translate(800 200)"><rect width="250" height="76" rx="38" fill="${AU2}"/>${label(125, 50, "3–4 cm", 34, G)}<g transform="translate(0 110)">${["Mat yüzey", "Boş kenar", "Koyu kod"].map((t, i) => `<text x="0" y="${30 + i * 50}" font-family="Manrope,sans-serif" font-weight="700" font-size="28" fill="${CR}">${t}</text>`).join("")}</g></g>`),
+
+  "qr-menu-ornekleri": frame(`
+    ${[0, 1, 2].map((i) => phone(150 + i * 310, [110, 60, 110][i], 270, [430, 500, 430][i], (() => { const x = 176 + i * 310, y = [156, 106, 156][i];
+      if (i === 0) return `${bar(x, y, 120, 0.85)}${[0, 1, 2, 3].map((k) => `${card(x, y + 34 + k * 82, 218, 68)}${bar(x + 16, y + 54 + k * 82, 110, 0.6)}${bar(x + 16, y + 76 + k * 82, 70, 0.3)}${bar(x + 164, y + 62 + k * 82, 38, 0.6, AU)}`).join("")}`;
+      if (i === 1) return `<rect x="${x}" y="${y}" width="218" height="150" rx="18" fill="${AU}"/><ellipse cx="${x + 109}" cy="${y + 78}" rx="66" ry="34" fill="${G3}"/>${[0, 1, 2].map((k) => `<rect x="${x + k * 75}" y="${y + 166}" width="68" height="30" rx="15" fill="${k ? "#fff" : G}"/>`).join("")}${[0, 1].map((k) => `${card(x, y + 212 + k * 98, 218, 86)}<rect x="${x + 10}" y="${y + 222 + k * 98}" width="66" height="66" rx="12" fill="${AU}" fill-opacity="${0.4 + k * 0.3}"/>${bar(x + 90, y + 238 + k * 98, 100, 0.7)}${bar(x + 90, y + 262 + k * 98, 60, 0.35)}`).join("")}`;
+      return [0, 1, 2, 3].map((k) => `${card(x + (k % 2) * 113, y + Math.floor(k / 2) * 180, 105, 168)}<rect x="${x + 8 + (k % 2) * 113}" y="${y + 8 + Math.floor(k / 2) * 180}" width="89" height="92" rx="12" fill="${k % 3 ? G3 : AU}" fill-opacity=".7"/>${bar(x + 12 + (k % 2) * 113, y + 116 + Math.floor(k / 2) * 180, 74, 0.65)}${bar(x + 12 + (k % 2) * 113, y + 138 + Math.floor(k / 2) * 180, 44, 0.35)}`).join("");
+    })())).join("")}`),
+
+  "otel-qr-menu": frame(`
+    <g transform="translate(150 70)"><rect width="270" height="500" rx="14" fill="${G3}" stroke="${AU}" stroke-opacity=".5" stroke-width="3"/><rect x="30" y="30" width="210" height="190" rx="10" fill="${CR}" fill-opacity=".08"/><rect x="30" y="250" width="210" height="210" rx="10" fill="${CR}" fill-opacity=".08"/><circle cx="238" cy="262" r="12" fill="${AU2}"/><rect x="85" y="70" width="100" height="56" rx="12" fill="${AU}"/>${label(135, 109, "305", 32, G)}</g>
+    <g transform="translate(480 330)"><rect y="120" width="330" height="22" rx="11" fill="${CR}"/><path d="M40 110 a125 110 0 0 1 250 0z" fill="${AU2}"/><circle cx="165" cy="-8" r="14" fill="${AU2}"/><rect x="60" y="142" width="14" height="90" fill="${CR}" fill-opacity=".5"/><rect x="256" y="142" width="14" height="90" fill="${CR}" fill-opacity=".5"/></g>
+    <g transform="translate(850 130)"><rect width="230" height="330" rx="20" fill="#FFFDF8"/>${qr(35, 35, 160, 23, 37)}${label(115, 250, "Oda servisi", 24, G)}${bar(45, 276, 140, 0.35)}</g>`),
+
+  "wordpress-qr-menu-eklentisi": frame(`
+    <g transform="translate(120 100)"><rect width="620" height="430" rx="22" fill="${CR}"/><rect width="620" height="58" rx="22" fill="${G3}"/><rect y="36" width="620" height="22" fill="${G3}"/>${[0, 1, 2].map((i) => `<circle cx="${34 + i * 28}" cy="30" r="8" fill="${[AU, AU2, CR][i]}"/>`).join("")}<rect x="140" y="16" width="380" height="28" rx="14" fill="${CR}" fill-opacity=".18"/>
+      <rect x="24" y="82" width="140" height="324" rx="14" fill="${G}"/>${[0, 1, 2, 3, 4].map((i) => bar(44, 112 + i * 44, [90, 76, 96, 70, 84][i], i === 1 ? 1 : 0.4, i === 1 ? AU2 : CR)).join("")}
+      ${[0, 1, 2, 3].map((i) => `<g transform="translate(${188 + (i % 2) * 208} ${82 + Math.floor(i / 2) * 168})"><rect width="192" height="150" rx="14" fill="#fff"/><rect x="12" y="12" width="168" height="74" rx="10" fill="${AU}" fill-opacity="${0.3 + i * 0.15}"/>${bar(14, 100, 110, 0.65)}${bar(14, 122, 60, 0.35)}</g>`).join("")}</g>
+    <g transform="translate(830 180)"><path d="M0 40 h80 a34 34 0 1 1 68 0 h82 v82 a34 34 0 1 1 0 68 v80 h-230z" fill="${AU}"/>${qr(44, 86, 130, 21, 13)}</g>`),
+
+  "iftar-menusu-hazirlama-2027": frame(`
+    <g transform="translate(860 200)"><path d="M60 -110 a130 130 0 1 0 70 190 a104 104 0 1 1 -70 -190z" fill="${AU2}"/>${[[150, -60, 1], [190, 20, 0.6], [120, -120, 0.5]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M20 0 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="${CR}"/>`).join("")}</g>
+    <g transform="translate(130 330)"><rect y="120" width="600" height="26" rx="13" fill="${AU}"/><g transform="translate(40 20)"><path d="M0 40 h170 a85 60 0 0 1 -170 0z" fill="${CR}"/><ellipse cx="85" cy="40" rx="85" ry="16" fill="${G3}"/><ellipse cx="85" cy="40" rx="66" ry="10" fill="#C0683F"/></g>
+      <g transform="translate(250 56)"><ellipse cx="70" cy="44" rx="86" ry="20" fill="${CR}"/>${[0, 1, 2, 3].map((i) => `<ellipse cx="${26 + i * 30}" cy="${[34, 26, 28, 36][i]}" rx="20" ry="11" fill="#6B3B1E"/>`).join("")}</g>
+      <g transform="translate(440 -20)"><path d="M10 0 h70 l-10 140 h-50z" fill="${CR}" fill-opacity=".85"/><path d="M14 50 h62 l-6 90 h-50z" fill="${AU}"/></g></g>
+    <g transform="translate(150 90)"><rect width="250" height="190" rx="20" fill="#FFFDF8"/><rect width="250" height="52" rx="20" fill="${G3}"/><rect y="32" width="250" height="20" fill="${G3}"/>${label(125, 37, "ŞUBAT 2027", 22, CR)}${label(125, 146, "8", 92, G)}</g>`),
+
+  "gunun-menusu-hazirlama": frame(`
+    <g transform="translate(130 80)"><rect width="400" height="470" rx="18" fill="${AU}"/><rect x="18" y="18" width="364" height="434" rx="10" fill="#0A1F18"/>${label(200, 78, "GÜNÜN MENÜSÜ", 30, CR)}
+      ${["Mercimek", "İzmir köfte", "Pilav", "Salata"].map((t, i) => `<text x="52" y="${146 + i * 58}" font-family="Manrope,sans-serif" font-weight="700" font-size="26" fill="${CR}" fill-opacity=".88">${t}</text>`).join("")}<rect x="100" y="368" width="200" height="54" rx="27" fill="${AU2}"/>${label(200, 404, "Set menü", 26, G)}</g>
+    <g transform="translate(620 130)"><rect width="440" height="370" rx="22" fill="#FFFDF8"/>${["Pzt", "Sal", "Çar", "Per", "Cum"].map((t, c) => `${label(66 + c * 78, 52, t, 20, G)}${[0, 1, 2, 3].map((r) => `<rect x="${34 + c * 78}" y="${72 + r * 70}" width="64" height="56" rx="12" fill="${r === 1 && c === 2 ? AU : G}" fill-opacity="${r === 1 && c === 2 ? 1 : r % 2 ? 0.08 : 0.16}"/>`).join("")}`).join("")}</g>`),
+
+  "instagram-menu-linki": frame(`
+    ${phone(170, 60, 310, 520, `<circle cx="250" cy="150" r="40" fill="${AU}"/>${bar(310, 132, 110, 0.8)}${bar(310, 156, 76, 0.35)}${bar(206, 214, 200, 0.4)}<rect x="206" y="242" width="238" height="50" rx="14" fill="${G}"/>${label(325, 274, "Menü ve fiyatlar", 20, CR)}
+      ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${206 + (i % 3) * 82}" y="${314 + Math.floor(i / 3) * 104}" width="74" height="94" rx="10" fill="${[AU, G3, AU2, G3, AU, G3][i]}" fill-opacity=".55"/>`).join("")}`)}
+    <path d="M500 268 C 600 210, 640 210, 716 270" stroke="${AU2}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M716 270 l-34 -6 m34 6 l-8 -32" stroke="${AU2}" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(740 170)"><rect width="330" height="320" rx="22" fill="${CR}"/><rect x="24" y="24" width="282" height="44" rx="22" fill="${G}" fill-opacity=".1"/><text x="48" y="54" font-family="Manrope,sans-serif" font-weight="700" font-size="22" fill="${G}">/menu</text>${[0, 1, 2].map((i) => `<rect x="24" y="${88 + i * 72}" width="60" height="58" rx="12" fill="${AU}" fill-opacity="${0.4 + i * 0.2}"/>${bar(100, 100 + i * 72, 130, 0.7)}${bar(100, 122 + i * 72, 80, 0.35)}${bar(260, 110 + i * 72, 44, 0.6, AU)}`).join("")}</g>`),
+
+  "restoran-web-sitesi-seo": frame(`
+    <g transform="translate(130 100)"><rect width="640" height="70" rx="35" fill="${CR}"/><text x="40" y="45" font-family="Manrope,sans-serif" font-weight="700" font-size="26" fill="${G}">kadıköy kahvaltı</text>
+      ${[0, 1, 2].map((i) => `<g transform="translate(0 ${96 + i * 120})"><rect width="640" height="104" rx="18" fill="${i === 0 ? "#FFFDF8" : CR}" fill-opacity="${i === 0 ? 1 : 0.12}"/>${i === 0 ? `<rect width="10" height="104" rx="5" fill="${AU}"/>` : ""}${bar(34, 24, 120, 0.4, i ? CR : G)}<rect x="34" y="46" width="${[380, 320, 350][i]}" height="16" rx="8" fill="${i ? CR : G}" fill-opacity="${i ? 0.5 : 0.9}"/>${bar(34, 76, 460, 0.25, i ? CR : G)}</g>`).join("")}</g>
+    <g transform="translate(920 330)"><circle r="120" fill="${AU}" fill-opacity=".16"/><circle r="104" fill="none" stroke="${AU2}" stroke-width="20"/><path d="M76 76 l84 84" stroke="${AU2}" stroke-width="28" stroke-linecap="round"/>${label(0, 26, "1", 84, CR)}</g>`),
+
+  "olumsuz-yoruma-cevap-ornekleri": frame(`
+    <g transform="translate(140 90)"><path d="M24 0 h520 a24 24 0 0 1 24 24 v150 a24 24 0 0 1 -24 24 h-430 l-50 44 v-44 h-40 a24 24 0 0 1 -24 -24 v-150 a24 24 0 0 1 24 -24z" fill="${CR}"/><circle cx="62" cy="58" r="26" fill="${G3}"/>
+      ${[0, 1, 2, 3, 4].map((k) => `<path transform="translate(${108 + k * 38} 36)" d="M20 0 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="${k < 1 ? AU : G}" fill-opacity="${k < 1 ? 1 : 0.15}"/>`).join("")}${bar(36, 110, 430, 0.45)}${bar(36, 138, 300, 0.45)}</g>
+    <g transform="translate(480 330)"><path d="M24 0 h540 a24 24 0 0 1 24 24 v156 a24 24 0 0 1 -24 24 h-40 v44 l-50 -44 h-450 a24 24 0 0 1 -24 -24 v-156 a24 24 0 0 1 24 -24z" fill="${AU}"/><text x="36" y="54" font-family="Manrope,sans-serif" font-weight="800" font-size="28" fill="${G}">İşletmenin cevabı</text>${bar(36, 84, 480, 0.7)}${bar(36, 112, 420, 0.7)}${bar(36, 140, 260, 0.7)}</g>`)
 };
 
 export function coverSvg(slug) { return SCENES[slug]; }
@@ -221,8 +338,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const [slug, svg] of Object.entries(SCENES)) {
-    await page.setContent(`<html><body style="margin:0">${svg}</body></html>`);
+  /* Metinler sitedeki Manrope ile çizilir (sistemde kurulu olmasa da) */
+  const face = (f) => fs.readFileSync(path.resolve(here, "../assets/fonts", f)).toString("base64");
+  const fonts = fs.readdirSync(path.resolve(here, "../assets/fonts")).filter((f) => /^manrope.*\.woff2$/i.test(f))
+    .map((f) => `@font-face{font-family:Manrope;font-weight:200 800;src:url(data:font/woff2;base64,${face(f)}) format("woff2");${/ext/.test(f) ? "unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0;" : "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;"}}`).join("");
+  const only = process.argv.slice(2); /* node blog/covers.mjs slug-1 slug-2 → yalnız verilen kapaklar */
+  for (const [slug, svg] of Object.entries(SCENES).filter(([k]) => !only.length || only.includes(k))) {
+    await page.setContent(`<html><head><style>${fonts}</style></head><body style="margin:0">${svg}</body></html>`);
+    await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
     const png = path.join(out, `${slug}.png`);
     await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1200, height: 630 } });
     execFileSync("convert", [png, "-strip", "-quality", "80", "-define", "webp:method=6", path.join(out, `${slug}-1200.webp`)]);

@@ -5,7 +5,7 @@
 
        node moduller/build.js
 
-   çalıştırılarak 10 sayfa + /moduller/ dizini yeniden üretilir.
+   çalıştırılarak modül sayfaları + /moduller/ dizini yeniden üretilir.
 
    PAKET BİLGİSİ burada yazılmaz: featureIds → ../paketler/packages-data.js
    içindeki özelliklerin `from` alanından hesaplanır (source of truth).
@@ -1166,6 +1166,96 @@
           { slug: "qr-masa", why: "Talepler, kayıtlı masa adıyla panele düşer." },
           { slug: "masa-oturum-guvenligi", why: "Çağrı ve sipariş, doğrulanmış masa oturumunda çalışır." },
           { slug: "menu-asistani", why: "Sohbetten gelen garson ve hesap talepleri panele iletilebilir." }
+        ]
+      },
+
+      /* ===================================================
+         11. WHATSAPP PAKET SİPARİŞ — masada olmayan müşteri
+      =================================================== */
+      {
+        slug: "whatsapp-paket-siparis",
+        name: "WhatsApp Paket Sipariş",
+        category: "servis",
+        cue: "chat",
+        tagline: "Masada olmayan müşterinin sepeti, adresi ve toplamı hazır mesaj olarak WhatsApp’ınıza gelsin.",
+        featureIds: ["paket-siparis"],
+        seo: {
+          title: "WhatsApp Paket Sipariş Sistemi (Restoran)",
+          description: "Müşteri kendi menünüzden sepet yapar; ürün, adres, ödeme tercihi ve toplam WhatsApp’ınıza hazır mesaj olarak gelir. En az tutar ve çalışma saati desteği."
+        },
+        faq: ["qrmo-faq-q-paket-siparis-nasil", "qrmo-faq-q-paket-siparis-komisyon", "qrmo-faq-q-paket-siparis-odeme"],
+        order: ["hero", "shift", "details", "related", "closing"],
+        flow: {
+          title: "Menüden sepete, sepetten WhatsApp’a",
+          steps: [
+            { screen: 0, t: "Müşteri menüden seçer", d: "Porsiyon ve ekstraları işaretler, adedi yazar, sepete ekler." },
+            { screen: 0, t: "Sepetini kontrol eder", d: "Toplamı, hazırlık süresini ve teslimat notunuzu aynı ekranda görür." },
+            { screen: 1, t: "Teslimat bilgisini yazar", d: "Ad, telefon, adres ve kapıda ödeme tercihi alınır; onay kutusu işaretlenmeden sipariş gitmez." },
+            { screen: 3, t: "Mesaj size düzenli gelir", d: "WhatsApp hazır metinle açılır. Müşteri gönderir, siz aynı sohbetten onaylarsınız." }
+          ]
+        },
+        features: [
+          { ico: "chat", tag: "WhatsApp", t: "Hazır sipariş mesajı", d: "Ürün, adet, tutar, adres ve ödeme tercihi tek mesajda gelir." },
+          { ico: "clock", tag: "Saat", t: "Çalışma saatine bağlanır", d: "İsterseniz kapalı saatlerde düğme gizlenir ya da mesaj gösterilir." },
+          { ico: "lock", tag: "Kontrol", t: "En az sipariş tutarı", d: "Belirlediğiniz tutarın altındaki sepette kalan miktar yazılır, sipariş ilerlemez." },
+          { ico: "qr", tag: "Ayrım", t: "Masadaki müşteri görmez", d: "Masa oturumu olan misafir masadan sipariş verir; paket düğmesi ona çıkmaz." },
+          { ico: "star", tag: "Şablon", t: "Mesajı siz düzenlersiniz", d: "Alanların sırasını ve metni panelden değiştirir, örnek sepetle önizlersiniz." }
+        ],
+
+        hero: {
+          layout: "split",
+          h1: "Paket siparişi kendi menünüzden alın.",
+          lead: "Müşteri telefonla ürün saymaz, siz not almazsınız. Menüden yapılan sepet; adres, ödeme tercihi ve toplamla birlikte WhatsApp’ınıza düzenli bir mesaj olarak gelir.",
+          proof: ["Kendi menünüz, kendi numaranız", "Fiyat menüden hesaplanır", "Ödeme kapıda alınır"],
+          visual: null
+        },
+
+        shift: {
+          kicker: "NE DEĞİŞİR?",
+          title: "Dağınık yazışma yerine tek mesaj.",
+          cols: ["YAZIŞARAK SİPARİŞ", "HAZIR SEPETLE"],
+          rows: [
+            { now: "“İki dürüm, bir de ayran” yazan müşteriye porsiyonu ve adresi ayrı ayrı sorarsınız.", next: "Porsiyon, ekstra, adet, adres ve telefon ilk mesajda gelir." },
+            { now: "Toplamı siz hesaplarsınız.", next: "Toplam, menüdeki güncel fiyatla hesaplanıp mesaja yazılır." },
+            { now: "Kapalı saatte gelen mesajı sabah görürsünüz.", next: "Çalışma saatine bağlarsanız kapalı saatte düğme gizlenir ya da mesajınız gösterilir." }
+          ]
+        },
+
+        groups: [
+          {
+            title: "Sepet",
+            items: [
+              { t: "Porsiyon ve ekstra", d: "Menüde tanımlı porsiyon farkı ve ekstralar sepete taşınır; tutar bunlarla birlikte hesaplanır.", src: "qr-paket-siparis/includes/rest.php" },
+              { t: "Ürün notu ve sipariş notu", d: "Müşteri her ürüne ve siparişin tamamına ayrı not yazabilir.", src: "qr-paket-siparis/includes/onyuz.php" },
+              { t: "Fiyat sunucuda hesaplanır", d: "Mesajdaki tutar, telefondaki değerden değil menüdeki kayıtlı fiyattan hesaplanır.", src: "qr-paket-siparis/includes/rest.php" }
+            ]
+          },
+          {
+            title: "Koşullar",
+            items: [
+              { t: "En az sipariş tutarı", d: "Tutarı siz yazarsınız; 0 yazarsanız alt sınır uygulanmaz.", src: "qr-paket-siparis/includes/admin-sayfa.php" },
+              { t: "Çalışma saatine bağlama", d: "Çalışma Saatleri modülü etkinse kapalı saatte düğmeyi gizler ya da kendi mesajınızı gösterirsiniz.", src: "qr-paket-siparis/includes/admin-sayfa.php" },
+              { t: "Hazırlık süresi ve teslimat notu", d: "Ortalama süreyi ve teslimat bölgenizi yazarsınız; müşteri siparişten önce görür.", src: "qr-paket-siparis/includes/admin-sayfa.php" }
+            ]
+          },
+          {
+            title: "Mesaj ve form",
+            items: [
+              { t: "Düzenlenebilir mesaj şablonu", d: "Ürün, toplam, ödeme, ad, telefon, adres ve not alanlarının sırasını siz belirlersiniz; panel örnek sepetle önizleme gösterir.", src: "qr-paket-siparis/includes/admin-sayfa.php" },
+              { t: "Kapıda ödeme seçenekleri", d: "Nakit, kredi veya banka kartı, yemek kartı ve kendi yazdığınız seçenekler formda listelenir.", src: "qr-paket-siparis/includes/ayarlar.php" },
+              { t: "KVKK onay kutusu", d: "Metni siz yazarsınız; müşteri kutuyu işaretlemeden siparişi gönderemez.", src: "qr-paket-siparis/includes/admin-sayfa.php" }
+            ]
+          }
+        ],
+        notes: [
+          "Sistem çevrimiçi ödeme almaz; ödeme teslimatta alınır.",
+          "Mesajı müşteri kendi WhatsApp’ından gönderir. Siparişin kesinleşmesi için sizin onayınız gerekir.",
+          "Kurye takibi ve pazaryeri siparişlerini tek ekranda toplama bu modülün parçası değildir."
+        ],
+        related: [
+          { slug: "restoran-menu", why: "Sepetteki ürün, porsiyon ve fiyatlar bu menüden gelir." },
+          { slug: "servis-paneli", why: "Masadaki misafirin siparişi WhatsApp’a değil bu panele düşer." },
+          { slug: "qr-masa", why: "Masada oturan ile dışarıdan gelen müşteriyi masa kodu ayırır." }
         ]
       },
 

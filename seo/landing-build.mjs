@@ -4,12 +4,15 @@
    İçerik kuralı: CONTENT_STRATEGY.md §1 (ödeme yok, otomatik çeviri yok, paket sınırları). */
 import fs from "fs";
 import path from "path";
+import { createHash } from "crypto";
+import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { applyGlobal } from "../global/inject.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://qrmenuofficial.com";
-const TODAY = new Date().toISOString().slice(0, 10);
+const { lastmod } = createRequire(import.meta.url)("./lastmod.js"); // tarih yalnız içerik değişince ilerler
+const CSSV = createHash("sha1").update(fs.readFileSync(path.join(root, "blog/blog.css"))).digest("hex").slice(0, 8);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const PAGES = [
@@ -52,7 +55,7 @@ const PAGES = [
       ["neden", "Restoranda QR menü neden işe yarar?", `<ul>
 <li><strong>Fiyat güncellemesi baskı beklemez.</strong> Zam ya da kampanya panelden birkaç dakikada menüye yansır.</li>
 <li><strong>Misafir aradığını bulur.</strong> Kategori, arama ve filtrelerle menüde gezinmek kolaylaşır; alerjen ve diyet filtreleri girdiğiniz ürün bilgisine dayanır.</li>
-<li><strong>Servis akışı düzenlenir.</strong> Pro pakette garson çağrısı ve hesap talebi servis paneline sesli uyarıyla düşer; kimse masada beklemez.</li>
+<li><strong>Servis akışı düzenlenir.</strong> Pro pakette garson çağrısı ve hesap talebi servis paneline sesli uyarıyla düşer; talebin gözden kaçma ihtimali azalır.</li>
 <li><strong>Yabancı misafir de okur.</strong> Çok dilli menü ile ürünler misafirin dilinde gösterilir (içerik elle veya CSV ile girilir).</li>
 </ul>`],
       ["ozellikler", "Restoranlar için öne çıkan özellikler", `<p>Panelden ürün ve fiyat yönetimi, porsiyon ve ekstra seçenekleri, ürün rozetleri, kampanya ve kombo tanımı, masa bazlı karekod, garson çağrısı, hesap talebi, QR ile sipariş ve servis paneli. Ayrıntılar için <a href="../moduller/">çözümler</a> sayfasına bakın.</p>
@@ -94,16 +97,82 @@ const PAGES = [
       ["Menüyü kendim güncelleyebilir miyim?", "Evet. Ürün, fiyat, kategori ve kampanyalar panelden yönetilir."],
     ],
   },
+  {
+    slug: "pastane-icin-qr-menu",
+    title: "Pastane ve Fırın İçin QR Menü | QR Menu Official",
+    desc: "Pastane ve fırın için QR menü: dilim, porsiyon ve bütün pasta fiyatını aynı ürünün altında gösterin, alerjen bilgisini ekleyin, tükeneni kapatın. Aylık 749 TL.",
+    h1: "Pastane ve fırın için QR menü",
+    lead: "Pastanede vitrin öğleden sonra sabahkine benzemez. Dilim, kutu ve bütün pasta fiyatı ayrıdır, alerjen sorusu her gün gelir. QR menü bu üç konuyu vitrin etiketine sığmayan ayrıntıyla çözer.",
+    answer: "Pastane için QR menü; ürünlerin dilim, porsiyon ve bütün fiyatlarının, alerjen ve içerik bilgisinin karekodla telefonda açıldığı, tükenen ürünün panelden kapatıldığı dijital menüdür. Vitrindeki fiyat etiketinin yerini almaz, onu tamamlar.",
+    sections: [
+      ["pastane-ozel", "Pastanede menüyü zorlayan dört konu", `<ul>
+<li><strong>Aynı ürünün birkaç fiyatı.</strong> Cheesecake dilim ve bütün, kurabiye 250 gram ve 1 kilogram satılır. Bunları porsiyon seçeneği olarak tek ürünün altında gösterirsiniz.</li>
+<li><strong>Gün içinde tükenen ürün.</strong> Biten ürünü panelden tükendi olarak işaretleyin; misafir masada sipariş verdikten sonra "kalmadı" cevabı almasın.</li>
+<li><strong>Alerjen sorusu.</strong> Un, süt, yumurta, fındık ve fıstık pastanede neredeyse her üründe vardır. Girdiğiniz bilgiyle misafir menüyü alerjene göre süzebilir.</li>
+<li><strong>Kişiye özel pasta.</strong> Kişi sayısına göre fiyat aralığını ve kaç gün önceden sipariş gerektiğini ürün açıklamasına yazın; telefonla tekrar edilen konuşma kısalır.</li>
+</ul>`],
+      ["ornek", "Örnek kategori düzeni", `<div class="qb-table-wrap"><table>
+<thead><tr><th>Kategori</th><th>Ürün sayısı</th><th>Porsiyon seçeneği</th></tr></thead>
+<tbody>
+<tr><td>Kahvaltılık ve börek</td><td>8–10</td><td>Porsiyon, tepsi</td></tr>
+<tr><td>Dilim pasta ve sütlü tatlı</td><td>8–12</td><td>Dilim, bütün</td></tr>
+<tr><td>Kuru pasta ve kurabiye</td><td>10–14</td><td>250 g, 500 g, 1 kg</td></tr>
+<tr><td>Yaş pasta</td><td>5–8</td><td>4–6, 8–10, 12–15 kişilik</td></tr>
+<tr><td>Sıcak ve soğuk içecek</td><td>10–12</td><td>Küçük, büyük</td></tr>
+</tbody></table></div>
+<p>Masaya servis yapmıyorsanız içecekleri en sona alın; tezgâhtan alışveriş eden misafir önce ürünü arar. Farklı işletme tipleri için hazır iskeletler <a href="../blog/kafe-menusu-ornekleri/">kafe menüsü örnekleri</a> yazısında.</p>`],
+      ["mevzuat", "Etiket ve içerik bilgisi yükümlülüğü", `<p>Pastaneler de Fiyat Etiketi Yönetmeliği'ndeki tarife ve fiyat listesi kuralına tabidir. Masada karekodlu menü kullanılabilir; misafir isterse listeyi basılı da göstermeniz gerekir. Servis, masa ya da kuver ücreti alınamaz. Ayrıntı: <a href="../blog/karekod-fiyat-listesi-yonetmeligi/">karekodla fiyat listesi</a>.</p>
+<p>İçerik ve kalori bilgisi için kademeli takvim başladı. Tek şubeli işletmelerde içerik bilgisinin son tarihi 31 Aralık 2026'dır. Pastane ürünleri çok bileşenli olduğu için hazırlığa reçete listesinden başlayın: <a href="../blog/menude-kalori-icerik-bilgisi-zorunlulugu/">içerik ve kalori zorunluluğu rehberi</a>.</p>`],
+      ["paket", "Hangi paket yeterli?", `<p>Vitrin ağırlıklı çalışan pastane için <strong>Temel</strong> paket (aylık 749 TL) menü, porsiyon, alerjen filtresi ve çoklu dili içerir. Masaya servis ya da WhatsApp'tan paket sipariş alıyorsanız <strong>Pro</strong> (aylık 1.490 TL) gerekir. Karşılaştırma <a href="../paketler/">paketler sayfasında</a>.</p>`],
+    ],
+    faq: [
+      ["Pastanede vitrin etiketi yerine QR kod kullanabilir miyim?", "Karekod masadaki fiyat listesi için kullanılabilir. Vitrindeki ürünün etiketi ayrı bir yükümlülüktür; QR menü onu tamamlar, yerine geçmez."],
+      ["Kilogramla satılan ürünü nasıl gösteririm?", "Porsiyon seçeneği olarak 250 gram, 500 gram ve 1 kilogram tanımlayıp her birinin fiyatını yazabilirsiniz."],
+      ["Alerjen bilgisi kendiliğinden gelir mi?", "Hayır. Alerjenleri ürün bazında siz işaretlersiniz; filtre yalnızca girdiğiniz bilgiye dayanır."],
+      ["Yaş pasta siparişini menüden alabilir miyim?", "Pro paketteki WhatsApp Paket Sipariş ile müşteri ürünü seçip notunu yazarak size mesaj gönderebilir. Kişiye özel pastalarda tarih ve tasarımı aynı sohbette netleştirirsiniz."],
+    ],
+  },
+  {
+    slug: "fast-food-icin-qr-menu",
+    title: "Fast Food, Dönerci ve Burgerci İçin QR Menü",
+    desc: "Dönerci, burgerci ve pizzacı için QR menü: ekstra ve porsiyon seçimi, kombo, masadan sipariş ve WhatsApp paket sipariş. Pro paket aylık 1.490 TL.",
+    h1: "Fast food, dönerci ve burgerci için QR menü",
+    lead: "Hızlı serviste sorun menüyü göstermek değil, kasadaki kuyruktur. Misafir seçimini sıraya girmeden yaparsa kasadaki konuşma kısalır, ekstra unutulmaz.",
+    answer: "Fast food için QR menü; misafirin ürünü, boyu ve ekstraları telefonunda seçtiği, siparişin yazılı olarak ekrana düştüğü dijital menüdür. Masada oturan masadan, dışarıdaki müşteri ise WhatsApp paket siparişle aynı menüyü kullanır.",
+    sections: [
+      ["kuyruk", "Kasadaki süre nereye gidiyor?", `<p>Bir siparişte ödeme genellikle en kısa adımdır. Süreyi uzatan "yanında ne var, soğansız olur mu, büyük boy ne kadar" sorularıdır. Bir öğle servisinde yirmi siparişi izleyip üç süreyi yazın: karar, sipariş, ödeme. Karar süresi toplamın yarısını geçiyorsa menü sıradan önce okunabilir olmalıdır.</p>
+<ul>
+<li>Karekodu kasanın üstüne değil, <strong>sıranın başladığı yere</strong> koyun.</li>
+<li>Masalara ayrı kod verin; sipariş masa numarasıyla gelsin.</li>
+<li>Paket bekleyenler için kapıya "sıraya girmeden seçin" yazılı bir kod asın.</li>
+</ul>`],
+      ["menu-duzeni", "Menü düzeni: az ürün, net seçenek", `<ul>
+<li><strong>Porsiyon:</strong> Yarım, tam, bir buçuk ya da küçük, orta, büyük; fiyat farkı seçimin yanında görünür.</li>
+<li><strong>Ekstra listesi:</strong> Cheddar, turşu, ekstra köfte gibi eklentileri bir kez tanımlayıp bütün burgerlerde kullanırsınız.</li>
+<li><strong>Kombo:</strong> İçecek ve patatesi ayrı satmak yerine birlikte gösterin. İndirimin kâr bıraktığını kontrol etmek için <a href="../blog/kombo-menu/">kombo menü hesabına</a> bakın.</li>
+<li><strong>Çıkarılacak malzeme:</strong> "Soğansız" gibi istekler sipariş notunda yazılı gelir, bağırarak iletilmez.</li>
+</ul>`],
+      ["paket-servis", "Paket siparişi kendi menünüzden almak", `<p>Pro paketteki <a href="../moduller/whatsapp-paket-siparis/">WhatsApp Paket Sipariş</a> ile müşteri menüden sepet yapar; ürün, adres ve toplam hazır mesaj olarak numaranıza gelir. Pazaryeri uygulamalarının yerini tamamen almaz, ama sizi zaten tanıyan müşteriyi komisyonsuz kanala taşır. Kanal başına kalan tutarı <a href="../blog/paket-servis-komisyon-hesaplama/">komisyon hesabıyla</a> karşılaştırın.</p>
+<p>Ödeme sistemden alınmaz; nakit, kart ya da yemek kartı tercihi teslimatta tahsil edilir.</p>`],
+      ["paket", "Hangi paket uygun?", `<p>Yalnızca menüyü göstermek için <strong>Temel</strong> (aylık 749 TL) yeterlidir. Masadan sipariş, servis paneli ve paket sipariş için <strong>Pro</strong> (aylık 1.490 TL). Hangi ürünün kazandırdığını izlemek isterseniz <strong>Plus</strong> (aylık 2.990 TL). Güncel içerik <a href="../paketler/">paketler sayfasında</a>.</p>`],
+    ],
+    faq: [
+      ["QR menü kasadaki ödemeyi alır mı?", "Hayır. Sistem çevrimiçi ödeme almaz; ödeme kasada ya da teslimatta işletmenin kendi yöntemiyle alınır."],
+      ["Ekstra malzemeyi her ürüne tek tek mi gireceğim?", "Hayır. Ekstra listesini bir kez tanımlayıp birden çok üründe kullanabilirsiniz."],
+      ["Self servis çalışıyorum, masadan sipariş işime yarar mı?", "Masaya servis yapmıyorsanız menüyü sıradan önce okutmak yeterlidir. Masadan sipariş, siparişi masaya götürdüğünüz düzende anlamlıdır."],
+      ["Paket sipariş hangi pakette?", "WhatsApp Paket Sipariş Pro paketten itibaren vardır."],
+    ],
+  },
 ];
 
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 const LINKS = PAGES.map((p) => [p.slug, p.h1]);
 
-function render(p) {
+function render(p, date) {
   const url = `${ORIGIN}/${p.slug}/`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const crumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${ORIGIN}/` }, { "@type": "ListItem", position: 2, name: p.h1, item: url }] };
-  const pageLd = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#page`, url, name: p.title, description: p.desc, inLanguage: "tr-TR", isPartOf: { "@id": `${ORIGIN}/#website` }, about: { "@id": `${ORIGIN}/#software` }, dateModified: TODAY };
+  const pageLd = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#page`, url, name: p.title, description: p.desc, inLanguage: "tr-TR", isPartOf: { "@id": `${ORIGIN}/#website` }, about: { "@id": `${ORIGIN}/#software` }, dateModified: date };
   const others = LINKS.filter(([s]) => s !== p.slug).map(([s, t]) => `<li><a href="../${s}/">${esc(t)}</a></li>`).join("");
   return `<!DOCTYPE html>
 <html lang="tr">
@@ -129,7 +198,7 @@ function render(p) {
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.desc)}">
 <meta name="twitter:image" content="${ORIGIN}/assets/brand/og-default.jpg">
-<link rel="stylesheet" href="../blog/blog.css">
+<link rel="stylesheet" href="../blog/blog.css?v=${CSSV}">
 ${jsonld(crumbLd)}
 ${jsonld(pageLd)}
 ${jsonld(faqLd)}
@@ -145,6 +214,12 @@ ${jsonld(faqLd)}
       </div>
     </header>
     <div class="qb-wrap qb-article__layout">
+      <aside class="qb-toc" aria-labelledby="qb-toc-title">
+        <details open data-qb-toc>
+          <summary id="qb-toc-title">İçindekiler</summary>
+          <ol>${p.sections.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join("")}<li><a href="#sss">Sık sorulan sorular</a></li></ol>
+        </details>
+      </aside>
       <div class="qb-prose">
         <section class="qb-answer" aria-label="Kısa cevap"><p class="qb-answer__label">Kısa cevap</p><p>${esc(p.answer)}</p></section>
 ${p.sections.map(([id, h, body]) => `        <h2 id="${id}">${esc(h)}</h2>\n${body}`).join("\n\n")}
@@ -173,14 +248,17 @@ ${p.faq.map(([q, a]) => `          <details><summary><h3>${esc(q)}</h3></summary
 `;
 }
 
-for (const p of PAGES) {
+const write = (p, date) => {
   const f = path.join(root, p.slug, "index.html");
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, applyGlobal(render(p), { rel: "../", current: "", skip: "icerik" }));
-  console.log("yazıldı", p.slug);
-}
+  fs.writeFileSync(f, applyGlobal(render(p, date), { rel: "../", current: "", skip: "icerik" }));
+};
+/* İlk yazım <main> içeriğini belirler; tarih ondan hesaplanıp JSON-LD'ye ikinci yazımda konur. */
+for (const p of PAGES) write(p, "");
+const dates = lastmod(PAGES.map((p) => `${p.slug}/`));
+for (const p of PAGES) { write(p, dates[`${p.slug}/`]); console.log("yazıldı", p.slug, dates[`${p.slug}/`]); }
 fs.writeFileSync(
   path.join(root, "sitemap-landing.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map((p) => `  <url><loc>${ORIGIN}/${p.slug}/</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map((p) => `  <url><loc>${ORIGIN}/${p.slug}/</loc><lastmod>${dates[`${p.slug}/`]}</lastmod></url>`).join("\n")}\n</urlset>\n`
 );
 console.log("sitemap-landing.xml yazıldı");

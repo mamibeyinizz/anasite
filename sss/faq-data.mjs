@@ -46,6 +46,7 @@ export const ALLOWED_MODULE_SLUGS = [
   "menu-muhendisligi",
   "servis-paneli",
   "yorum-geri-bildirim",
+  "whatsapp-paket-siparis",
 ];
 
 export const ALLOWED_LINK_HREFS = new Set([
@@ -256,6 +257,32 @@ export const FAQ_ITEMS = [
   },
 
   /* —— Sipariş & Servis (6) —— */
+  {
+    id: "qrmo-faq-q-paket-siparis-nasil",
+    categoryId: "siparis-servis",
+    question: "WhatsApp ile paket sipariş alabilir miyim?",
+    answer: [
+      T("Evet. Masada olmayan müşteri menünüzden sepet yapar, ad, telefon, adres ve kapıda ödeme tercihini yazar; WhatsApp hazır sipariş mesajıyla açılır ve müşteri mesajı sizin numaranıza gönderir. Ayrıntılar "),
+      L("/moduller/whatsapp-paket-siparis/", "WhatsApp Paket Sipariş"),
+      T(" sayfasındadır. Özellik Pro paketten itibaren vardır."),
+    ],
+  },
+  {
+    id: "qrmo-faq-q-paket-siparis-komisyon",
+    categoryId: "siparis-servis",
+    question: "Paket siparişte sipariş başına komisyon var mı?",
+    answer: [
+      T("Hayır. Sipariş kendi menünüzden kendi WhatsApp numaranıza gelir; sistem sipariş başına kesinti yapmaz, paket ücreti sabittir. Teslimat, kurye ve ödeme tahsilatı işletmenizin sorumluluğundadır."),
+    ],
+  },
+  {
+    id: "qrmo-faq-q-paket-siparis-odeme",
+    categoryId: "siparis-servis",
+    question: "Paket siparişte ödeme nasıl alınır?",
+    answer: [
+      T("Ödeme sistem üzerinden alınmaz. Müşteri formda nakit, kart, yemek kartı ya da sizin yazdığınız başka bir seçeneği işaretler; tahsilat teslimatta yapılır."),
+    ],
+  },
   {
     id: "qrmo-faq-q-siparis-alinir-mi",
     categoryId: "siparis-servis",
@@ -649,7 +676,7 @@ export const FAQ_ITEMS = [
     categoryId: "qr-nedir",
     question: "QR Menu Official hangi modüllerden oluşur?",
     answer: [
-      T("Sistem on modülden oluşur: Restoran Menü, Çoklu Dil, Akıllı Filtreleme, QR Masa, Masa Oturum Güvenliği, Menü Asistanı, QR Analytics, Menü Mühendisliği, Servis Paneli ile Yorum ve Geri Bildirim. Hangi modüllerin açık olduğu lisansınızdaki pakete bağlıdır; ayrıntılar modül sayfalarında yer alır."),
+      T("Sistem on bir modülden oluşur: Restoran Menü, Çoklu Dil, Akıllı Filtreleme, QR Masa, Servis Paneli, WhatsApp Paket Sipariş, Masa Oturum Güvenliği, Menü Asistanı, QR Analytics, Menü Mühendisliği ile Yorum ve Geri Bildirim. Hangi modüllerin açık olduğu lisansınızdaki pakete bağlıdır; ayrıntılar modül sayfalarında yer alır."),
     ],
   },
   {

@@ -98,7 +98,7 @@ export const DRAWER = {
 
 /* Drawer çözümler grid — modül slug'ları gerçek /moduller/<slug>/ yollarına gider.
    Sıra satış önceliğidir; ad + açıklama hedef sayfanın gerçekte anlattığıyla eşleşir.
-   İkon sırası render.mjs I.sol ile aynıdır (menü, servis, asistan, dil, grafik, yorum, qr masa, filtre, analytics, güvenlik). */
+   İkon sırası render.mjs I.sol ile aynıdır (menü, servis, asistan, dil, grafik, yorum, qr masa, filtre, analytics, paket, güvenlik). */
 export const DRAWER_SOLUTIONS = [
   { name: "Dijital QR Menü", desc: "Ürün ve fiyatları tek panelden yönetin", slug: "restoran-menu" },
   { name: "Garson & Hesap İsteme", desc: "Talepler servis paneline düşer", slug: "servis-paneli" },
@@ -109,6 +109,7 @@ export const DRAWER_SOLUTIONS = [
   { name: "QR Masa", desc: "Her masaya özel QR kodu üretin", slug: "qr-masa" },
   { name: "Akıllı Filtreleme", desc: "Alerjen ve kaloriye göre ürün bulun", slug: "akilli-filtreleme" },
   { name: "QR Analytics", desc: "Menü görüntüleme ve tıklamaları izleyin", slug: "qr-analytics" },
+  { name: "WhatsApp Paket Sipariş", desc: "Sepet, adres ve toplam hazır mesajda", slug: "whatsapp-paket-siparis" },
   { name: "Masa Oturum Güvenliği", desc: "İmzalı, süreli masa oturumu açın", slug: "masa-oturum-guvenligi" }
 ];
 
@@ -162,10 +163,13 @@ export const FOOTER_GROUPS = [
       { label: "Dijital QR Menü", path: "moduller/restoran-menu/" },
       { label: "QR Masa", path: "moduller/qr-masa/" },
       { label: "Servis Paneli", path: "moduller/servis-paneli/" },
+      { label: "WhatsApp Paket Sipariş", path: "moduller/whatsapp-paket-siparis/" },
       { label: "Menü Asistanı", path: "moduller/menu-asistani/" },
       { label: "Çoklu Dil", path: "moduller/coklu-dil/" },
       { label: "Restoran İçin QR Menü", path: "restoran-icin-qr-menu/" },
       { label: "Kafe İçin QR Menü", path: "kafe-icin-qr-menu/" },
+      { label: "Pastane İçin QR Menü", path: "pastane-icin-qr-menu/" },
+      { label: "Fast Food İçin QR Menü", path: "fast-food-icin-qr-menu/" },
       { label: "QR Menü Oluştur", path: "qr-menu-olustur/" }
     ]
   },

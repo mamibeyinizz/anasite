@@ -109,6 +109,7 @@ export const POSTS_2A = [
     slug: "garson-eksikligi-az-personelle-servis",
     category: "servis",
     date: "2026-11-14",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Garson Eksikliği: Az Personelle Restoran Servisi Nasıl Yürütülür?",
     seoTitle: "Garson Eksikliği ve Personel Sorunu: Az Personelle Servis",
@@ -162,6 +163,17 @@ export const POSTS_2A = [
   <li><strong>İlk haftayı eşleştirmeyle geçirin.</strong> Deneyimli bir garsonla aynı bölgede çalışmak, yazılı talimattan daha hızlı öğretir.</li>
 </ul>
 
+<h2 id="vardiya">Üç kişiyle örnek vardiya planı</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Kişi</th><th>Yoğun saatten önce</th><th>Yoğun saatte</th><th>Sonra</th></tr></thead>
+  <tbody>
+    <tr><td>1. garson</td><td>Masa düzeni, menü kontrolü</td><td>A bölgesi: karşılama ve teyit</td><td>Hesap, kasa</td></tr>
+    <tr><td>2. garson</td><td>Servis istasyonu dolumu</td><td>B bölgesi: karşılama ve teyit</td><td>Masa toplama</td></tr>
+    <tr><td>Komi</td><td>Su, ekmek, sos hazırlığı</td><td>Taşıma ve toplama, bölge ayrımı yok</td><td>Bulaşık bandı</td></tr>
+  </tbody>
+</table></div>
+<p>Çağrı ekranına bakan kişi vardiya başında adıyla yazılmalıdır. Hangi dakikaların boşa gittiğini ölçmek için <a href="@/blog/masa-devir-hizi-hesaplama/">masa devir hızı rehberindeki</a> altı aralıklı tabloyu bir akşam doldurun.</p>
+
 <h2 id="olcum">İşe yarayıp yaramadığını nasıl anlarsınız?</h2>
 <p>Değişiklikten önce ve sonra birkaç vardiyayı aynı şekilde gözlemleyin: bir masanın oturduktan sonra sipariş vermesine kadar geçen süre, çağrılara dönüş süresi, yanlış giden sipariş sayısı. Bu basit notlar, hangi değişikliğin gerçekten fark yarattığını gösterir.</p>
 
@@ -182,7 +194,7 @@ export const POSTS_2A = [
       { label: "QR Menu Official — QR Masa modül sayfası", url: "https://qrmenuofficial.com/moduller/qr-masa/" },
       { label: "MDN — Notifications API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API" }
     ],
-    related: ["garson-cagirma-sistemi", "restoran-siparis-hatalari", "qr-menu-nedir"],
+    related: ["masa-devir-hizi-hesaplama", "garson-cagirma-sistemi", "restoran-siparis-hatalari"],
     products: [
       { label: "Servis Paneli modülü", path: "moduller/servis-paneli/" },
       { label: "QR Masa modülü", path: "moduller/qr-masa/" },
@@ -195,6 +207,7 @@ export const POSTS_2A = [
     slug: "restoran-google-yorumlari-nasil-artirilir",
     category: "isletme",
     date: "2026-11-13",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Restoran Google Yorumları Nasıl Artırılır? Kurallara Uygun Yöntemler",
     seoTitle: "Restoran Google Yorumu Nasıl Artırılır? Etik Yöntemler",
@@ -242,6 +255,9 @@ export const POSTS_2A = [
   <li><strong>Kalıp cevaptan kaçının.</strong> Her yoruma aynı metni yapıştırmak, cevap vermemek kadar kötü görünür.</li>
 </ul>
 
+<h2 id="hazir-cevap">Olumsuz yoruma hazır metinle başlayın</h2>
+<p>Kötü bir yorumun altına ilk dakikada yazılan cevap çoğunlukla pişmanlık yaratır. Soğuk yemek, geç servis, fiyat ve hijyen gibi sekiz sık durum için uyarlanabilir metinleri <a href="@/blog/olumsuz-yoruma-cevap-ornekleri/">olumsuz yoruma cevap örnekleri</a> yazısında topladık. Metni olduğu gibi yapıştırmayın; sorunun adını ve yaptığınız düzeltmeyi mutlaka kendi cümlenizle yazın.</p>
+
 <h2 id="kontrol">Yorum stratejisi kontrol listesi</h2>
 <ol>
   <li>Google İşletme Profili'mdeki doğrudan yorum bağlantısını aldım.</li>
@@ -265,7 +281,7 @@ export const POSTS_2A = [
       { label: "Google Haritalar — Kullanıcı katkısı içerik politikaları", url: "https://support.google.com/contributionpolicy/answer/7400114" },
       { label: "QR Menu Official — Yorum ve Geri Bildirim modül sayfası", url: "https://qrmenuofficial.com/moduller/yorum-geri-bildirim/" }
     ],
-    related: ["google-isletme-profili-restoran-yerel-seo", "turist-icin-cok-dilli-menu", "qr-menu-nedir"],
+    related: ["olumsuz-yoruma-cevap-ornekleri", "google-isletme-profili-restoran-yerel-seo", "restoran-siparis-hatalari"],
     products: [
       { label: "Yorum ve Geri Bildirim modülü", path: "moduller/yorum-geri-bildirim/" },
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
@@ -278,6 +294,7 @@ export const POSTS_2A = [
     slug: "google-isletme-profili-restoran-yerel-seo",
     category: "isletme",
     date: "2026-11-12",
+    updated: "2026-12-24",
     readMin: 9,
     title: "Restoran ve Kafeler İçin Google İşletme Profili ve Yerel SEO Rehberi",
     seoTitle: "Restoran Yerel SEO: Google İşletme Profili Rehberi",
@@ -328,6 +345,15 @@ export const POSTS_2A = [
   <li><strong>Menü metin olarak sayfada olsun.</strong> Görsel olarak yüklenmiş menüyü arama motorları okuyamaz; ürün adları ve açıklamaları metin olarak bulunmalı.</li>
 </ol>
 
+<h2 id="haftalik">Haftada 15 dakikalık profil bakımı</h2>
+<ul>
+  <li><strong>Pazartesi:</strong> yeni yorumlara cevap verin. Zor yorumlar için <a href="@/blog/olumsuz-yoruma-cevap-ornekleri/">cevap örneklerinden</a> yararlanın.</li>
+  <li><strong>Çarşamba:</strong> bu hafta çekilmiş bir gerçek fotoğraf ekleyin.</li>
+  <li><strong>Cuma:</strong> hafta sonu ve tatil saatlerini kontrol edin; yanlış saat, kapalı kapıya gelen misafir demektir.</li>
+  <li><strong>Ayda bir:</strong> menü bağlantısının güncel menüye gittiğini başka bir telefondan deneyin. Bağlantıyı ekleme adımları <a href="@/blog/instagram-menu-linki/">menü linki rehberinde</a>.</li>
+</ul>
+<p>Profil performansında "arama", "yol tarifi" ve "web sitesi" tıklamalarını aylık yazın. Sıralamayı kendi telefonunuzdan kontrol etmeyin; Google sonuçları konumunuza göre değiştirir ve kendi dükkânınızda her zaman yüksek görünürsünüz.</p>
+
 <h2 id="hatalar">Sık yapılan hatalar</h2>
 <ul>
   <li>Aynı işletme için birden fazla profil açmak.</li>
@@ -354,7 +380,7 @@ export const POSTS_2A = [
       { label: "Google Search Central — Yerel işletme yapılandırılmış verileri", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
       { label: "Google — İşletmenizi Google'da temsil etme yönergeleri", url: "https://support.google.com/business/answer/3038177" }
     ],
-    related: ["restoran-google-yorumlari-nasil-artirilir", "qr-menu-nedir", "turist-icin-cok-dilli-menu"],
+    related: ["restoran-web-sitesi-seo", "olumsuz-yoruma-cevap-ornekleri", "instagram-menu-linki"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Çoklu Dil modülü", path: "moduller/coklu-dil/" },
@@ -367,6 +393,7 @@ export const POSTS_2A = [
     slug: "turist-icin-cok-dilli-menu",
     category: "qr-menu",
     date: "2026-11-11",
+    updated: "2026-12-24",
     readMin: 7,
     title: "Turist Misafir İçin Çok Dilli Menü: Yabancı Müşteriye Menü Nasıl Hazırlanır?",
     seoTitle: "Çok Dilli Menü: Turist Müşteri İçin İngilizce Menü Rehberi",
@@ -411,6 +438,18 @@ export const POSTS_2A = [
 <p>Basılı menüde her dil için ayrı sayfa ya da ayrı menü gerekir; fiyat değiştiğinde hepsi yeniden basılır. QR menüde ise misafir aynı karekodu okutur ve dil seçiciden kendi dilini seçer. Fiyat tek yerde değişir, bütün dillerde güncellenir.</p>
 <p>QR Menu Official'da <a href="@/moduller/coklu-dil/">Çoklu Dil</a> modülü Temel paketten itibaren vardır. Çeviriler panelden elle ya da CSV dosyasıyla toplu olarak girilir; sistem otomatik çeviri yapmaz, böylece metnin kontrolü sizde kalır. Misafir menüde arama yaptığında, seçtiği dildeki ürün adlarında da arama yapılır.</p>
 
+<h2 id="ornek-ceviriler">Örnek yemek adı çevirileri</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Menüdeki ad</th><th>Kelime kelime (kaçının)</th><th>Anlaşılır İngilizce açıklama</th></tr></thead>
+  <tbody>
+    <tr><td>İmam bayıldı</td><td>The imam fainted</td><td>Imam Bayıldı: baked aubergine stuffed with onion and tomato, served cold</td></tr>
+    <tr><td>Adana kebap</td><td>Adana kebab</td><td>Adana Kebap: spicy hand-minced lamb grilled on a skewer</td></tr>
+    <tr><td>Cacık</td><td>—</td><td>Cacık: cold yoghurt with cucumber, garlic and mint</td></tr>
+    <tr><td>Kadınbudu köfte</td><td>Lady thigh meatballs</td><td>Kadınbudu Köfte: fried beef and rice patties</td></tr>
+  </tbody>
+</table></div>
+<p>Kural basit: Türkçe adı koruyun, yanına ana malzeme ve pişirme biçimini yazın. Konaklama tesisi işletiyorsanız oda, havuz ve restoran için ayrı plan gerekir; <a href="@/blog/otel-qr-menu/">otel QR menü rehberine</a> bakın.</p>
+
 <h2 id="kontrol-listesi">Çok dilli menü kontrol listesi</h2>
 <ol>
   <li>Misafirlerimin en çok konuştuğu dilleri belirledim.</li>
@@ -438,7 +477,7 @@ export const POSTS_2A = [
       { label: "T.C. Ticaret Bakanlığı — Fiyat etiketinde yeni dönem başlıyor", url: "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yeni-donem-basliyor" },
       { label: "T.C. Kültür ve Turizm Bakanlığı", url: "https://www.ktb.gov.tr/" }
     ],
-    related: ["restoran-menude-alerjen-bilgisi", "qr-menu-nedir", "dijital-menu-nasil-hazirlanir"],
+    related: ["otel-qr-menu", "restoran-menude-alerjen-bilgisi", "menude-olmayan-urun-aramalari"],
     products: [
       { label: "Çoklu Dil modülü", path: "moduller/coklu-dil/" },
       { label: "Akıllı Filtreleme modülü", path: "moduller/akilli-filtreleme/" },

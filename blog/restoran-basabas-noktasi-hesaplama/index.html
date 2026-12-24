@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restoran Başabaş Noktası Hesaplama: Formül ve Örnek</title>
+<meta name="description" content="Restoran ve kafede başabaş noktası nasıl hesaplanır? Sabit ve değişken gider ayrımı, katkı payı formülü ve günlük misafir hedefi için adım adım örnek.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0D2B22">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://qrmenuofficial.com/blog/restoran-basabas-noktasi-hesaplama/">
+<link rel="alternate" type="application/rss+xml" title="QR Menu Official Blog" href="https://qrmenuofficial.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QR Menu Official">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Restoran Başabaş Noktası Hesaplama: Formül ve Örnek">
+<meta property="og:description" content="Restoran ve kafede başabaş noktası nasıl hesaplanır? Sabit ve değişken gider ayrımı, katkı payı formülü ve günlük misafir hedefi için adım adım örnek.">
+<meta property="og:url" content="https://qrmenuofficial.com/blog/restoran-basabas-noktasi-hesaplama/">
+<meta property="og:image" content="https://qrmenuofficial.com/assets/blog/restoran-basabas-noktasi-hesaplama-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gider ve ciro çizgilerinin kesiştiği noktayı gösteren grafik illüstrasyonu">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Menü &amp; Kârlılık">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://qrmenuofficial.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://qrmenuofficial.com/blog/"},{"@type":"ListItem","position":3,"name":"Restoran Başabaş Noktası Hesaplama: Günde Kaç Misafir Gerekir?","item":"https://qrmenuofficial.com/blog/restoran-basabas-noktasi-hesaplama/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Restoran Başabaş Noktası Hesaplama: Günde Kaç Misafir Gerekir?","description":"Restoran ve kafede başabaş noktası nasıl hesaplanır? Sabit ve değişken gider ayrımı, katkı payı formülü ve günlük misafir hedefi için adım adım örnek.","image":["https://qrmenuofficial.com/assets/blog/restoran-basabas-noktasi-hesaplama-1200.webp","https://qrmenuofficial.com/assets/blog/restoran-basabas-noktasi-hesaplama-og.jpg"],"datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"tr-TR","wordCount":402,"articleSection":"Menü & Kârlılık","mainEntityOfPage":{"@type":"WebPage","@id":"https://qrmenuofficial.com/blog/restoran-basabas-noktasi-hesaplama/"},"author":{"@type":"Organization","name":"QR Menu Official Editör Ekibi","url":"https://qrmenuofficial.com/"},"publisher":{"@type":"Organization","name":"QR Menu Official","url":"https://qrmenuofficial.com/","logo":{"@type":"ImageObject","url":"https://qrmenuofficial.com/assets/brand/apple-touch-icon.png"}},"citation":["https://qrmenuofficial.com/paketler/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Başabaş noktası nedir?","acceptedAnswer":{"@type":"Answer","text":"Cironun sabit ve değişken giderleri tam karşıladığı, kârın ve zararın sıfır olduğu seviyedir. Aylık sabit giderin katkı payı oranına bölünmesiyle bulunur."}},{"@type":"Question","name":"Personel gideri sabit mi değişken mi?","acceptedAnswer":{"@type":"Answer","text":"Kadrolu personel genellikle sabit sayılır. Yoğun güne göre çağrılan ekstra personel ve saatlik çalışanlar değişken gider olarak yazılabilir."}},{"@type":"Question","name":"Yeni açılacak kafe için nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Gerçek satış olmadığı için değişken oranı reçetelerden, kişi başı hesabı menü fiyatlarından tahmin edin. İlk iki ayın sonunda gerçek rakamlarla yeniden hesaplayın."}},{"@type":"Question","name":"Başabaş noktası ne sıklıkla güncellenmeli?","acceptedAnswer":{"@type":"Answer","text":"Kira, personel ya da malzeme maliyeti değiştiğinde. Değişiklik olmasa da üç ayda bir kontrol etmek yararlıdır."}},{"@type":"Question","name":"Paket sipariş başabaş hesabına nasıl girer?","acceptedAnswer":{"@type":"Answer","text":"Komisyon, kurye ve ambalaj nedeniyle katkı payı salondan farklıdır. Paket cirosunu ayrı katkı payıyla hesaplayıp iki sonucu birleştirin."}}]}</script>
+<!-- QRMO:HEAD:START -->
+<link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/brand/favicon-16.png?v=4">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png?v=4">
+<link rel="preload" href="../../assets/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/manrope-var-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../global/dist/qrmo-global.css?v=021b7420">
+<script src="../../global/dist/qrmo-conversion-config.js?v=021b7420"></script>
+<script defer src="../../global/dist/qrmo-global.js?v=021b7420"></script>
+<!-- QRMO:HEAD:END -->
+</head>
+<body class="qb-page qb-page--post">
+<!-- QRMO:HEADER:START -->
+<script>document.documentElement.classList.add("qrmo-gh-js")</script>
+<a class="qrmo-gh-skip" href="#icerik">İçeriğe geç</a>
+<header class="qrmo-gh" data-qrmo-gh>
+  <div class="qrmo-gh-shell">
+    <div class="qrmo-gh-in">
+      <a class="qrmo-gh-brand" href="../../" aria-label="QR Menu Official ana sayfa"><img class="qrmo-gh-logo qrmo-gh-logo--full" src="../../assets/brand/qr-menu-official-logo-v4.svg" alt="QR Menu Official" width="175" height="52" decoding="async" fetchpriority="high"><img class="qrmo-gh-logo qrmo-gh-logo--compact" src="../../assets/brand/qr-menu-official-logo-v4-compact.svg" alt="QR Menu Official" width="153" height="46" decoding="async" fetchpriority="high"></a>
+      <nav class="qrmo-gh-nav" aria-label="Ana menü">
+        <ul><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../">Ana Sayfa</a></li><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../moduller/">Çözümler</a></li><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../paketler/">Paketler &amp; Fiyatlar</a></li><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../canli-menu/">Canlı Menüyü Gör</a></li><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../sss/">S.S.S.</a></li><li class="qrmo-gh-item"><a class="qrmo-gh-link" href="../../blog/" aria-current="true">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="qrmo-gh-acct" data-qrmo-acct-group data-acct-account="../../hesabim/"><a class="qrmo-gh-acct-link" href="../../giris/" data-acct-main data-acct-login="../../giris/"><span class="qrmo-gh-acct-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></span><span class="qrmo-gh-acct-label" data-acct-label>Giriş Yap</span></a><span class="qrmo-gh-acct-sep" aria-hidden="true" data-acct-sep>/</span><a class="qrmo-gh-acct-link qrmo-gh-acct-link--signup" href="../../giris/?sekme=uye" data-acct-signup><span>Kayıt Ol</span></a></div>
+      <a class="qrmo-gh-cta" href="../../iletisim/"><span class="qrmo-gh-qr-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path class="qrmo-gh-mail-flap" d="M3.5 7.5 12 13.5l8.5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle class="qrmo-gh-mail-ping" cx="20" cy="5" r="2.6" fill="currentColor"/></svg></span><span>İletişime Geçin</span></a>
+      <button class="qrmo-gh-burger" type="button" aria-expanded="false" aria-controls="qrmo-gh-drawer" aria-label="Menüyü aç">
+        <span class="qrmo-gh-burger-label">MENÜ</span>
+        <span class="qrmo-gh-burger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div class="qrmo-gh-backdrop" data-qrmo-gh-backdrop aria-hidden="true"></div>
+  <div class="qrmo-gh-drawer" id="qrmo-gh-drawer" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
+    <div class="qrmo-gh-drawer-top">
+      <a class="qrmo-gh-drawer-brand" href="../../">
+        <img src="../../assets/brand/qr-menu-official-logo-v4-compact.svg" alt="QR Menu Official" width="167" height="50" decoding="async">
+      </a>
+      <button class="qrmo-gh-drawer-close" type="button" aria-label="Menüyü kapat">×</button>
+    </div>
+    <div class="qrmo-gh-drawer-intro">
+      <p class="qrmo-gh-drawer-eyebrow">RESTORANLAR İÇİN DİJİTAL ÇÖZÜMLER</p>
+      <h2 class="qrmo-gh-drawer-title">Restoranınızı<br>Dijitalde Büyütün.</h2>
+      <p class="qrmo-gh-drawer-desc">Menü, masa ve servis tek sistemde: misafir kendi dilinde seçer, ekibiniz talepleri tek panelden yönetir.</p>
+    </div>
+    <nav class="qrmo-gh-d-cards" aria-label="Mobil menü">
+      <a class="qrmo-gh-d-card" href="../../">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Ana Sayfa</span>
+          <span class="qrmo-gh-d-card-sub">QR Menu Official dünyasını keşfedin</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../moduller/">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h4v4h3v3h-7v-7ZM18 11v3"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Çözümler</span>
+          <span class="qrmo-gh-d-card-sub">İşletmeniz için akıllı dijital araçlar</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../paketler/">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Paketler &amp; Fiyatlar</span>
+          <span class="qrmo-gh-d-card-sub">İşletmenize uygun planı seçin</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../canli-menu/">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 5h6M10 18h4"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Canlı Menüyü Gör</span>
+          <span class="qrmo-gh-d-card-sub">Demo menüyü telefonunuzda deneyin</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../sss/">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.2c0 1.6-2.4 2-2.4 3.5"/><path d="M12 17.2h.01"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Sıkça Sorulan Sorular</span>
+          <span class="qrmo-gh-d-card-sub">Karar vermeden önce sorulanlar</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../blog/" aria-current="true">
+        
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title">Blog ve Rehberler</span>
+          <span class="qrmo-gh-d-card-sub">Restoran ve kafe yönetimi rehberleri</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="qrmo-gh-d-card" href="../../giris/" data-qrmo-acct data-acct-login="../../giris/" data-acct-account="../../hesabim/">
+      <span class="qrmo-gh-d-card-left">
+        <span class="qrmo-gh-d-card-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></span>
+        <span class="qrmo-gh-d-card-text">
+          <span class="qrmo-gh-d-card-title" data-acct-label>Giriş Yap</span>
+          <span class="qrmo-gh-d-card-sub" data-acct-sub>Giriş yapın ya da üye olun</span>
+        </span>
+      </span>
+      <span class="qrmo-gh-d-card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+    <section class="qrmo-gh-d-section">
+      <div class="qrmo-gh-d-section-head">
+        <h3 class="qrmo-gh-d-section-title">Çözümlerimiz</h3>
+        <span class="qrmo-gh-d-section-line"></span>
+      </div>
+      <div class="qrmo-gh-d-sol-grid">
+        <a class="qrmo-gh-d-sol" href="../../moduller/restoran-menu/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Dijital QR Menü</span>
+          <span class="qrmo-gh-d-sol-desc">Ürün ve fiyatları tek panelden yönetin</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/servis-paneli/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 17V11a6 6 0 0 1 12 0v6M4 17h16M10 20.5h4"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Garson &amp; Hesap İsteme</span>
+          <span class="qrmo-gh-d-sol-desc">Talepler servis paneline düşer</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/menu-asistani/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Menü Asistanı</span>
+          <span class="qrmo-gh-d-sol-desc">Misafirin sorusunu menünüzden yanıtlar</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/coklu-dil/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Çoklu Dil</span>
+          <span class="qrmo-gh-d-sol-desc">Menü misafirin dilinde açılır</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/menu-muhendisligi/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20v-6M12 20V6M19 20v-10"/><path d="M3 20h18"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Menü Mühendisliği</span>
+          <span class="qrmo-gh-d-sol-desc">Kârlı ürünü öne çıkarın</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/yorum-geri-bildirim/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Yorum &amp; Geri Bildirim</span>
+          <span class="qrmo-gh-d-sol-desc">Puan ve yorumları panelde toplayın</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/qr-masa/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h.01M17 20v-.01"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">QR Masa</span>
+          <span class="qrmo-gh-d-sol-desc">Her masaya özel QR kodu üretin</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/akilli-filtreleme/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Akıllı Filtreleme</span>
+          <span class="qrmo-gh-d-sol-desc">Alerjen ve kaloriye göre ürün bulun</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/qr-analytics/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">QR Analytics</span>
+          <span class="qrmo-gh-d-sol-desc">Menü görüntüleme ve tıklamaları izleyin</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/whatsapp-paket-siparis/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">WhatsApp Paket Sipariş</span>
+          <span class="qrmo-gh-d-sol-desc">Sepet, adres ve toplam hazır mesajda</span>
+        </a>
+        <a class="qrmo-gh-d-sol" href="../../moduller/masa-oturum-guvenligi/">
+          <span class="qrmo-gh-d-sol-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="qrmo-gh-d-sol-name">Masa Oturum Güvenliği</span>
+          <span class="qrmo-gh-d-sol-desc">İmzalı, süreli masa oturumu açın</span>
+        </a>
+      </div>
+    </section>
+    <div class="qrmo-gh-d-trust">
+      <h3 class="qrmo-gh-d-trust-title">Neden QR Menu Official?</h3>
+      <div class="qrmo-gh-d-trust-list">
+        <div class="qrmo-gh-d-trust-item">
+          <span class="qrmo-gh-d-trust-check" aria-hidden="true">✓</span>
+          <span>Misafir uygulama indirmeden, tarayıcıdan açar</span>
+        </div>
+        <div class="qrmo-gh-d-trust-item">
+          <span class="qrmo-gh-d-trust-check" aria-hidden="true">✓</span>
+          <span>Fiyat ve ürünleri tek panelden güncellersiniz</span>
+        </div>
+        <div class="qrmo-gh-d-trust-item">
+          <span class="qrmo-gh-d-trust-check" aria-hidden="true">✓</span>
+          <span>Temel, Pro ve Plus: işletmenize uygun paket</span>
+        </div>
+      </div>
+    </div>
+    <div class="qrmo-gh-drawer-bottom">
+      <a class="qrmo-gh-cta qrmo-gh-cta--drawer" href="../../iletisim/"><span class="qrmo-gh-qr-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path class="qrmo-gh-mail-flap" d="M3.5 7.5 12 13.5l8.5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle class="qrmo-gh-mail-ping" cx="20" cy="5" r="2.6" fill="currentColor"/></svg></span><span>İletişime Geçin</span><span aria-hidden="true">→</span></a>
+      
+    </div>
+  </div>
+</header>
+<!-- QRMO:HEADER:END -->
+<main id="icerik" class="qb">
+  <article class="qb-article">
+    <header class="qb-article__head qb-wrap">
+      <nav class="qb-crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../">Ana Sayfa</a></li><li><a href="../../blog/">Blog</a></li><li aria-current="page">Restoran Başabaş Noktası Hesaplama: Günde Kaç Misafir Gerekir?</li></ol></nav>
+      <div class="qb-article__intro">
+        <p class="qb-meta"><span class="qb-chip">Menü &amp; Kârlılık</span><time datetime="2026-12-24">24 Aralık 2026</time><span>3 dk okuma</span></p>
+        <h1>Restoran Başabaş Noktası Hesaplama: Günde Kaç Misafir Gerekir?</h1>
+        <p class="qb-article__lead">'Bu ay iyiydi' bir his, başabaş noktası bir sayıdır. Kapıyı açmanın günlük bedelini misafir sayısına çevirin.</p>
+      </div>
+      <figure class="qb-article__cover"><img src="../../assets/blog/restoran-basabas-noktasi-hesaplama-1200.webp" srcset="../../assets/blog/restoran-basabas-noktasi-hesaplama-720.webp 720w, ../../assets/blog/restoran-basabas-noktasi-hesaplama-1200.webp 1200w" sizes="(min-width: 1024px) 45vw, 90vw" width="1200" height="630" alt="Gider ve ciro çizgilerinin kesiştiği noktayı gösteren grafik illüstrasyonu" fetchpriority="high" decoding="async"></figure>
+    </header>
+
+    <div class="qb-wrap qb-article__layout">
+      <aside class="qb-toc" aria-labelledby="qb-toc-title">
+        <details open data-qb-toc>
+          <summary id="qb-toc-title">İçindekiler</summary>
+          <ol><li><a href="#ayrim">Önce giderleri ikiye ayırın</a></li><li><a href="#formul">Formül</a></li><li><a href="#ornek">Adım adım örnek</a></li><li><a href="#hedef-kar">Hedef kâr eklemek</a></li><li><a href="#duyarlilik">Hangi kolu çekmek daha etkili?</a></li><li><a href="#gunluk">Hesabı günlük kullanıma çevirin</a></li><li><a href="#hatalar">Sık yapılan hatalar</a></li><li><a href="#sss">Sık sorulan sorular</a></li></ol>
+        </details>
+      </aside>
+
+      <div class="qb-prose">
+        <section class="qb-answer" aria-label="Kısa cevap"><p class="qb-answer__label">Kısa cevap</p><p>Başabaş noktası, cironun bütün giderleri tam olarak karşıladığı seviyedir. Formülü: aylık sabit gider ÷ katkı payı oranı. Sabit gider 300.000 TL ve değişken gider oranı %45 ise katkı payı %55, başabaş cirosu yaklaşık 545.000 TL olur. Bu tutarı kişi başı ortalama hesaba ve açık gün sayısına bölünce günlük misafir hedefiniz çıkar.</p></section>
+        <h2 id="ayrim">Önce giderleri ikiye ayırın</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Sabit gider</th><th>Değişken gider</th></tr></thead>
+  <tbody>
+    <tr><td>Kira ve aidat</td><td>Yiyecek ve içecek malzemesi</td></tr>
+    <tr><td>Kadrolu personel ve SGK</td><td>Paket ambalajı</td></tr>
+    <tr><td>Muhasebe, yazılım, internet</td><td>Platform komisyonu, kurye</td></tr>
+    <tr><td>Sigorta, amortisman, kredi faizi</td><td>Kart ve yemek kartı komisyonu</td></tr>
+    <tr><td>Elektriğin açık olmakla gelen kısmı</td><td>Yoğunluğa göre çağrılan ekstra personel</td></tr>
+  </tbody>
+</table></div>
+<p>Ölçüt basit: o gün hiç misafir gelmese de ödeyecek misiniz? Cevap evetse sabittir. Kendi emeğinize de bir maaş yazın; yazmazsanız hesap işletmenin değil sizin zararınızı gizler.</p>
+
+<h2 id="formul">Formül</h2>
+<p><strong>Katkı payı oranı = 1 − (Değişken gider ÷ Net ciro)</strong></p>
+<p><strong>Başabaş cirosu = Aylık sabit gider ÷ Katkı payı oranı</strong></p>
+
+<h2 id="ornek">Adım adım örnek</h2>
+<ol>
+  <li>Aylık sabit gider: 300.000 TL</li>
+  <li>Geçen ay net ciro 600.000 TL, değişken gider 270.000 TL. Değişken oran: 270.000 ÷ 600.000 = %45. Katkı payı: %55.</li>
+  <li>Başabaş cirosu: 300.000 ÷ 0,55 ≈ 545.455 TL.</li>
+  <li>Kişi başı ortalama hesap (KDV hariç) 300 TL ise: 545.455 ÷ 300 ≈ 1.819 misafir.</li>
+  <li>Ayda 26 gün açıksanız: 1.819 ÷ 26 ≈ günde 70 misafir.</li>
+</ol>
+<p class="qb-note">Rakamlar hesap örneğidir. Kendi giderlerinizi ve KDV hariç cironuzu kullanın.</p>
+<p>Şimdi "bugün 55 misafir geldi" cümlesi bir anlam taşıyor: işletme o gün kapıyı açtığı için para kaybetti.</p>
+
+<h2 id="hedef-kar">Hedef kâr eklemek</h2>
+<p>Yalnızca başabaşı değil, istediğiniz kârı da ekleyebilirsiniz. Ayda 100.000 TL kâr için: (300.000 + 100.000) ÷ 0,55 ≈ 727.273 TL ciro. Günlük karşılığı yaklaşık 94 misafirdir. Kişi başı hesabı 300 TL'den 330 TL'ye çıkarabilirseniz aynı hedef 85 misafire iner.</p>
+
+<h2 id="duyarlilik">Hangi kolu çekmek daha etkili?</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Değişiklik</th><th>Yeni başabaş</th><th>Günlük misafir</th></tr></thead>
+  <tbody>
+    <tr><td>Başlangıç</td><td>545.455 TL</td><td>70</td></tr>
+    <tr><td>Sabit gider 30.000 TL azalır</td><td>490.909 TL</td><td>63</td></tr>
+    <tr><td>Değişken oran %45'ten %42'ye iner</td><td>517.241 TL</td><td>67</td></tr>
+    <tr><td>Kişi başı hesap 300'den 330 TL'ye çıkar</td><td>545.455 TL</td><td>64</td></tr>
+  </tbody>
+</table></div>
+<p>Kira pazarlığı kadar etkili bir kol genellikle göz ardı edilir: kişi başı hesap. Misafir sayısı aynı kalırken bir içecek ya da tatlı eklenmesi hedefi düşürür. Zorlamadan yapma yolları için <a href="../../blog/restoranda-ek-satis/">ek satış rehberine</a> bakın.</p>
+
+<h2 id="gunluk">Hesabı günlük kullanıma çevirin</h2>
+<ul>
+  <li>Başabaş misafir sayısını vardiya panosuna yazın.</li>
+  <li>Haftanın günlerini ayrı hedefleyin; pazartesi ile cumartesi aynı olamaz.</li>
+  <li>Sabit giderde değişiklik olduğunda (kira artışı, yeni personel) aynı gün yeniden hesaplayın.</li>
+  <li>Yeni bir harcamayı misafire çevirin: ayda 5.500 TL'lik bir gider, %55 katkı payıyla 10.000 TL ek ciro, yani 300 TL'den ayda 34 misafir demektir. Kendi yazılım giderinizi de böyle sorgulayın.</li>
+</ul>
+
+<h2 id="hatalar">Sık yapılan hatalar</h2>
+<ul>
+  <li>KDV dahil ciroyla hesap yapmak.</li>
+  <li>Kart ve yemek kartı komisyonunu unutmak.</li>
+  <li>Yıllık ödemeleri (sigorta, bakım, tabela vergisi) aya bölmemek.</li>
+  <li>Sezonluk işletmede yaz ayının sonucunu bütün yıla yaymak.</li>
+</ul>
+
+<div class="qb-cta-inline">
+  <p><strong>Menü programının bedelini de hesaba katın.</strong> Paket fiyatlarını açıkça görün.</p>
+  <a class="qb-btn" href="../../paketler/">Paketleri İnceleyin <span aria-hidden="true">→</span></a>
+</div>
+
+        <section class="qb-faq" aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <details><summary><h3>Başabaş noktası nedir?</h3></summary><p>Cironun sabit ve değişken giderleri tam karşıladığı, kârın ve zararın sıfır olduğu seviyedir. Aylık sabit giderin katkı payı oranına bölünmesiyle bulunur.</p></details>
+          <details><summary><h3>Personel gideri sabit mi değişken mi?</h3></summary><p>Kadrolu personel genellikle sabit sayılır. Yoğun güne göre çağrılan ekstra personel ve saatlik çalışanlar değişken gider olarak yazılabilir.</p></details>
+          <details><summary><h3>Yeni açılacak kafe için nasıl hesaplanır?</h3></summary><p>Gerçek satış olmadığı için değişken oranı reçetelerden, kişi başı hesabı menü fiyatlarından tahmin edin. İlk iki ayın sonunda gerçek rakamlarla yeniden hesaplayın.</p></details>
+          <details><summary><h3>Başabaş noktası ne sıklıkla güncellenmeli?</h3></summary><p>Kira, personel ya da malzeme maliyeti değiştiğinde. Değişiklik olmasa da üç ayda bir kontrol etmek yararlıdır.</p></details>
+          <details><summary><h3>Paket sipariş başabaş hesabına nasıl girer?</h3></summary><p>Komisyon, kurye ve ambalaj nedeniyle katkı payı salondan farklıdır. Paket cirosunu ayrı katkı payıyla hesaplayıp iki sonucu birleştirin.</p></details>
+        </section>
+
+        <section class="qb-sources" aria-labelledby="kaynaklar">
+          <h2 id="kaynaklar">Kaynaklar</h2>
+          <ol><li><a href="https://qrmenuofficial.com/paketler/" rel="noopener" target="_blank">QR Menu Official — Paketler ve fiyatlar</a></li></ol>
+          <p class="qb-sources__note">Son kontrol: 24 Aralık 2026. Yazıda yer alan ürün özellikleri QR Menu Official'ın mevcut paket içeriğiyle sınırlıdır.</p>
+        </section>
+
+        <aside class="qb-product-box" aria-label="İlgili çözümler">
+          <p class="qb-eyebrow">İlgili çözümler</p>
+          <ul><li><a href="../../paketler/">Paketler ve fiyatlar <span aria-hidden="true">→</span></a></li><li><a href="../../moduller/menu-muhendisligi/">Menü Mühendisliği (maliyet ve reçete) <span aria-hidden="true">→</span></a></li></ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="qb-wrap qb-related" aria-labelledby="qb-related-title">
+    <h2 id="qb-related-title" class="qb-section-title">İlgili yazılar</h2>
+    <div class="qb-grid"><article class="qb-card" data-cat="karlilik">
+  <a class="qb-card__link" href="../../blog/food-cost-orani-kac-olmali/">
+    <span class="qb-card__media"><img src="../../assets/blog/food-cost-orani-kac-olmali-720.webp" srcset="../../assets/blog/food-cost-orani-kac-olmali-720.webp 720w, ../../assets/blog/food-cost-orani-kac-olmali-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 45vw, 90vw" width="720" height="378" alt="İki yüzde göstergesi ve aralarındaki farkı gösteren illüstrasyon" loading="lazy" decoding="async"></span>
+    <span class="qb-card__body">
+      <span class="qb-meta"><span class="qb-chip">Menü &amp; Kârlılık</span><span>4 dk okuma</span></span>
+      <h3 class="qb-card__title">Food Cost Oranı Kaç Olmalı? Teorik ve Gerçek Maliyet Farkını Bulmak</h3>
+      <span class="qb-card__excerpt">Reçeteniz yüzde 28 diyor, ay sonu yüzde 31 çıkıyor. O üç puan nereye gitti? Farkı bulmanın yöntemi, ideal oranı aramaktan daha çok para kazandırır.</span>
+      <span class="qb-card__more">Yazıyı oku <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</article>
+<article class="qb-card" data-cat="karlilik">
+  <a class="qb-card__link" href="../../blog/restoran-cirosu-artirma/">
+    <span class="qb-card__media"><img src="../../assets/blog/restoran-cirosu-artirma-720.webp" srcset="../../assets/blog/restoran-cirosu-artirma-720.webp 720w, ../../assets/blog/restoran-cirosu-artirma-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 45vw, 90vw" width="720" height="378" alt="Masa devri, saat ve hesap fişi simgelerini gösteren illüstrasyon" loading="lazy" decoding="async"></span>
+    <span class="qb-card__body">
+      <span class="qb-meta"><span class="qb-chip">Menü &amp; Kârlılık</span><span>4 dk okuma</span></span>
+      <h3 class="qb-card__title">Restoran Cirosunu Etkileyen 10 Operasyonel Kalem</h3>
+      <span class="qb-card__excerpt">Ciroyu tek bir hamle değil, her gün tekrarlanan küçük kalemler belirler. Bu kalemleri ölçmeden neyi iyileştirdiğinizi bilemezsiniz.</span>
+      <span class="qb-card__more">Yazıyı oku <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</article>
+<article class="qb-card" data-cat="isletme">
+  <a class="qb-card__link" href="../../blog/kafe-acmak-icin-gerekli-belgeler/">
+    <span class="qb-card__media"><img src="../../assets/blog/kafe-acmak-icin-gerekli-belgeler-720.webp" srcset="../../assets/blog/kafe-acmak-icin-gerekli-belgeler-720.webp 720w, ../../assets/blog/kafe-acmak-icin-gerekli-belgeler-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 45vw, 90vw" width="720" height="378" alt="Kafe tabelası, ruhsat belgesi ve kontrol listesini gösteren illüstrasyon" loading="lazy" decoding="async"></span>
+    <span class="qb-card__body">
+      <span class="qb-meta"><span class="qb-chip">İşletme &amp; Görünürlük</span><span>4 dk okuma</span></span>
+      <h3 class="qb-card__title">Kafe Açmak İçin Gerekli Belgeler ve Adımlar: Sırasıyla Yapılacaklar</h3>
+      <span class="qb-card__excerpt">Kafe açarken en pahalı hata yanlış belge değil, yanlış sıra: kirayı imzalayıp sonra tapuya bakmak. Belgeleri başvuru sırasına göre dizdik.</span>
+      <span class="qb-card__more">Yazıyı oku <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</article></div>
+  </section>
+
+  <section class="qb-wrap qb-cta-wrap" aria-labelledby="qb-cta-title">
+  <div class="qb-cta">
+    <p class="qb-eyebrow">Demo</p>
+    <h2 id="qb-cta-title">Okuduklarınızı kendi menünüzde düşünün.</h2>
+    <p>Temel, Pro ve Plus paketlerinin demo menülerini telefonunuzda açın; sorularınız için bize ulaşın.</p>
+    <div class="qb-cta__actions"><a class="qb-btn qb-btn--gold" href="../../canli-menu/">Canlı Menüyü Gör <span aria-hidden="true">→</span></a><a class="qb-btn qb-btn--ghost" href="../../iletisim/">İletişime Geçin</a></div>
+  </div>
+</section>
+</main>
+<!-- QRMO:FOOTER:START -->
+<footer class="qrmo-gf" data-qrmo-gf aria-labelledby="qrmo-gf-title">
+  <div class="qrmo-gf-in">
+    <h2 class="qrmo-gf-sr-only" id="qrmo-gf-title">QR Menu Official Footer</h2>
+    <div class="qrmo-gf-top">
+      <section class="qrmo-gf-brand" aria-label="QR Menu Official">
+        <a class="qrmo-gf-brand-link" href="../../" aria-label="QR Menu Official ana sayfa">
+      <img class="qrmo-gf-logo qrmo-gf-logo--full" src="../../assets/brand/qr-menu-official-logo-v4.svg" alt="QR Menu Official" width="220" height="65" decoding="async" loading="lazy">
+      <img class="qrmo-gf-logo qrmo-gf-logo--compact" src="../../assets/brand/qr-menu-official-logo-v4-compact.svg" alt="QR Menu Official" width="180" height="54" decoding="async" loading="lazy">
+    </a>
+        <p class="qrmo-gf-brand-desc">Restoran ve kafelerin menülerini kolayca yönetebileceği, müşterilerine modern bir deneyim sunabileceği dijital menü çözümleri.</p>
+        
+      </section>
+      <section class="qrmo-gf-cta" aria-label="QR Menü başlangıç çağrısı">
+        <p class="qrmo-gf-cta-label">Dijital menüye geçiş</p>
+        <h3 class="qrmo-gf-cta-title">Menünüzü dijitale taşıyın.</h3>
+        <p class="qrmo-gf-cta-desc">İşletmeniz için modern bir QR menü oluşturmak üzere ilk adımı atın.</p>
+        <a class="qrmo-gf-cta-btn" href="../../iletisim/"><span>İletişime Geçin</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </section>
+    </div>
+    <nav class="qrmo-gf-nav" aria-label="Footer navigasyonu">
+      <details class="qrmo-gf-col" open>
+        <summary><span class="qrmo-gf-h">Ürün</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="qrmo-gf-links"><li><a href="../../">Ana Sayfa</a></li><li><a href="../../moduller/">Çözümler</a></li><li><a href="../../paketler/">Paketler &amp; Fiyatlar</a></li><li><a href="../../canli-menu/">Canlı Menüyü Gör</a></li><li><a href="../../blog/" aria-current="true">Blog</a></li></ul>
+      </details>
+      <details class="qrmo-gf-col" open>
+        <summary><span class="qrmo-gf-h">Çözümlerimiz</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="qrmo-gf-links"><li><a href="../../moduller/restoran-menu/">Dijital QR Menü</a></li><li><a href="../../moduller/qr-masa/">QR Masa</a></li><li><a href="../../moduller/servis-paneli/">Servis Paneli</a></li><li><a href="../../moduller/whatsapp-paket-siparis/">WhatsApp Paket Sipariş</a></li><li><a href="../../moduller/menu-asistani/">Menü Asistanı</a></li><li><a href="../../moduller/coklu-dil/">Çoklu Dil</a></li><li><a href="../../restoran-icin-qr-menu/">Restoran İçin QR Menü</a></li><li><a href="../../kafe-icin-qr-menu/">Kafe İçin QR Menü</a></li><li><a href="../../pastane-icin-qr-menu/">Pastane İçin QR Menü</a></li><li><a href="../../fast-food-icin-qr-menu/">Fast Food İçin QR Menü</a></li><li><a href="../../qr-menu-olustur/">QR Menü Oluştur</a></li></ul>
+      </details>
+      <details class="qrmo-gf-col" open>
+        <summary><span class="qrmo-gf-h">Müşteri Hizmetleri</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="qrmo-gf-links"><li><a href="../../iletisim/">İletişim</a></li><li><a href="../../iletisim/#talep">Bilgi Talep Formu</a></li><li><a href="../../giris/" data-acct-foot="login" data-acct-account="../../hesabim/">Giriş Yap</a></li><li><a href="../../giris/?sekme=uye" data-acct-foot="signup" data-acct-account="../../hesabim/">Kayıt Ol</a></li><li><a href="../../sss/">Sıkça Sorulan Sorular</a></li></ul>
+      </details>
+      <details class="qrmo-gf-col" open>
+        <summary><span class="qrmo-gf-h">Yasal Bilgiler</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="qrmo-gf-links"><li><a href="../../gizlilik/">Gizlilik ve KVKK</a></li><li><a href="../../cerez-politikasi/">Çerez Politikası</a></li><li><a href="../../kullanim-sartlari/">Kullanım Şartları</a></li></ul>
+      </details>
+    </nav>
+    <div class="qrmo-gf-bottom">
+      <p class="qrmo-gf-copy">© 2026 QR MENU OFFICIAL. Tüm hakları saklıdır.</p>
+      
+    </div>
+    <div class="qrmo-gf-signature">QR Menu Official</div>
+  </div>
+</footer>
+<!-- QRMO:FOOTER:END -->
+</body>
+</html>

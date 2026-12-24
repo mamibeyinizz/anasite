@@ -24,5 +24,12 @@
 ## Teknik SEO durumu
 - Her yazıda: benzersiz `<title>`/meta açıklama, canonical, Open Graph (+ 1200×630 JPG), Twitter kartı, BlogPosting + FAQPage + BreadcrumbList JSON-LD, tek H1, sıralı H2/H3, içindekiler, FAQ, kaynaklar, iç bağlantılar.
 - `sitemap-blog.xml` (görsel uzantılı), `sitemap.xml` (index), `robots.txt`, `blog/feed.xml` (RSS) eklendi.
-- **Açık:** `sitemap-paketler-moduller.xml` içinde `/sss/` yok (moduller/build.js çıktısı; bu PR'da dokunulmadı).
 - **Doğrulanamayan:** Bu ortamdan ticaret.gov.tr ve resmigazete.gov.tr açılamadı; kaynak bağlantıları arama sonuçlarından alındı, yayın öncesi tıklanıp kontrol edilmeli.
+
+## 2026-12-24 turu
+- 20 yeni yazı (`blog/posts-4a…4d.mjs`), 17 eski yazıya yeni bölüm, örnek hesap ve iç bağlantı. Toplam 45 yazı.
+- Mevzuat yazıları 30.01.2026 (servis/kuver yasağı) ve 13.03.2026 (içerik/kalori takvimi) değişikliklerine göre güncellendi; dayanaklar yazıların kaynak bölümünde.
+- Yeni ticari sayfalar: `/moduller/whatsapp-paket-siparis/`, `/pastane-icin-qr-menu/`, `/fast-food-icin-qr-menu/`. Bar/pub sayfası bilerek açılmadı (alkollü içki tanıtım kuralları).
+- Açılış sayfalarında masaüstünde metin 280px'lik sütuna sıkışıyordu; içindekiler sütunu eklendi.
+- `lastmod` artık yalnız içerik değişince ilerliyor (`seo/lastmod.js`).
+- **Yayın sonrası elle yapılacak:** Search Console'da `sitemap.xml` yeniden gönder, yeni ticari üç sayfa ile en güçlü beş yazı için "Dizine eklenmesini iste", Tarama istatistikleri > Barındırma durumu raporunu kontrol et.

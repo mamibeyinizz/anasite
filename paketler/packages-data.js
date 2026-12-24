@@ -139,6 +139,7 @@ window.QRMO_PRICING = {
     { id: "garson-cagir", name: "Garson çağrısı", category: "servis", from: "pro", page: "servis-paneli", blurb: "Misafir QR menüden tek dokunuşla garson çağırır. Talep, masa bilgisiyle servis paneline düşer." },
     { id: "hesap-iste", name: "Hesap talebi", category: "servis", from: "pro", page: "servis-paneli", blurb: "Misafir hesabın masaya getirilmesini ister. Bu istek ödeme almaz; kayıt servis paneline iletilir." },
     { id: "personel-rolu", name: "Personel ve servis rolleri", category: "servis", from: "pro", page: "servis-paneli", blurb: "Garson ve mutfak için sınırlı servis rolü vardır. Bu rolle giren kullanıcı paneli görür; menüyü ve ayarları görmez." },
+    { id: "paket-siparis", name: "WhatsApp paket sipariş", category: "servis", from: "pro", page: "whatsapp-paket-siparis", blurb: "Masada olmayan müşteri menüden sepet yapar; ürün, adres ve toplam hazır mesaj olarak WhatsApp’ınıza gelir. Ödeme kapıda alınır." },
     { id: "oturum-guvenligi", name: "Masa oturum güvenliği", category: "servis", from: "pro", page: "masa-oturum-guvenligi", blurb: "QR okutulduğunda imzalı bir masa oturumu başlar. Süre ve hareketsizlik limiti sizin ayarınızla sınırlanır." },
 
     { id: "analytics", name: "Menü analitiği", category: "isletme", from: "plus", page: "qr-analytics", blurb: "Menü görüntüleme, ürün tıklaması, masa hareketi ve sepet verilerini seçtiğiniz tarih aralığında raporlar." },

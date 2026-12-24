@@ -10,6 +10,7 @@ export const POSTS_3A = [
     slug: "qr-menu-programi-secimi",
     category: "qr-menu",
     date: "2026-11-05",
+    updated: "2026-12-24",
     readMin: 8,
     title: "QR Menü Programı Seçerken Sorulacak 12 Soru",
     seoTitle: "QR Menü Programı Nasıl Seçilir? Sorulacak 12 Soru",
@@ -65,6 +66,10 @@ export const POSTS_3A = [
 <h3 id="soru-12">12. Destek nasıl verilir?</h3>
 <p>Hangi kanaldan, hangi saatlerde ve kurulumda ne kadar yardım alacağınızı sorun.</p>
 
+<h2 id="deneme">Karar vermeden önce 20 dakikalık deneme</h2>
+<p>Satış sunumu her programda iyi görünür. Farkı, panelde kendiniz yaptığınız beş iş gösterir: bir ürün ekleyin, fiyatını değiştirin, iki porsiyon tanımlayın, ürünü gizleyin, ikinci dilde adını girin. Süreyi tutun ve kaç yerde yardım istediğinizi sayın. Bu işi her gün yapacak kişi kimse denemeyi o yapsın; işletme sahibinin değil, vardiya sorumlusunun rahat etmesi gerekir.</p>
+<p>Menü tarafını karşılaştırmak için <a href="@/blog/qr-menu-ornekleri/">QR menü örnekleri</a> yazısındaki on maddelik puan tablosunu, kendi sitenizde yayınlamayı düşünüyorsanız <a href="@/blog/wordpress-qr-menu-eklentisi/">WordPress eklentisi rehberini</a> kullanın.</p>
+
 <h2 id="qr-menu-official">QR Menu Official bu sorulara ne cevap verir?</h2>
 <ul>
   <li>Ürün ve fiyatı panelden kendiniz güncellersiniz; CSV ile toplu aktarma, porsiyon, ekstra, rozet ve tükendi işareti Temel paketten itibaren vardır.</li>
@@ -91,7 +96,7 @@ export const POSTS_3A = [
       { label: "QR Menu Official — Paketler ve fiyatlar", url: "https://qrmenuofficial.com/paketler/" },
       { label: "QR Menu Official — Modüller", url: "https://qrmenuofficial.com/moduller/" }
     ],
-    related: ["qr-menu-fiyatlari", "qr-menu-nedir", "ucretsiz-qr-menu"],
+    related: ["qr-menu-ornekleri", "wordpress-qr-menu-eklentisi", "qr-menu-fiyatlari"],
     products: [
       { label: "Paketler ve fiyatlar", path: "paketler/" },
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
@@ -104,6 +109,7 @@ export const POSTS_3A = [
     slug: "qr-ile-masadan-siparis",
     category: "servis",
     date: "2026-11-04",
+    updated: "2026-12-24",
     readMin: 7,
     title: "QR ile Masadan Sipariş: Nasıl Çalışır, Kime Uygun?",
     seoTitle: "QR ile Masadan Sipariş Sistemi: Nasıl Çalışır?",
@@ -156,6 +162,17 @@ export const POSTS_3A = [
 <h2 id="guvenlik">Masada olmayan biri sipariş verebilir mi?</h2>
 <p>Karekodun fotoğrafı çekilip paylaşılırsa, masada olmayan biri de menüyü açabilir. Bunu zorlaştırmak için siparişleri masaya bağlı, süresi sınırlı bir oturuma bağlamak gerekir. Ayrıntısı için <a href="@/blog/qr-menu-guvenligi/">QR menü güvenliği yazısına</a> bakın.</p>
 
+<h2 id="ilk-hafta">İlk hafta planı</h2>
+<ol>
+  <li><strong>1. gün:</strong> Yalnızca üç masada açın, siparişleri siz girin. Amaç ekranı ve sesi denemek.</li>
+  <li><strong>2–3. gün:</strong> Sakin saatlerde gerçek misafirle deneyin. Garson her siparişi masada sözlü olarak teyit etsin.</li>
+  <li><strong>4–5. gün:</strong> Salonun yarısında açın. Takılınan yerleri yazın: bulunamayan ürün, eksik ekstra, geç görülen sipariş.</li>
+  <li><strong>6–7. gün:</strong> Bütün salonda açın, teyidi yalnızca büyük siparişlerde yapın.</li>
+</ol>
+<p>Hafta sonunda iki sayıya bakın: siparişin ekrana düşmesiyle ilk hareket arasındaki süre ve düzeltilen sipariş sayısı. İlki uzunsa sorun yazılımda değil, ekrana kimin baktığındadır.</p>
+<h2 id="adisyon">Sipariş ile adisyon aynı şey değil</h2>
+<p>QR ile gelen sipariş ekibe iletilen bir taleptir, mali belge değildir. Kasa ya da adisyon programınızdaki kayıt yine açılır. Elektronik adisyon yükümlülüğünün nasıl doğduğunu <a href="@/blog/e-adisyon-nedir/">e-Adisyon yazısında</a> anlattık.</p>
+
 <h2 id="qr-menu-official">QR Menu Official'da masadan sipariş</h2>
 <p>QR ile sipariş Pro paketten itibaren vardır. Sipariş, masa bilgisiyle <a href="@/moduller/servis-paneli/">Servis Paneli</a>'ne düşer; panel sesli uyarı ve masaüstü bildirimi verebilir. Porsiyon ve ekstralar <a href="@/moduller/restoran-menu/">Restoran Menü</a> modülünde tanımladığınız seçeneklerden gelir. Siparişler imzalı ve süresi sınırlı bir masa oturumuna bağlanır. Sistem ödeme almaz.</p>
 
@@ -175,7 +192,7 @@ export const POSTS_3A = [
       { label: "QR Menu Official — Servis Paneli modül sayfası", url: "https://qrmenuofficial.com/moduller/servis-paneli/" },
       { label: "QR Menu Official — Masa Oturum Güvenliği modül sayfası", url: "https://qrmenuofficial.com/moduller/masa-oturum-guvenligi/" }
     ],
-    related: ["restoran-siparis-hatalari", "garson-cagirma-sistemi", "qr-menu-guvenligi"],
+    related: ["masa-qr-kodu-baski-rehberi", "restoran-siparis-hatalari", "e-adisyon-nedir"],
     products: [
       { label: "Servis Paneli modülü", path: "moduller/servis-paneli/" },
       { label: "QR Masa modülü", path: "moduller/qr-masa/" },
@@ -188,6 +205,7 @@ export const POSTS_3A = [
     slug: "restoranda-ek-satis",
     category: "karlilik",
     date: "2026-11-03",
+    updated: "2026-12-24",
     readMin: 7,
     title: "Restoranda Ek Satış: Israrcı Olmadan Öneri Yapmanın Yolları",
     seoTitle: "Restoranda Ek Satış (Upselling): Israrsız Öneri Rehberi",
@@ -225,6 +243,20 @@ export const POSTS_3A = [
 <h2 id="neyi">Neyi önermeli?</h2>
 <p>Ek satışın amacı yalnızca hesabı büyütmek değil, kârlı ürünleri öne çıkarmaktır. Hangi ürünün size gerçekten kazandırdığını bilmeden yapılan öneri, düşük kârlı bir ürünü satmanıza da yol açabilir. Bunun için ürün maliyetlerini bilmek gerekir: <a href="@/blog/recete-maliyeti-hesaplama/">reçete maliyeti</a> ve <a href="@/blog/menu-muhendisligi-nedir/">menü mühendisliği</a> yazılarına bakın.</p>
 
+<h2 id="cumleler">Ekiple çalışılacak hazır cümleler</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>An</th><th>Yerine</th><th>Şunu deneyin</th></tr></thead>
+  <tbody>
+    <tr><td>Oturma</td><td>"Ne içersiniz?"</td><td>"Soğuk bir limonatayla başlayalım mı, bugün taze sıktık."</td></tr>
+    <tr><td>Ana yemek</td><td>"Yanına bir şey?"</td><td>"Köftenin yanına közlenmiş biber çok yakışıyor, küçük tabağı var."</td></tr>
+    <tr><td>Paylaşım</td><td>"Büyük olsun mu?"</td><td>"Dört kişisiniz, iki meze yerine karışık tabak daha uygun gelir."</td></tr>
+    <tr><td>Kapanış</td><td>"Tatlı alır mısınız?"</td><td>"İki kaşıkla bir sütlaç getireyim mi?"</td></tr>
+  </tbody>
+</table></div>
+<p>Cümleyi ezberletmek yerine ürünü tattırın ve garsonun kendi kelimeleriyle söylemesini isteyin. Öneri misafirin toplamını düşürüyorsa da söyleyin; güven, bir sonraki öneriyi kabul ettirir.</p>
+<h2 id="olcum">Sonucu nasıl ölçersiniz?</h2>
+<p>Tek bir ürün seçin, iki hafta boyunca önerin. Ölçü: <strong>önerilen ürünün adisyon başına adedi</strong>. 100 adisyonda 12 limonata satarken 19'a çıktıysa öneri işe yarıyor demektir. Ortalama hesaba bakmak yanıltır; o sayı fiyat artışından da yükselir.</p>
+
 <h2 id="kacinin">Kaçınılması gerekenler</h2>
 <ul>
   <li>Her masaya aynı ezber cümleyi söylemek.</li>
@@ -247,7 +279,7 @@ export const POSTS_3A = [
       { label: "QR Menu Official — Restoran Menü modül sayfası", url: "https://qrmenuofficial.com/moduller/restoran-menu/" },
       { label: "QR Menu Official — Menü Asistanı modül sayfası", url: "https://qrmenuofficial.com/moduller/menu-asistani/" }
     ],
-    related: ["kombo-menu", "menu-muhendisligi-nedir", "recete-maliyeti-hesaplama"],
+    related: ["kombo-menu", "masa-devir-hizi-hesaplama", "menu-muhendisligi-nedir"],
     products: [
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },
       { label: "Menü Asistanı modülü", path: "moduller/menu-asistani/" },
@@ -260,6 +292,7 @@ export const POSTS_3A = [
     slug: "recete-maliyeti-hesaplama",
     category: "karlilik",
     date: "2026-11-02",
+    updated: "2026-12-24",
     readMin: 8,
     title: "Reçete Maliyeti Nasıl Hesaplanır? Fire Payı Dahil Adım Adım",
     seoTitle: "Reçete Maliyeti ve Food Cost Hesaplama: Adım Adım",
@@ -300,6 +333,22 @@ export const POSTS_3A = [
 <p><strong>Maliyet oranı (%) = Porsiyon maliyeti ÷ Vergisiz satış fiyatı × 100</strong></p>
 <p>Bu oran, satış fiyatının ne kadarının malzemeye gittiğini gösterir. Hangi oranın uygun olduğu, işletmenizin kira, personel ve enerji gibi diğer giderlerine bağlıdır; başka bir işletmenin oranını doğrudan kopyalamak yanıltıcı olabilir.</p>
 
+<h2 id="tam-ornek">Rakamlarla tam örnek</h2>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Malzeme</th><th>Miktar</th><th>Fire sonrası birim</th><th>Tutar</th></tr></thead>
+  <tbody>
+    <tr><td>Kıyma</td><td>150 g</td><td>600 TL / kg</td><td>90,00 TL</td></tr>
+    <tr><td>Soğan</td><td>30 g</td><td>44,40 TL / kg</td><td>1,33 TL</td></tr>
+    <tr><td>Lavaş</td><td>1 adet</td><td>6 TL</td><td>6,00 TL</td></tr>
+    <tr><td>Garnitür, sos, yağ</td><td>—</td><td>—</td><td>12,67 TL</td></tr>
+    <tr><td colspan="3"><strong>Porsiyon maliyeti</strong></td><td><strong>110,00 TL</strong></td></tr>
+  </tbody>
+</table></div>
+<p>KDV hariç satış fiyatı 340 TL ise oran 110 ÷ 340 ≈ %32,4, porsiyonun bıraktığı tutar 230 TL'dir. Kıyma 600 TL'den 690 TL'ye çıkarsa porsiyon maliyeti 13,50 TL artar ve oran %36,3 olur. Aynı katkıyı korumak için fiyatın 353,50 TL'ye gelmesi gerekir.</p>
+<p class="qb-note">Fiyatlar örnektir; kendi faturalarınızdaki tutarları kullanın.</p>
+<h2 id="teorik">Reçete maliyeti yeterli mi?</h2>
+<p>Reçete, tabağın kaça mal olması <strong>gerektiğini</strong> söyler. Ay sonunda gerçekte kaça mal olduğunu görmek için stok sayımı gerekir. Aradaki fark porsiyon taşması ve kaydedilmeyen firedir; bulma yöntemini <a href="@/blog/food-cost-orani-kac-olmali/">teorik ve gerçek food cost farkı</a> yazısında anlattık.</p>
+
 <h2 id="guncelleme">5. Adım: Düzenli güncelleyin</h2>
 <p>Reçete maliyeti bir kez hesaplanıp unutulacak bir rakam değildir. Malzeme fiyatı değiştiğinde ya da tedarikçi değiştirdiğinizde ilgili ürünlerin maliyetini yeniden hesaplayın. Fiyat artışını menüye nasıl yansıtacağınızı <a href="@/blog/restoran-fiyat-artisi-menuye-nasil-yansitilir/">fiyat artışı rehberinde</a> anlattık.</p>
 
@@ -326,7 +375,7 @@ export const POSTS_3A = [
       { label: "QR Menu Official — Menü Mühendisliği modül sayfası", url: "https://qrmenuofficial.com/moduller/menu-muhendisligi/" },
       { label: "Gelir İdaresi Başkanlığı — KDV", url: "https://www.gib.gov.tr/" }
     ],
-    related: ["menu-fiyatlandirma", "menu-muhendisligi-nedir", "restoran-fiyat-artisi-menuye-nasil-yansitilir"],
+    related: ["food-cost-orani-kac-olmali", "menu-fiyatlandirma", "menu-muhendisligi-nedir"],
     products: [
       { label: "Menü Mühendisliği (maliyet ve reçete)", path: "moduller/menu-muhendisligi/" },
       { label: "Paketler ve fiyatlar", path: "paketler/" }
@@ -338,6 +387,7 @@ export const POSTS_3A = [
     slug: "menu-fiyatlandirma",
     category: "karlilik",
     date: "2026-11-01",
+    updated: "2026-12-24",
     readMin: 7,
     title: "Menü Fiyatlandırma Yöntemleri: Restoran Fiyatı Nasıl Belirlenir?",
     seoTitle: "Menü Fiyatlandırma: Restoranda Fiyat Nasıl Belirlenir?",
@@ -371,6 +421,21 @@ export const POSTS_3A = [
   <li>Satış adedini ve katkı payını izleyip fiyatı zamanla düzeltin.</li>
 </ol>
 
+<h2 id="ornek">Aynı ürüne dört yöntemle bakmak</h2>
+<p>Porsiyon maliyeti 90 TL olan bir ana yemek düşünün (KDV hariç, örnek değerler):</p>
+<div class="qb-table-wrap"><table>
+  <thead><tr><th>Yöntem</th><th>Hesap</th><th>Çıkan fiyat</th></tr></thead>
+  <tbody>
+    <tr><td>Maliyet artı (%30 hedef)</td><td>90 ÷ 0,30</td><td>300 TL</td></tr>
+    <tr><td>Katkı payı (200 TL hedef)</td><td>90 + 200</td><td>290 TL</td></tr>
+    <tr><td>Rakip aralığı</td><td>Çevredeki dört işletme</td><td>270–330 TL</td></tr>
+    <tr><td>Değer</td><td>İmza ürün, benzeri yok</td><td>330 TL ve üzeri denenebilir</td></tr>
+  </tbody>
+</table></div>
+<p>Dört yöntem de 270 TL'nin altını göstermiyorsa bugün 240 TL'ye satmanız "uygun fiyat" değil, fark edilmemiş kayıptır. Yöntemler çok farklı sonuç veriyorsa önce maliyeti yeniden kontrol edin; hata çoğunlukla oradadır.</p>
+<h2 id="ek-ucret">Ek ücretleri fiyatın içine alın</h2>
+<p>Restoran ve kafelerde servis, masa ve kuver ücreti talep edilemediği için ekmek, su ve ikram maliyeti ürün fiyatının içinde olmalıdır. Dönüştürme hesabı <a href="@/blog/servis-ucreti-kuver-yasagi/">servis ücreti ve kuver yasağı</a> yazısında.</p>
+
 <h2 id="gosterim">Fiyatı menüde nasıl gösterirsiniz?</h2>
 <ul>
   <li>Fiyatı net ve okunur yazın; misafirin fiyatı aramak zorunda kalması güven sarsar.</li>
@@ -394,7 +459,7 @@ export const POSTS_3A = [
       { label: "T.C. Ticaret Bakanlığı — Fiyat etiketinde yeni dönem başlıyor", url: "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yeni-donem-basliyor" },
       { label: "QR Menu Official — Menü Mühendisliği modül sayfası", url: "https://qrmenuofficial.com/moduller/menu-muhendisligi/" }
     ],
-    related: ["recete-maliyeti-hesaplama", "menu-muhendisligi-nedir", "restoran-fiyat-artisi-menuye-nasil-yansitilir"],
+    related: ["food-cost-orani-kac-olmali", "recete-maliyeti-hesaplama", "menu-muhendisligi-nedir"],
     products: [
       { label: "Menü Mühendisliği modülü", path: "moduller/menu-muhendisligi/" },
       { label: "Restoran Menü modülü", path: "moduller/restoran-menu/" },

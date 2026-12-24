@@ -49,6 +49,7 @@ const I = {
     svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h.01M17 20v-.01"/>'),
     svg('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'),
     svg('<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>'),
+    svg('<path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'),
     svg('<path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>')
   ]
 };

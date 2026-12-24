@@ -165,6 +165,37 @@ module.exports = {
     replaceClosing: true
   },
 
+  "whatsapp-paket-siparis": {
+    reviews: false,
+    shots: {"alt": "Gerçek ekranlar: paket sepeti, teslimat formu, Paket Sipariş ayarları ve WhatsApp mesaj şablonu.", "devices": [{"kind": "phone", "src": "paket-sepeti.webp", "w": 780, "h": 1560, "alt": "Paket sepeti: Adana Kebap, adet düğmeleri, toplam 420 TL, hazırlık süresi ve Paket Sipariş düğmesi", "label": "Paket sepeti"}, {"kind": "phone", "src": "teslimat-formu.webp", "w": 780, "h": 1560, "alt": "Teslimat bilgileri formu: ad, telefon, adres, kapıda ödeme tercihi ve onay kutusu", "label": "Teslimat bilgileri"}, {"kind": "window", "src": "panel-ayarlar.webp", "w": 1600, "h": 1042, "alt": "Paket Sipariş ayarları: WhatsApp numarası, açık anahtarı ve en az sipariş tutarı", "title": "Paket Sipariş › Genel"}, {"kind": "window", "src": "panel-mesaj.webp", "w": 1600, "h": 1042, "alt": "WhatsApp mesajı ayarı: ürünler, toplam, ödeme, ad, telefon ve adres değişkenleri", "title": "Paket Sipariş › WhatsApp mesajı"}], "steps": [{"img": "adim-1.webp", "w": 780, "h": 624}, {"img": "adim-2.webp", "w": 780, "h": 624}, {"img": "adim-3.webp", "w": 780, "h": 624}, {"img": "adim-4.webp", "w": 1000, "h": 800}], "tile": {"src": "panel-mesaj.webp", "w": 1600, "h": 1042, "alt": ""}},
+    hero: {
+      kicker: "WHATSAPP PAKET SİPARİŞ", accent: "kendi menünüzden alın.",
+      points: [{ ico: "chat", t: "Hazır WhatsApp mesajı" }, { ico: "clock", t: "Çalışma saatine bağlanır" }, { ico: "lock", t: "En az sipariş tutarı" }],
+      screenChips: [["Porsiyon ve ekstra", "Tutar hesaplanır"], ["Adres ve telefon", "Onay kutulu form"], ["En az tutar", "Siz belirlersiniz"], ["Mesaj şablonu", "Düzenlenebilir"]]
+    },
+    steps: [
+      { who: "MÜŞTERİ · MENÜDE", points: ["Masa kodu okutmadan menüyü açar", "Porsiyon ve ekstra seçer", "Ürüne not ekleyebilir"] },
+      { who: "MÜŞTERİ · SEPETTE", points: ["Adedi değiştirir ya da ürünü siler", "En az tutara ne kadar kaldığını görür", "Hazırlık süresi ve teslimat notu yazılıdır"] },
+      { who: "MÜŞTERİ · TESLİMAT FORMUNDA", points: ["Ad, telefon ve adres zorunludur", "Kapıda ödeme tercihini seçer", "Onay kutusu olmadan sipariş gitmez"] },
+      { who: "SİZ · WHATSAPP’TA", points: ["Ürün, tutar ve adres tek mesajda", "Şablonu panelden düzenlersiniz", "Aynı sohbetten onaylarsınız"] }
+    ],
+    gaps: {
+      title: "Paket siparişi telefonla alıyorsanız, eksik olan düzenli bir sepet.",
+      rows: [
+        { now: "Yoğun saatte telefon çalıyor, siparişi not alırken servis duruyor.", next: "Müşteri sepeti kendisi yapar; siz hazır mesajı okuyup onaylarsınız." },
+        { now: "Porsiyon, ekstra ya da adres eksik geliyor.", next: "Zorunlu alanlar dolmadan sipariş ilerlemez; porsiyon ve ekstra mesajda yazar." },
+        { now: "Her paket siparişte pazaryeri komisyonu ödüyorsunuz.", next: "Sipariş kendi menünüzden kendi numaranıza gelir; sistem sipariş başına komisyon almaz." }
+      ]
+    },
+    groups: [
+      { ico: "list", lead: "Porsiyon, ekstra ve not sepetle birlikte taşınır." },
+      { ico: "clock", lead: "Ne zaman ve hangi tutardan sonra sipariş alacağınız." },
+      { ico: "chat", lead: "Mesajın düzeni ve teslimat formu." }
+    ],
+    stats: [["1", "mesajda bütün sipariş"], ["3", "hazır kapıda ödeme seçeneği"], ["0", "çevrimiçi ödeme adımı"]],
+    chips: [["Hazır mesaj", "Ürün, tutar, adres"], ["En az tutar", "Siz belirlersiniz"], ["Kapalı saat", "Gizle ya da mesaj göster"], ["Masadan ayrı", "Oturumdaki misafir görmez"]]
+  },
+
   "qr-analytics": {
     shots: {"alt": "Gerçek ekranlar: Menü Analizleri genel bakış, masalara göre hareket, ürün tıklamaları ve rapor kategorileri.", "devices": [{"kind": "window", "src": "panel-genel.webp", "w": 1600, "h": 1400, "alt": "Genel Bakış: Bu ay seçili; menü görüntüleme, ürün tıklama, tekil ziyaretçi, aktif masa ve günlük grafik", "title": "Menü Analizleri › Genel Bakış"}, {"kind": "window", "src": "panel-masalar.webp", "w": 2040, "h": 940, "alt": "Masalar: masa başına menü okutma, ürün tıklama, tekil ziyaretçi ve son hareket", "title": "Menü Analizleri › Masalar"}, {"kind": "window", "src": "panel-urunler.webp", "w": 2040, "h": 1080, "alt": "Ürünler: en çok ve en az tıklanan ürünler", "title": "Menü Analizleri › Ürünler"}, {"kind": "window", "src": "panel-kategoriler.webp", "w": 1600, "h": 900, "alt": "Menü Analizleri: bugünkü okutma, tekil ziyaretçi, aktif masa ve rapor kategorileri", "title": "Menü Analizleri"}], "steps": [{"img": "adim-1.webp", "w": 1050, "h": 840}, {"img": "adim-2.webp", "w": 1050, "h": 840}, {"img": "adim-3.webp", "w": 1050, "h": 840}], "tile": {"src": "panel-genel.webp", "w": 1600, "h": 1400, "alt": ""}},
     hero: {

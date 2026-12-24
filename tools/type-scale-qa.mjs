@@ -12,13 +12,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 const BASE = process.argv[2] || "http://localhost:8123";
 const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : [
   "/", "/paketler/", "/odeme/", "/giris/", "/giris/?sekme=uye", "/moduller/", "/moduller/akilli-filtreleme/", "/moduller/coklu-dil/",
-  "/moduller/masa-oturum-guvenligi/", "/moduller/menu-asistani/", "/moduller/menu-muhendisligi/",
+  "/moduller/masa-oturum-guvenligi/", "/moduller/whatsapp-paket-siparis/", "/pastane-icin-qr-menu/", "/fast-food-icin-qr-menu/", "/moduller/menu-asistani/", "/moduller/menu-muhendisligi/",
   "/moduller/qr-analytics/", "/moduller/qr-masa/", "/moduller/restoran-menu/", "/moduller/servis-paneli/",
   "/moduller/yorum-geri-bildirim/", "/blog/", "/blog/dijital-menu-nasil-hazirlanir/",
   "/blog/garson-cagirma-sistemi/", "/blog/karekod-fiyat-listesi-yonetmeligi/",
   "/blog/menu-muhendisligi-nedir/", "/blog/qr-menu-nedir/",
   "/blog/restoran-fiyat-artisi-menuye-nasil-yansitilir/", "/blog/garson-eksikligi-az-personelle-servis/", "/blog/restoran-google-yorumlari-nasil-artirilir/", "/blog/google-isletme-profili-restoran-yerel-seo/", "/blog/turist-icin-cok-dilli-menu/", "/blog/restoran-menude-alerjen-bilgisi/", "/blog/menude-olmayan-urun-aramalari/", "/blog/restoran-siparis-hatalari/", "/blog/restoran-menu-tasarimi/", "/blog/qr-menu-fiyatlari/",
   "/blog/qr-menu-programi-secimi/", "/blog/qr-ile-masadan-siparis/", "/blog/restoranda-ek-satis/", "/blog/recete-maliyeti-hesaplama/", "/blog/menu-fiyatlandirma/", "/blog/pdf-menu-mu-dijital-menu-mu/", "/blog/restoran-cirosu-artirma/", "/blog/ucretsiz-qr-menu/", "/blog/qr-menu-guvenligi/", "/blog/kombo-menu/", "/canli-menu/", "/iletisim/", "/sss/", "/qr-menu-olustur/", "/restoran-icin-qr-menu/", "/kafe-icin-qr-menu/",
+  "/blog/menude-kalori-icerik-bilgisi-zorunlulugu/", "/blog/servis-ucreti-kuver-yasagi/", "/blog/e-adisyon-nedir/", "/blog/kafe-acmak-icin-gerekli-belgeler/", "/blog/whatsapp-paket-siparis/", "/blog/paket-servis-komisyon-hesaplama/", "/blog/masa-devir-hizi-hesaplama/", "/blog/food-cost-orani-kac-olmali/", "/blog/restoran-basabas-noktasi-hesaplama/", "/blog/restoranda-fire-azaltma/", "/blog/kafe-menusu-ornekleri/", "/blog/masa-qr-kodu-baski-rehberi/", "/blog/qr-menu-ornekleri/", "/blog/otel-qr-menu/", "/blog/wordpress-qr-menu-eklentisi/", "/blog/iftar-menusu-hazirlama-2027/", "/blog/gunun-menusu-hazirlama/", "/blog/instagram-menu-linki/", "/blog/restoran-web-sitesi-seo/", "/blog/olumsuz-yoruma-cevap-ornekleri/",
   "/gizlilik/", "/kullanim-sartlari/", "/cerez-politikasi/", "/mesafeli-satis/"
 ];
 const VIEWPORTS = [["mobil", 390, 844], ["tablet", 820, 1100], ["masaüstü", 1440, 900]];

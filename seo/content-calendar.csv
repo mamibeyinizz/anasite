@@ -19,3 +19,23 @@ sira,hafta,baslik_taslagi,hedef_keyword,kume,arama_amaci,hedef_url,ic_baglanti_h
 18,2027-03 H2,Menü Asistanı: Misafir Sorularını Kim Cevaplar?,restoran chatbot,Servis,bilgi,/blog/menu-asistani-nedir/,garson-cagirma-sistemi,/moduller/menu-asistani/,personel devri vurgulanacak
 19,2027-03 H3,Fiyat Güncellemesi: Basılı ve Dijital Menüyü Tutarlı Tutmak,menü fiyat güncelleme,Mevzuat,bilgi,/blog/menu-fiyat-guncelleme/,karekod-fiyat-listesi-yonetmeligi,/moduller/restoran-menu/,
 20,2027-03 H4,"Yoğun Saatte Servis Akışı: Çağrı, Sipariş ve Hesap",restoran servis akışı,Servis,bilgi,/blog/yogun-saat-servis-akisi/,garson-cagirma-sistemi; qr-ile-masadan-siparis,/moduller/servis-paneli/,
+21,2026-12 H4,"Menüde İçerik ve Kalori Bilgisi Zorunluluğu: Hangi İşletme, Hangi Tarihe Kadar?",menüde kalori zorunluluğu,Mevzuat,bilgi,/blog/menude-kalori-icerik-bilgisi-zorunlulugu/,,moduller/restoran-menu/,yazıldı
+22,2026-12 H4,"Servis Ücreti, Masa Ücreti ve Kuver Yasağı: Restoranlar Ne Yapmalı?",kuver ücreti yasak mı,Mevzuat,bilgi,/blog/servis-ucreti-kuver-yasagi/,,moduller/restoran-menu/,yazıldı
+23,2026-12 H4,"e-Adisyon Nedir? Zorunluluk, Geçiş ve QR Siparişle Farkı",e-adisyon zorunlu mu,Mevzuat,bilgi,/blog/e-adisyon-nedir/,,moduller/servis-paneli/,yazıldı
+24,2026-12 H4,Kafe Açmak İçin Gerekli Belgeler ve Adımlar: Sırasıyla Yapılacaklar,kafe açmak için gerekli belgeler,İşletme,bilgi,/blog/kafe-acmak-icin-gerekli-belgeler/,,moduller/restoran-menu/,yazıldı
+25,2026-12 H4,"WhatsApp ile Paket Sipariş Almak: Kurulum, Mesaj Düzeni ve Sık Hatalar",whatsapp paket sipariş,Servis,ticari/bilgi,/blog/whatsapp-paket-siparis/,,moduller/restoran-menu/,yazıldı
+26,2026-12 H4,Yemek Platformu Komisyonu Nasıl Hesaplanır? Paket Serviste Gerçek Kâr,yemek sepeti komisyon hesaplama,Kârlılık,bilgi,/blog/paket-servis-komisyon-hesaplama/,,moduller/restoran-menu/,yazıldı
+27,2026-12 H4,"Masa Devir Hızı Nasıl Hesaplanır, Misafiri Acele Ettirmeden Nasıl Artırılır?",masa devir hızı hesaplama,Kârlılık,bilgi,/blog/masa-devir-hizi-hesaplama/,,moduller/servis-paneli/,yazıldı
+28,2026-12 H4,Food Cost Oranı Kaç Olmalı? Teorik ve Gerçek Maliyet Farkını Bulmak,food cost oranı kaç olmalı,Kârlılık,bilgi,/blog/food-cost-orani-kac-olmali/,,moduller/menu-muhendisligi/,yazıldı
+29,2026-12 H4,Restoran Başabaş Noktası Hesaplama: Günde Kaç Misafir Gerekir?,restoran başabaş noktası,Kârlılık,bilgi,/blog/restoran-basabas-noktasi-hesaplama/,,paketler/,yazıldı
+30,2026-12 H4,"Restoranda Fire Nasıl Azaltılır? Stok, Porsiyon ve Menüyle 9 Adım",restoranda fire azaltma,Kârlılık,bilgi,/blog/restoranda-fire-azaltma/,,moduller/qr-analytics/,yazıldı
+31,2026-12 H4,Kafe Menüsü Nasıl Hazırlanır? 4 Hazır İskelet ve Ürün Örnekleri,kafe menüsü örnekleri,QR menü,bilgi/ticari,/blog/kafe-menusu-ornekleri/,,moduller/restoran-menu/,yazıldı
+32,2026-12 H4,"Masa QR Kodu Baskısı: Boyut, Malzeme ve Yerleşim Rehberi",masa qr kodu baskı,QR menü,bilgi/ticari,/blog/masa-qr-kodu-baski-rehberi/,,moduller/qr-masa/,yazıldı
+33,2026-12 H4,QR Menü Örnekleri: İyi Bir Menüyü Kötüsünden Ayıran 10 Ayrıntı,qr menü örnekleri,QR menü,ticari,/blog/qr-menu-ornekleri/,,moduller/restoran-menu/,yazıldı
+34,2026-12 H4,"Otel QR Menü: Oda Servisi, Restoran ve Havuz Barı İçin Kurulum Planı",otel qr menü,QR menü,ticari,/blog/otel-qr-menu/,,moduller/qr-masa/,yazıldı
+35,2026-12 H4,WordPress QR Menü Eklentisi Seçerken Bakılacak 9 Konu,wordpress qr menü eklentisi,QR menü,ticari,/blog/wordpress-qr-menu-eklentisi/,,moduller/restoran-menu/,yazıldı
+36,2026-12 H4,"Ramazan 2027 İçin İftar Menüsü Hazırlama: Takvim, Fiyat ve Servis Planı",iftar menüsü 2027 restoran,İşletme,bilgi (mevsimsel),/blog/iftar-menusu-hazirlama-2027/,,moduller/restoran-menu/,yazıldı
+37,2026-12 H4,Günün Menüsü Nasıl Hazırlanır? Öğle Menüsünde Maliyet ve Döngü Planı,günün menüsü nasıl hazırlanır,İşletme,bilgi,/blog/gunun-menusu-hazirlama/,,moduller/restoran-menu/,yazıldı
+38,2026-12 H4,"Instagram, Google ve WhatsApp'a Menü Linki Nasıl Eklenir?",instagram menü linki ekleme,Yerel görünürlük,bilgi,/blog/instagram-menu-linki/,,moduller/restoran-menu/,yazıldı
+39,2026-12 H4,Restoran Web Sitesi SEO Rehberi: Menünüz Google'da Neden Görünmüyor?,restoran seo,Yerel görünürlük,bilgi,/blog/restoran-web-sitesi-seo/,,moduller/restoran-menu/,yazıldı
+40,2026-12 H4,"Restoranda Olumsuz Yoruma Cevap Örnekleri: 8 Durum, 8 Hazır Metin",olumsuz yoruma cevap örnekleri,Yerel görünürlük,bilgi,/blog/olumsuz-yoruma-cevap-ornekleri/,,moduller/yorum-geri-bildirim/,yazıldı

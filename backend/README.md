@@ -51,6 +51,8 @@ Test: `/odeme/` test modunda giriş yapmış müşterinin siparişini `customer_
 - **Blog yazıları:** taslak/yayın, kapak yükleme (1200/720/OG otomatik), SSS/kaynak/ilgili çözümler, SEO alanları, önizleme. Yayınlanan yazı anında `/blog/`, `sitemap-blog.xml` ve `blog/feed.xml` içinde görünür.
 - **Eklenti sürümleri:** zip yükle (taslak), yayına al, geri çek (bkz. Eklenti güncelleme).
 - **Lisanslar:** oluştur/düzenle, paket şablonları, anahtarı göster/yeniden üret, domain kilidini kaldır, arşivle, aktivite geçmişi.
+- **Sistem:** bekleyen veritabanı güncellemeleri ("Şimdi güncelle"), blog eşitleme durumu, sunucu gereksinimleri. Yeni sürüm yüklendikten sonra
+  bu ekranı açın; bekleyen güncelleme varsa önce veritabanı yedeği alın.
 
 ## Eklenti güncelleme (`/v1/update-check`, `/v1/download`)
 
@@ -117,8 +119,13 @@ kapsam, saklama süresi veya veri alanları değişirse metinler aynı değişik
 
 İçerik veritabanındadır. Sayfalar `BlogView.php` ile `blog/build.mjs` şablonuyla aynı HTML'i üretir; header/footer
 `global/dist/partials/*` dosyalarından gelir (global header değişince `node global/build.mjs` çalıştırıp commit'leyin).
-Veritabanı erişilemezse depodaki statik `blog/**/index.html` çıktısı sunulur. `blog/posts.mjs` artık kaynak değildir (yalnızca ilk içe aktarma);
-`node blog/build.mjs` statik yedeği yeniler.
+Veritabanı erişilemezse depodaki statik `blog/**/index.html` çıktısı sunulur.
+
+**Depodan yazı yayınlama (`Site/PostSync.php`):** `blog/posts*.mjs` değişince `node blog/build.mjs` çalıştırılır; bu komut statik sayfaları,
+`backend/data/posts.json` ve `posts-index.json` dosyalarını üretir. Sunucuya yüklendiğinde ilk blog isteği dosyanın değiştiğini görür ve
+yeni yazıları veritabanına ekler, depodan güncellenen yazıları yeniler. Panelden düzenlenmiş yazıya dokunulmaz, panelden silinen yazı geri gelmez.
+Elle içe aktarma (`backend/bin/import-posts.php`) gerekmez. Yeni ve değişen adresler `IndexNow.php` ile Bing/Yandex'e bildirilir
+(Google IndexNow kullanmaz; onun için `sitemap.xml` ve Search Console geçerlidir).
 
 ## Lisans sunucusunu WordPress'ten aktarma
 
@@ -133,4 +140,6 @@ Not: İstemci eklentisi `domain` karşılaştırmasını `www.`/protokol/port fa
 ## Test
 
 `php -S 127.0.0.1:8080 -t . backend/tests/dev-router.php` (`require_https => false` yapılandırmasıyla, boş bir test veritabanında), sonra
-`ADMIN_PASS=… backend/tests/smoke.sh`: takip, analitik, blog CRUD + XSS temizliği, lisans doğrulama ve erişim kapalılığını doğrular.
+`BASE=… ADMIN_PASS=… bash backend/tests/smoke.sh` (analitik sayaçları boş veritabanı ister): takip, analitik, blog CRUD + XSS temizliği, lisans doğrulama ve erişim kapalılığını doğrular.
+Blog eşitleme ve sürüm göçleri: `QR_TEST_DSN='mysql:host=…;dbname=test' QR_TEST_USER=… QR_TEST_PASS=… php backend/tests/sync-test.php`
+(boş test veritabanı; tabloları kendisi kurar). Diğerleri: `account-test.php`, `signing-test.php`, `update-test.php`.

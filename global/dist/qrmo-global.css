@@ -170,6 +170,7 @@ body .qb-matrix__cell.qb-matrix__cell--star > span,
 body .qb-product > span,
 body .qb-prose > p,
 body .qb-prose li,
+body .qb-prose blockquote p,
 body .qb-table-wrap td,
 body .qrmo-contact-check > span,
 body .qrmo-contact-cta-points span,
@@ -1249,6 +1250,8 @@ html:not(.qrmo-gh-js) .qrmo-gh-burger {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
+/* Tek sayıda kart kalırsa sonuncusu satırı doldurur */
+.qrmo-gh-d-sol:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .qrmo-gh-d-sol {
   display: flex;
   flex-direction: column;
