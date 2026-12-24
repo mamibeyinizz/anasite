@@ -16,6 +16,8 @@
    henüz repoda yoktur; sahibi eklemelidir (bkz. README "Bilinçli olarak açık kalan konular").
 ========================================================= */
 
+import { PERSONEL_APP } from "./legal-personel-app.mjs";
+
 export const UPDATED = "6 Kasım 2026";
 
 /* =========================================================
@@ -147,6 +149,10 @@ export const PAGES = [
       }
     ]
   },
+
+  PERSONEL_APP,
+  /* Google Play kaydındaki eski adres; aynı metin, canonical asıl sayfaya. */
+  { ...PERSONEL_APP, slug: "privacy", canonicalSlug: PERSONEL_APP.slug },
 
   {
     slug: "cerez-politikasi",
