@@ -3,11 +3,6 @@
     "css/global.css",
     "css/home-cta-foundation.css",
     "css/home-context-nav.css",
-    "css/home-mod-snap-v2.css",
-    "css/home-mod-story-v2.css",
-    "css/home-mod-story-v3.css",
-    "css/home-mod-landing-v3.css",
-    "css/home-mod-scrollfx-v1.css",
     "css/home-splash.css"
   ],
   "cssB": [
@@ -37,11 +32,6 @@
   ],
   "jsA": [
     "js/home-context-nav.js",
-    "js/home-mod-snap-v2.js",
-    "js/home-mod-story-v2.js",
-    "js/home-mod-story-v3.js",
-    "js/home-mod-landing-v3.js",
-    "js/home-mod-scrollfx-v1.js",
     "js/home-mod-story-v4.js",
     "js/home-mod-icon-motion.js"
   ],
