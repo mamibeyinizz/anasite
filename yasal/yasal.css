@@ -381,3 +381,22 @@ body.qrmo-legal-page {
   border-radius: 3px;
   font-weight: 700;
 }
+
+/* Taslak notu (page.draft): yayından önce legal-data.mjs'ten "draft" kaldırılır. */
+.qrmo-legal-draft {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fff3b0;
+  color: #3d2f00;
+  border-radius: 8px;
+  max-width: var(--ts-measure, 38em);
+}
+.qrmo-legal-hero .qrmo-legal-draft { color: #3d2f00; }
+
+/* Tablo (personel uygulaması saklama süreleri): dar ekranda yatay kaydırma. */
+.qrmo-legal-table-wrap { overflow-x: auto; margin: 16px 0; }
+.qrmo-legal-table { border-collapse: collapse; width: 100%; min-width: 520px; }
+.qrmo-legal-table th,
+.qrmo-legal-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #d9ded9; }
+.qrmo-legal-table th { color: var(--ts-ink, #0d2b22); }
+.qrmo-legal-table td.qrmo-num { font-variant-numeric: tabular-nums; }
